@@ -1090,7 +1090,10 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         ],
         dma_memory_regions: None,
         triggers: &[],
-        interrupts: &[],
+        interrupts: &[PeripheralInterrupt {
+            signal: "FLT0",
+            interrupt: "ADF1_FLT0",
+        }],
         afio: None,
     },
     Peripheral {

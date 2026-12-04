@@ -586,14 +586,14 @@ pub mod regs {
         #[doc = "Start."]
         #[must_use]
         #[inline(always)]
-        pub const fn start(&self) -> super::vals::BgpfccrStart {
+        pub const fn start(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
-            super::vals::BgpfccrStart::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Start."]
         #[inline(always)]
-        pub const fn set_start(&mut self, val: super::vals::BgpfccrStart) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
+        pub const fn set_start(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
         #[doc = "CLUT size."]
         #[must_use]
@@ -610,49 +610,49 @@ pub mod regs {
         #[doc = "Alpha mode."]
         #[must_use]
         #[inline(always)]
-        pub const fn am(&self) -> super::vals::BgpfccrAm {
+        pub const fn am(&self) -> super::vals::Am {
             let val = (self.0 >> 16usize) & 0x03;
-            super::vals::BgpfccrAm::from_bits(val as u8)
+            super::vals::Am::from_bits(val as u8)
         }
         #[doc = "Alpha mode."]
         #[inline(always)]
-        pub const fn set_am(&mut self, val: super::vals::BgpfccrAm) {
+        pub const fn set_am(&mut self, val: super::vals::Am) {
             self.0 = (self.0 & !(0x03 << 16usize)) | (((val.to_bits() as u32) & 0x03) << 16usize);
         }
         #[doc = "Chroma sub-sampling."]
         #[must_use]
         #[inline(always)]
-        pub const fn css(&self) -> super::vals::BgpfccrCss {
+        pub const fn css(&self) -> super::vals::Css {
             let val = (self.0 >> 18usize) & 0x03;
-            super::vals::BgpfccrCss::from_bits(val as u8)
+            super::vals::Css::from_bits(val as u8)
         }
         #[doc = "Chroma sub-sampling."]
         #[inline(always)]
-        pub const fn set_css(&mut self, val: super::vals::BgpfccrCss) {
+        pub const fn set_css(&mut self, val: super::vals::Css) {
             self.0 = (self.0 & !(0x03 << 18usize)) | (((val.to_bits() as u32) & 0x03) << 18usize);
         }
         #[doc = "Alpha inverted."]
         #[must_use]
         #[inline(always)]
-        pub const fn ai(&self) -> super::vals::BgpfccrAi {
+        pub const fn ai(&self) -> super::vals::Ai {
             let val = (self.0 >> 20usize) & 0x01;
-            super::vals::BgpfccrAi::from_bits(val as u8)
+            super::vals::Ai::from_bits(val as u8)
         }
         #[doc = "Alpha inverted."]
         #[inline(always)]
-        pub const fn set_ai(&mut self, val: super::vals::BgpfccrAi) {
+        pub const fn set_ai(&mut self, val: super::vals::Ai) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val.to_bits() as u32) & 0x01) << 20usize);
         }
         #[doc = "Red/Blue swap."]
         #[must_use]
         #[inline(always)]
-        pub const fn rbs(&self) -> super::vals::BgpfccrRbs {
+        pub const fn rbs(&self) -> super::vals::Rbs {
             let val = (self.0 >> 21usize) & 0x01;
-            super::vals::BgpfccrRbs::from_bits(val as u8)
+            super::vals::Rbs::from_bits(val as u8)
         }
         #[doc = "Red/Blue swap."]
         #[inline(always)]
-        pub const fn set_rbs(&mut self, val: super::vals::BgpfccrRbs) {
+        pub const fn set_rbs(&mut self, val: super::vals::Rbs) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val.to_bits() as u32) & 0x01) << 21usize);
         }
         #[doc = "Alpha position."]
@@ -707,7 +707,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Bgpfccr {{ cm: {:?}, start: {:?}, cs: {=u8:?}, am: {:?}, css: {:?}, ai: {:?}, rbs: {:?}, apos: {=bool:?}, alpha: {=u8:?} }}",
+                "Bgpfccr {{ cm: {:?}, start: {=bool:?}, cs: {=u8:?}, am: {:?}, css: {:?}, ai: {:?}, rbs: {:?}, apos: {=bool:?}, alpha: {=u8:?} }}",
                 self.cm(),
                 self.start(),
                 self.cs(),
@@ -1036,14 +1036,14 @@ pub mod regs {
         #[doc = "Start."]
         #[must_use]
         #[inline(always)]
-        pub const fn start(&self) -> super::vals::CrStart {
+        pub const fn start(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
-            super::vals::CrStart::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Start."]
         #[inline(always)]
-        pub const fn set_start(&mut self, val: super::vals::CrStart) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        pub const fn set_start(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "Suspend."]
         #[must_use]
@@ -1060,14 +1060,14 @@ pub mod regs {
         #[doc = "Abort."]
         #[must_use]
         #[inline(always)]
-        pub const fn abort(&self) -> super::vals::Abort {
+        pub const fn abort(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Abort::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Abort."]
         #[inline(always)]
-        pub const fn set_abort(&mut self, val: super::vals::Abort) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
+        pub const fn set_abort(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "Line offset mode."]
         #[must_use]
@@ -1117,7 +1117,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ start: {:?}, susp: {=bool:?}, abort: {:?}, lom: {:?}, mode: {:?} }}",
+                "Cr {{ start: {=bool:?}, susp: {=bool:?}, abort: {=bool:?}, lom: {:?}, mode: {:?} }}",
                 self.start(),
                 self.susp(),
                 self.abort(),
@@ -1408,14 +1408,14 @@ pub mod regs {
         #[doc = "Start."]
         #[must_use]
         #[inline(always)]
-        pub const fn start(&self) -> super::vals::FgpfccrStart {
+        pub const fn start(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
-            super::vals::FgpfccrStart::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Start."]
         #[inline(always)]
-        pub const fn set_start(&mut self, val: super::vals::FgpfccrStart) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
+        pub const fn set_start(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
         #[doc = "CLUT size."]
         #[must_use]
@@ -1432,49 +1432,49 @@ pub mod regs {
         #[doc = "Alpha mode."]
         #[must_use]
         #[inline(always)]
-        pub const fn am(&self) -> super::vals::FgpfccrAm {
+        pub const fn am(&self) -> super::vals::Am {
             let val = (self.0 >> 16usize) & 0x03;
-            super::vals::FgpfccrAm::from_bits(val as u8)
+            super::vals::Am::from_bits(val as u8)
         }
         #[doc = "Alpha mode."]
         #[inline(always)]
-        pub const fn set_am(&mut self, val: super::vals::FgpfccrAm) {
+        pub const fn set_am(&mut self, val: super::vals::Am) {
             self.0 = (self.0 & !(0x03 << 16usize)) | (((val.to_bits() as u32) & 0x03) << 16usize);
         }
         #[doc = "Chroma sub-sampling."]
         #[must_use]
         #[inline(always)]
-        pub const fn css(&self) -> super::vals::FgpfccrCss {
+        pub const fn css(&self) -> super::vals::Css {
             let val = (self.0 >> 18usize) & 0x03;
-            super::vals::FgpfccrCss::from_bits(val as u8)
+            super::vals::Css::from_bits(val as u8)
         }
         #[doc = "Chroma sub-sampling."]
         #[inline(always)]
-        pub const fn set_css(&mut self, val: super::vals::FgpfccrCss) {
+        pub const fn set_css(&mut self, val: super::vals::Css) {
             self.0 = (self.0 & !(0x03 << 18usize)) | (((val.to_bits() as u32) & 0x03) << 18usize);
         }
         #[doc = "Alpha inverted."]
         #[must_use]
         #[inline(always)]
-        pub const fn ai(&self) -> super::vals::FgpfccrAi {
+        pub const fn ai(&self) -> super::vals::Ai {
             let val = (self.0 >> 20usize) & 0x01;
-            super::vals::FgpfccrAi::from_bits(val as u8)
+            super::vals::Ai::from_bits(val as u8)
         }
         #[doc = "Alpha inverted."]
         #[inline(always)]
-        pub const fn set_ai(&mut self, val: super::vals::FgpfccrAi) {
+        pub const fn set_ai(&mut self, val: super::vals::Ai) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val.to_bits() as u32) & 0x01) << 20usize);
         }
         #[doc = "Red/Blue swap."]
         #[must_use]
         #[inline(always)]
-        pub const fn rbs(&self) -> super::vals::FgpfccrRbs {
+        pub const fn rbs(&self) -> super::vals::Rbs {
             let val = (self.0 >> 21usize) & 0x01;
-            super::vals::FgpfccrRbs::from_bits(val as u8)
+            super::vals::Rbs::from_bits(val as u8)
         }
         #[doc = "Red/Blue swap."]
         #[inline(always)]
-        pub const fn set_rbs(&mut self, val: super::vals::FgpfccrRbs) {
+        pub const fn set_rbs(&mut self, val: super::vals::Rbs) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val.to_bits() as u32) & 0x01) << 21usize);
         }
         #[doc = "Alpha position."]
@@ -1529,7 +1529,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Fgpfccr {{ cm: {:?}, start: {:?}, cs: {=u8:?}, am: {:?}, css: {:?}, ai: {:?}, rbs: {:?}, apos: {=bool:?}, alpha: {=u8:?} }}",
+                "Fgpfccr {{ cm: {:?}, start: {=bool:?}, cs: {=u8:?}, am: {:?}, css: {:?}, ai: {:?}, rbs: {:?}, apos: {=bool:?}, alpha: {=u8:?} }}",
                 self.cm(),
                 self.start(),
                 self.cs(),
@@ -2166,74 +2166,74 @@ pub mod regs {
         #[doc = "Clear transfer error interrupt flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn cteif(&self) -> super::vals::Cteif {
+        pub const fn cteif(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
-            super::vals::Cteif::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Clear transfer error interrupt flag."]
         #[inline(always)]
-        pub const fn set_cteif(&mut self, val: super::vals::Cteif) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        pub const fn set_cteif(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "Clear transfer complete interrupt flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn ctcif(&self) -> super::vals::Ctcif {
+        pub const fn ctcif(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Ctcif::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Clear transfer complete interrupt flag."]
         #[inline(always)]
-        pub const fn set_ctcif(&mut self, val: super::vals::Ctcif) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
+        pub const fn set_ctcif(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "Clear transfer watermark interrupt flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn ctwif(&self) -> super::vals::Ctwif {
+        pub const fn ctwif(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Ctwif::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Clear transfer watermark interrupt flag."]
         #[inline(always)]
-        pub const fn set_ctwif(&mut self, val: super::vals::Ctwif) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
+        pub const fn set_ctwif(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "Clear CLUT access error interrupt flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn ccaeif(&self) -> super::vals::Ccaeif {
+        pub const fn caecif(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Ccaeif::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Clear CLUT access error interrupt flag."]
         #[inline(always)]
-        pub const fn set_ccaeif(&mut self, val: super::vals::Ccaeif) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
+        pub const fn set_caecif(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
         #[doc = "Clear CLUT transfer complete interrupt flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn cctcif(&self) -> super::vals::Cctcif {
+        pub const fn cctcif(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Cctcif::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Clear CLUT transfer complete interrupt flag."]
         #[inline(always)]
-        pub const fn set_cctcif(&mut self, val: super::vals::Cctcif) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
+        pub const fn set_cctcif(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
         #[doc = "Clear configuration error interrupt flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn cceif(&self) -> super::vals::Cceif {
+        pub const fn cceif(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
-            super::vals::Cceif::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Clear configuration error interrupt flag."]
         #[inline(always)]
-        pub const fn set_cceif(&mut self, val: super::vals::Cceif) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
+        pub const fn set_cceif(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
         #[doc = "Clear ring buffer completed interrupt flag."]
         #[must_use]
@@ -2345,7 +2345,7 @@ pub mod regs {
                 .field("cteif", &self.cteif())
                 .field("ctcif", &self.ctcif())
                 .field("ctwif", &self.ctwif())
-                .field("ccaeif", &self.ccaeif())
+                .field("caecif", &self.caecif())
                 .field("cctcif", &self.cctcif())
                 .field("cceif", &self.cceif())
                 .field("crbcif", &self.crbcif())
@@ -2364,11 +2364,11 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ifcr {{ cteif: {:?}, ctcif: {:?}, ctwif: {:?}, ccaeif: {:?}, cctcif: {:?}, cceif: {:?}, crbcif: {=bool:?}, crbeif: {=bool:?}, cclsif: {=bool:?}, ccleif: {=bool:?}, cgpf0if: {=bool:?}, cgpf1if: {=bool:?}, cgpf2if: {=bool:?}, cgpf3if: {=bool:?} }}",
+                "Ifcr {{ cteif: {=bool:?}, ctcif: {=bool:?}, ctwif: {=bool:?}, caecif: {=bool:?}, cctcif: {=bool:?}, cceif: {=bool:?}, crbcif: {=bool:?}, crbeif: {=bool:?}, cclsif: {=bool:?}, ccleif: {=bool:?}, cgpf0if: {=bool:?}, cgpf1if: {=bool:?}, cgpf2if: {=bool:?}, cgpf3if: {=bool:?} }}",
                 self.cteif(),
                 self.ctcif(),
                 self.ctwif(),
-                self.ccaeif(),
+                self.caecif(),
                 self.cctcif(),
                 self.cceif(),
                 self.crbcif(),
@@ -2989,25 +2989,25 @@ pub mod regs {
         #[doc = "Alpha Inverted."]
         #[must_use]
         #[inline(always)]
-        pub const fn ai(&self) -> super::vals::OpfccrAi {
+        pub const fn ai(&self) -> super::vals::Ai {
             let val = (self.0 >> 20usize) & 0x01;
-            super::vals::OpfccrAi::from_bits(val as u8)
+            super::vals::Ai::from_bits(val as u8)
         }
         #[doc = "Alpha Inverted."]
         #[inline(always)]
-        pub const fn set_ai(&mut self, val: super::vals::OpfccrAi) {
+        pub const fn set_ai(&mut self, val: super::vals::Ai) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val.to_bits() as u32) & 0x01) << 20usize);
         }
         #[doc = "Red/Blue swap."]
         #[must_use]
         #[inline(always)]
-        pub const fn rbs(&self) -> super::vals::OpfccrRbs {
+        pub const fn rbs(&self) -> super::vals::Rbs {
             let val = (self.0 >> 21usize) & 0x01;
-            super::vals::OpfccrRbs::from_bits(val as u8)
+            super::vals::Rbs::from_bits(val as u8)
         }
         #[doc = "Red/Blue swap."]
         #[inline(always)]
-        pub const fn set_rbs(&mut self, val: super::vals::OpfccrRbs) {
+        pub const fn set_rbs(&mut self, val: super::vals::Rbs) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val.to_bits() as u32) & 0x01) << 21usize);
         }
         #[doc = "Alpha position."]
@@ -3650,46 +3650,15 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Abort {
-        _RESERVED_0 = 0x0,
-        #[doc = "Transfer abort requested."]
-        AbortRequest = 0x01,
-    }
-    impl Abort {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Abort {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Abort {
-        #[inline(always)]
-        fn from(val: u8) -> Abort {
-            Abort::from_bits(val)
-        }
-    }
-    impl From<Abort> for u8 {
-        #[inline(always)]
-        fn from(val: Abort) -> u8 {
-            Abort::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum BgpfccrAi {
+    pub enum Ai {
         #[doc = "Regular alpha."]
         RegularAlpha = 0x0,
         #[doc = "Inverted alpha."]
         InvertedAlpha = 0x01,
     }
-    impl BgpfccrAi {
+    impl Ai {
         #[inline(always)]
-        pub const fn from_bits(val: u8) -> BgpfccrAi {
+        pub const fn from_bits(val: u8) -> Ai {
             unsafe { core::mem::transmute(val & 0x01) }
         }
         #[inline(always)]
@@ -3697,23 +3666,23 @@ pub mod vals {
             unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<u8> for BgpfccrAi {
+    impl From<u8> for Ai {
         #[inline(always)]
-        fn from(val: u8) -> BgpfccrAi {
-            BgpfccrAi::from_bits(val)
+        fn from(val: u8) -> Ai {
+            Ai::from_bits(val)
         }
     }
-    impl From<BgpfccrAi> for u8 {
+    impl From<Ai> for u8 {
         #[inline(always)]
-        fn from(val: BgpfccrAi) -> u8 {
-            BgpfccrAi::to_bits(val)
+        fn from(val: Ai) -> u8 {
+            Ai::to_bits(val)
         }
     }
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum BgpfccrAm {
+    pub enum Am {
         #[doc = "No modification of the laeyr image alpha channel value."]
         NoModify = 0x0,
         #[doc = "Replace original layer image alpha channel value by ALPHA\\[7: 0\\]."]
@@ -3723,9 +3692,9 @@ multiplied with original alpha channel value."]
         Multiply = 0x02,
         _RESERVED_3 = 0x03,
     }
-    impl BgpfccrAm {
+    impl Am {
         #[inline(always)]
-        pub const fn from_bits(val: u8) -> BgpfccrAm {
+        pub const fn from_bits(val: u8) -> Am {
             unsafe { core::mem::transmute(val & 0x03) }
         }
         #[inline(always)]
@@ -3733,16 +3702,16 @@ multiplied with original alpha channel value."]
             unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<u8> for BgpfccrAm {
+    impl From<u8> for Am {
         #[inline(always)]
-        fn from(val: u8) -> BgpfccrAm {
-            BgpfccrAm::from_bits(val)
+        fn from(val: u8) -> Am {
+            Am::from_bits(val)
         }
     }
-    impl From<BgpfccrAm> for u8 {
+    impl From<Am> for u8 {
         #[inline(always)]
-        fn from(val: BgpfccrAm) -> u8 {
-            BgpfccrAm::to_bits(val)
+        fn from(val: Am) -> u8 {
+            Am::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -3808,18 +3777,18 @@ multiplied with original alpha channel value."]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum BgpfccrCss {
+    pub enum Css {
         #[doc = "4:4:4 (no chroma subsampling)."]
-        Cs444 = 0x0,
+        NoSubsampling = 0x0,
         #[doc = "4:2:2."]
-        Cs422 = 0x01,
+        Subsampling422 = 0x01,
         #[doc = "4:2:0."]
-        Cs420 = 0x02,
+        Subsampling420 = 0x02,
         _RESERVED_3 = 0x03,
     }
-    impl BgpfccrCss {
+    impl Css {
         #[inline(always)]
-        pub const fn from_bits(val: u8) -> BgpfccrCss {
+        pub const fn from_bits(val: u8) -> Css {
             unsafe { core::mem::transmute(val & 0x03) }
         }
         #[inline(always)]
@@ -3827,364 +3796,16 @@ multiplied with original alpha channel value."]
             unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<u8> for BgpfccrCss {
+    impl From<u8> for Css {
         #[inline(always)]
-        fn from(val: u8) -> BgpfccrCss {
-            BgpfccrCss::from_bits(val)
+        fn from(val: u8) -> Css {
+            Css::from_bits(val)
         }
     }
-    impl From<BgpfccrCss> for u8 {
+    impl From<Css> for u8 {
         #[inline(always)]
-        fn from(val: BgpfccrCss) -> u8 {
-            BgpfccrCss::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum BgpfccrRbs {
-        #[doc = "Regular mode (RGB or ARGB)."]
-        Regular = 0x0,
-        #[doc = "Swap mode (BGR or ABGR)."]
-        Swap = 0x01,
-    }
-    impl BgpfccrRbs {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> BgpfccrRbs {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for BgpfccrRbs {
-        #[inline(always)]
-        fn from(val: u8) -> BgpfccrRbs {
-            BgpfccrRbs::from_bits(val)
-        }
-    }
-    impl From<BgpfccrRbs> for u8 {
-        #[inline(always)]
-        fn from(val: BgpfccrRbs) -> u8 {
-            BgpfccrRbs::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum BgpfccrStart {
-        _RESERVED_0 = 0x0,
-        #[doc = "Automatic CLUT loading on going."]
-        Start = 0x01,
-    }
-    impl BgpfccrStart {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> BgpfccrStart {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for BgpfccrStart {
-        #[inline(always)]
-        fn from(val: u8) -> BgpfccrStart {
-            BgpfccrStart::from_bits(val)
-        }
-    }
-    impl From<BgpfccrStart> for u8 {
-        #[inline(always)]
-        fn from(val: BgpfccrStart) -> u8 {
-            BgpfccrStart::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Ccaeif {
-        _RESERVED_0 = 0x0,
-        #[doc = "Clear CAEIF flag in DMA2D_ISR."]
-        Clear = 0x01,
-    }
-    impl Ccaeif {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Ccaeif {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Ccaeif {
-        #[inline(always)]
-        fn from(val: u8) -> Ccaeif {
-            Ccaeif::from_bits(val)
-        }
-    }
-    impl From<Ccaeif> for u8 {
-        #[inline(always)]
-        fn from(val: Ccaeif) -> u8 {
-            Ccaeif::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Cceif {
-        _RESERVED_0 = 0x0,
-        #[doc = "Clear CEIF flag in DMA2D_ISR."]
-        Clear = 0x01,
-    }
-    impl Cceif {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Cceif {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Cceif {
-        #[inline(always)]
-        fn from(val: u8) -> Cceif {
-            Cceif::from_bits(val)
-        }
-    }
-    impl From<Cceif> for u8 {
-        #[inline(always)]
-        fn from(val: Cceif) -> u8 {
-            Cceif::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Cctcif {
-        _RESERVED_0 = 0x0,
-        #[doc = "Clear CTCIF flag in DMA2D_ISR."]
-        Clear = 0x01,
-    }
-    impl Cctcif {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Cctcif {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Cctcif {
-        #[inline(always)]
-        fn from(val: u8) -> Cctcif {
-            Cctcif::from_bits(val)
-        }
-    }
-    impl From<Cctcif> for u8 {
-        #[inline(always)]
-        fn from(val: Cctcif) -> u8 {
-            Cctcif::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum CrStart {
-        _RESERVED_0 = 0x0,
-        #[doc = "DMA2D data transfer on going."]
-        Start = 0x01,
-    }
-    impl CrStart {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> CrStart {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for CrStart {
-        #[inline(always)]
-        fn from(val: u8) -> CrStart {
-            CrStart::from_bits(val)
-        }
-    }
-    impl From<CrStart> for u8 {
-        #[inline(always)]
-        fn from(val: CrStart) -> u8 {
-            CrStart::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Ctcif {
-        _RESERVED_0 = 0x0,
-        #[doc = "Clear TCIF flag in DMA2D_ISR."]
-        Clear = 0x01,
-    }
-    impl Ctcif {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Ctcif {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Ctcif {
-        #[inline(always)]
-        fn from(val: u8) -> Ctcif {
-            Ctcif::from_bits(val)
-        }
-    }
-    impl From<Ctcif> for u8 {
-        #[inline(always)]
-        fn from(val: Ctcif) -> u8 {
-            Ctcif::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Cteif {
-        _RESERVED_0 = 0x0,
-        #[doc = "Clear TEIF flag in DMA2D_ISR."]
-        Clear = 0x01,
-    }
-    impl Cteif {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Cteif {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Cteif {
-        #[inline(always)]
-        fn from(val: u8) -> Cteif {
-            Cteif::from_bits(val)
-        }
-    }
-    impl From<Cteif> for u8 {
-        #[inline(always)]
-        fn from(val: Cteif) -> u8 {
-            Cteif::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Ctwif {
-        _RESERVED_0 = 0x0,
-        #[doc = "Clear TWIF flag in DMA2D_ISR."]
-        Clear = 0x01,
-    }
-    impl Ctwif {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Ctwif {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Ctwif {
-        #[inline(always)]
-        fn from(val: u8) -> Ctwif {
-            Ctwif::from_bits(val)
-        }
-    }
-    impl From<Ctwif> for u8 {
-        #[inline(always)]
-        fn from(val: Ctwif) -> u8 {
-            Ctwif::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum FgpfccrAi {
-        #[doc = "Regular alpha."]
-        RegularAlpha = 0x0,
-        #[doc = "Inverted alpha."]
-        InvertedAlpha = 0x01,
-    }
-    impl FgpfccrAi {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> FgpfccrAi {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for FgpfccrAi {
-        #[inline(always)]
-        fn from(val: u8) -> FgpfccrAi {
-            FgpfccrAi::from_bits(val)
-        }
-    }
-    impl From<FgpfccrAi> for u8 {
-        #[inline(always)]
-        fn from(val: FgpfccrAi) -> u8 {
-            FgpfccrAi::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum FgpfccrAm {
-        #[doc = "No modification of the layer image alpha channel value."]
-        NoModify = 0x0,
-        #[doc = "Replace original layer image alpha channel value by ALPHA\\[7: 0\\]."]
-        Replace = 0x01,
-        #[doc = "Replace original layer image alpha channel value by ALPHA\\[7:0\\]
-multiplied with original alpha channel value."]
-        Multiply = 0x02,
-        _RESERVED_3 = 0x03,
-    }
-    impl FgpfccrAm {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> FgpfccrAm {
-            unsafe { core::mem::transmute(val & 0x03) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for FgpfccrAm {
-        #[inline(always)]
-        fn from(val: u8) -> FgpfccrAm {
-            FgpfccrAm::from_bits(val)
-        }
-    }
-    impl From<FgpfccrAm> for u8 {
-        #[inline(always)]
-        fn from(val: FgpfccrAm) -> u8 {
-            FgpfccrAm::to_bits(val)
+        fn from(val: Css) -> u8 {
+            Css::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -4244,104 +3865,6 @@ multiplied with original alpha channel value."]
         #[inline(always)]
         fn from(val: FgpfccrCm) -> u8 {
             FgpfccrCm::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum FgpfccrCss {
-        #[doc = "4:4:4 (no chroma sub-sampling)."]
-        Cs444 = 0x0,
-        #[doc = "4:2:2."]
-        Cs422 = 0x01,
-        #[doc = "4:2:0."]
-        Cs420 = 0x02,
-        _RESERVED_3 = 0x03,
-    }
-    impl FgpfccrCss {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> FgpfccrCss {
-            unsafe { core::mem::transmute(val & 0x03) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for FgpfccrCss {
-        #[inline(always)]
-        fn from(val: u8) -> FgpfccrCss {
-            FgpfccrCss::from_bits(val)
-        }
-    }
-    impl From<FgpfccrCss> for u8 {
-        #[inline(always)]
-        fn from(val: FgpfccrCss) -> u8 {
-            FgpfccrCss::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum FgpfccrRbs {
-        #[doc = "Regular mode (RGB or ARGB)."]
-        Regular = 0x0,
-        #[doc = "Swap mode (BGR or ABGR)."]
-        Swap = 0x01,
-    }
-    impl FgpfccrRbs {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> FgpfccrRbs {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for FgpfccrRbs {
-        #[inline(always)]
-        fn from(val: u8) -> FgpfccrRbs {
-            FgpfccrRbs::from_bits(val)
-        }
-    }
-    impl From<FgpfccrRbs> for u8 {
-        #[inline(always)]
-        fn from(val: FgpfccrRbs) -> u8 {
-            FgpfccrRbs::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum FgpfccrStart {
-        _RESERVED_0 = 0x0,
-        #[doc = "Automatic CLUT loading on going."]
-        Start = 0x01,
-    }
-    impl FgpfccrStart {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> FgpfccrStart {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for FgpfccrStart {
-        #[inline(always)]
-        fn from(val: u8) -> FgpfccrStart {
-            FgpfccrStart::from_bits(val)
-        }
-    }
-    impl From<FgpfccrStart> for u8 {
-        #[inline(always)]
-        fn from(val: FgpfccrStart) -> u8 {
-            FgpfccrStart::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -4458,38 +3981,6 @@ multiplied with original alpha channel value."]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum OpfccrAi {
-        #[doc = "Regular alpha."]
-        RegularAlpha = 0x0,
-        #[doc = "Inverted alpha."]
-        InvertedAlpha = 0x01,
-    }
-    impl OpfccrAi {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> OpfccrAi {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for OpfccrAi {
-        #[inline(always)]
-        fn from(val: u8) -> OpfccrAi {
-            OpfccrAi::from_bits(val)
-        }
-    }
-    impl From<OpfccrAi> for u8 {
-        #[inline(always)]
-        fn from(val: OpfccrAi) -> u8 {
-            OpfccrAi::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum OpfccrCm {
         #[doc = "ARGB8888."]
         Argb8888 = 0x0,
@@ -4540,15 +4031,15 @@ multiplied with original alpha channel value."]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum OpfccrRbs {
+    pub enum Rbs {
         #[doc = "Regular mode (RGB or ARGB)."]
         Regular = 0x0,
         #[doc = "Swap mode (BGR or ABGR)."]
         Swap = 0x01,
     }
-    impl OpfccrRbs {
+    impl Rbs {
         #[inline(always)]
-        pub const fn from_bits(val: u8) -> OpfccrRbs {
+        pub const fn from_bits(val: u8) -> Rbs {
             unsafe { core::mem::transmute(val & 0x01) }
         }
         #[inline(always)]
@@ -4556,16 +4047,16 @@ multiplied with original alpha channel value."]
             unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<u8> for OpfccrRbs {
+    impl From<u8> for Rbs {
         #[inline(always)]
-        fn from(val: u8) -> OpfccrRbs {
-            OpfccrRbs::from_bits(val)
+        fn from(val: u8) -> Rbs {
+            Rbs::from_bits(val)
         }
     }
-    impl From<OpfccrRbs> for u8 {
+    impl From<Rbs> for u8 {
         #[inline(always)]
-        fn from(val: OpfccrRbs) -> u8 {
-            OpfccrRbs::to_bits(val)
+        fn from(val: Rbs) -> u8 {
+            Rbs::to_bits(val)
         }
     }
     #[repr(u8)]

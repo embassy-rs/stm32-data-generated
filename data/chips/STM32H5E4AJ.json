@@ -3135,6 +3135,12 @@
               "af": 1
             }
           ],
+          "interrupts": [
+            {
+              "signal": "FLT0",
+              "interrupt": "ADF1_FLT0"
+            }
+          ],
           "dma_channels": [
             {
               "signal": "FLT0",

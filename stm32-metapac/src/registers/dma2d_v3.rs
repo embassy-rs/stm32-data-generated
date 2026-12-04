@@ -673,7 +673,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("BgpfccrStart"),
+                    enumm: None,
                 },
                 Field {
                     name: "cs",
@@ -689,7 +689,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("BgpfccrAm"),
+                    enumm: Some("Am"),
                 },
                 Field {
                     name: "css",
@@ -697,7 +697,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("BgpfccrCss"),
+                    enumm: Some("Css"),
                 },
                 Field {
                     name: "ai",
@@ -705,7 +705,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("BgpfccrAi"),
+                    enumm: Some("Ai"),
                 },
                 Field {
                     name: "rbs",
@@ -713,7 +713,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("BgpfccrRbs"),
+                    enumm: Some("Rbs"),
                 },
                 Field {
                     name: "apos",
@@ -897,7 +897,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("CrStart"),
+                    enumm: None,
                 },
                 Field {
                     name: "susp",
@@ -913,7 +913,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Abort"),
+                    enumm: None,
                 },
                 Field {
                     name: "lom",
@@ -1067,7 +1067,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("FgpfccrStart"),
+                    enumm: None,
                 },
                 Field {
                     name: "cs",
@@ -1083,7 +1083,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("FgpfccrAm"),
+                    enumm: Some("Am"),
                 },
                 Field {
                     name: "css",
@@ -1091,7 +1091,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("FgpfccrCss"),
+                    enumm: Some("Css"),
                 },
                 Field {
                     name: "ai",
@@ -1099,7 +1099,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("FgpfccrAi"),
+                    enumm: Some("Ai"),
                 },
                 Field {
                     name: "rbs",
@@ -1107,7 +1107,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("FgpfccrRbs"),
+                    enumm: Some("Rbs"),
                 },
                 Field {
                     name: "apos",
@@ -1451,7 +1451,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Cteif"),
+                    enumm: None,
                 },
                 Field {
                     name: "ctcif",
@@ -1459,7 +1459,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ctcif"),
+                    enumm: None,
                 },
                 Field {
                     name: "ctwif",
@@ -1467,15 +1467,15 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ctwif"),
+                    enumm: None,
                 },
                 Field {
-                    name: "ccaeif",
+                    name: "caecif",
                     description: Some("Clear CLUT access error interrupt flag."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ccaeif"),
+                    enumm: None,
                 },
                 Field {
                     name: "cctcif",
@@ -1483,7 +1483,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Cctcif"),
+                    enumm: None,
                 },
                 Field {
                     name: "cceif",
@@ -1491,7 +1491,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Cceif"),
+                    enumm: None,
                 },
                 Field {
                     name: "crbcif",
@@ -1855,7 +1855,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("OpfccrAi"),
+                    enumm: Some("Ai"),
                 },
                 Field {
                     name: "rbs",
@@ -1863,7 +1863,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("OpfccrRbs"),
+                    enumm: Some("Rbs"),
                 },
                 Field {
                     name: "apos",
@@ -2130,17 +2130,7 @@ pub(crate) static REGISTERS: IR = IR {
     ],
     enums: &[
         Enum {
-            name: "Abort",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "AbortRequest",
-                description: Some("Transfer abort requested."),
-                value: 1,
-            }],
-        },
-        Enum {
-            name: "BgpfccrAi",
+            name: "Ai",
             description: None,
             bit_size: 1,
             variants: &[
@@ -2157,7 +2147,7 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "BgpfccrAm",
+            name: "Am",
             description: None,
             bit_size: 2,
             variants: &[
@@ -2263,161 +2253,23 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "BgpfccrCss",
+            name: "Css",
             description: None,
             bit_size: 2,
             variants: &[
                 EnumVariant {
-                    name: "Cs420",
+                    name: "NoSubsampling",
+                    description: Some("4:4:4 (no chroma subsampling)."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Subsampling420",
                     description: Some("4:2:0."),
                     value: 2,
                 },
                 EnumVariant {
-                    name: "Cs422",
+                    name: "Subsampling422",
                     description: Some("4:2:2."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Cs444",
-                    description: Some("4:4:4 (no chroma subsampling)."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "BgpfccrRbs",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Regular",
-                    description: Some("Regular mode (RGB or ARGB)."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Swap",
-                    description: Some("Swap mode (BGR or ABGR)."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "BgpfccrStart",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Start",
-                description: Some("Automatic CLUT loading on going."),
-                value: 1,
-            }],
-        },
-        Enum {
-            name: "Ccaeif",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Clear",
-                description: Some("Clear CAEIF flag in DMA2D_ISR."),
-                value: 1,
-            }],
-        },
-        Enum {
-            name: "Cceif",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Clear",
-                description: Some("Clear CEIF flag in DMA2D_ISR."),
-                value: 1,
-            }],
-        },
-        Enum {
-            name: "Cctcif",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Clear",
-                description: Some("Clear CTCIF flag in DMA2D_ISR."),
-                value: 1,
-            }],
-        },
-        Enum {
-            name: "CrStart",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Start",
-                description: Some("DMA2D data transfer on going."),
-                value: 1,
-            }],
-        },
-        Enum {
-            name: "Ctcif",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Clear",
-                description: Some("Clear TCIF flag in DMA2D_ISR."),
-                value: 1,
-            }],
-        },
-        Enum {
-            name: "Cteif",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Clear",
-                description: Some("Clear TEIF flag in DMA2D_ISR."),
-                value: 1,
-            }],
-        },
-        Enum {
-            name: "Ctwif",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Clear",
-                description: Some("Clear TWIF flag in DMA2D_ISR."),
-                value: 1,
-            }],
-        },
-        Enum {
-            name: "FgpfccrAi",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "InvertedAlpha",
-                    description: Some("Inverted alpha."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "RegularAlpha",
-                    description: Some("Regular alpha."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "FgpfccrAm",
-            description: None,
-            bit_size: 2,
-            variants: &[
-                EnumVariant {
-                    name: "Multiply",
-                    description: Some(
-                        "Replace original layer image alpha channel value by ALPHA[7:0] multiplied with original alpha channel value.",
-                    ),
-                    value: 2,
-                },
-                EnumVariant {
-                    name: "NoModify",
-                    description: Some("No modification of the layer image alpha channel value."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Replace",
-                    description: Some("Replace original layer image alpha channel value by ALPHA[7: 0]."),
                     value: 1,
                 },
             ],
@@ -2505,55 +2357,6 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "FgpfccrCss",
-            description: None,
-            bit_size: 2,
-            variants: &[
-                EnumVariant {
-                    name: "Cs420",
-                    description: Some("4:2:0."),
-                    value: 2,
-                },
-                EnumVariant {
-                    name: "Cs422",
-                    description: Some("4:2:2."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Cs444",
-                    description: Some("4:4:4 (no chroma sub-sampling)."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "FgpfccrRbs",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Regular",
-                    description: Some("Regular mode (RGB or ARGB)."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Swap",
-                    description: Some("Swap mode (BGR or ABGR)."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "FgpfccrStart",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Start",
-                description: Some("Automatic CLUT loading on going."),
-                value: 1,
-            }],
-        },
-        Enum {
             name: "Gpfic",
             description: None,
             bit_size: 2,
@@ -2639,23 +2442,6 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "OpfccrAi",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "InvertedAlpha",
-                    description: Some("Inverted alpha."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "RegularAlpha",
-                    description: Some("Regular alpha."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
             name: "OpfccrCm",
             description: None,
             bit_size: 4,
@@ -2693,7 +2479,7 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "OpfccrRbs",
+            name: "Rbs",
             description: None,
             bit_size: 1,
             variants: &[

@@ -1791,17 +1791,9 @@
     }
   ],
   "power": {
-    "dialect": "Wb0Deepstop",
     "modes": [
       {
-        "kind": "Stop1",
-        "selector": 0,
-        "surviving_clocks": [
-          "LSE",
-          "LSI"
-        ],
-        "min_residency_us": 1500,
-        "exit_latency_us": 200
+        "kind": "Deepstop"
       }
     ]
   }

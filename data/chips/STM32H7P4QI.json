@@ -14294,21 +14294,10 @@
     }
   ],
   "power": {
-    "dialect": "DomainPdds",
     "stopwuck": true,
     "modes": [
       {
-        "kind": "Stop0",
-        "selector": 0,
-        "min_svos": 3,
-        "surviving_clocks": [
-          "HSI",
-          "CSI",
-          "LSE",
-          "LSI"
-        ],
-        "min_residency_us": 100,
-        "exit_latency_us": 30
+        "kind": "Stop"
       }
     ]
   }

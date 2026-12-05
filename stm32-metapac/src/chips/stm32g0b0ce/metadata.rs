@@ -63,24 +63,13 @@ pub static METADATA: Metadata = Metadata {
     dma_channels: DMA_CHANNELS,
     pins: PINS,
     power: Some(Power {
-        dialect: PowerDialect::LpmsScr,
         stopwuck: false,
         modes: &[
             PowerMode {
                 kind: PowerModeKind::Stop0,
-                selector: 0,
-                min_svos: None,
-                surviving_clocks: &["HSI", "LSE", "LSI"],
-                min_residency_us: 20,
-                exit_latency_us: 10,
             },
             PowerMode {
                 kind: PowerModeKind::Stop1,
-                selector: 1,
-                min_svos: None,
-                surviving_clocks: &["HSI", "LSE", "LSI"],
-                min_residency_us: 100,
-                exit_latency_us: 35,
             },
         ],
     }),

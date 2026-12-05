@@ -1238,8 +1238,7 @@
             "low_power": {
               "modes": {
                 "stop0": true,
-                "stop1": true,
-                "stop2": true
+                "stop1": true
               },
               "wake_capable": true
             }
@@ -1271,8 +1270,7 @@
             "low_power": {
               "modes": {
                 "stop0": true,
-                "stop1": true,
-                "stop2": true
+                "stop1": true
               },
               "wake_capable": true
             }
@@ -1304,8 +1302,7 @@
             "low_power": {
               "modes": {
                 "stop0": true,
-                "stop1": true,
-                "stop2": true
+                "stop1": true
               },
               "wake_capable": true
             }
@@ -1337,8 +1334,7 @@
             "low_power": {
               "modes": {
                 "stop0": true,
-                "stop1": true,
-                "stop2": true
+                "stop1": true
               },
               "wake_capable": true
             }
@@ -1370,8 +1366,7 @@
             "low_power": {
               "modes": {
                 "stop0": true,
-                "stop1": true,
-                "stop2": true
+                "stop1": true
               },
               "wake_capable": true
             }
@@ -1838,8 +1833,7 @@
             "low_power": {
               "modes": {
                 "stop0": true,
-                "stop1": true,
-                "stop2": true
+                "stop1": true
               },
               "autonomous": true,
               "wake_capable": true
@@ -2877,41 +2871,13 @@
     }
   ],
   "power": {
-    "dialect": "Extscr",
     "stopwuck": true,
     "modes": [
       {
-        "kind": "Stop0",
-        "selector": 0,
-        "surviving_clocks": [
-          "HSI",
-          "LSE",
-          "LSI"
-        ],
-        "min_residency_us": 100,
-        "exit_latency_us": 20
+        "kind": "Stop0"
       },
       {
-        "kind": "Stop1",
-        "selector": 1,
-        "surviving_clocks": [
-          "HSI",
-          "LSE",
-          "LSI"
-        ],
-        "min_residency_us": 500,
-        "exit_latency_us": 40
-      },
-      {
-        "kind": "Stop2",
-        "selector": 2,
-        "surviving_clocks": [
-          "HSI",
-          "LSE",
-          "LSI"
-        ],
-        "min_residency_us": 900,
-        "exit_latency_us": 60
+        "kind": "Stop1"
       }
     ]
   }

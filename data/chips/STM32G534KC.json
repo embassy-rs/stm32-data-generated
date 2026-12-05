@@ -6057,18 +6057,9 @@
     }
   ],
   "power": {
-    "dialect": "PmcrSvos",
     "modes": [
       {
-        "kind": "Stop0",
-        "selector": 0,
-        "surviving_clocks": [
-          "HSI",
-          "LSE",
-          "LSI"
-        ],
-        "min_residency_us": 50,
-        "exit_latency_us": 15
+        "kind": "Stop"
       }
     ]
   }

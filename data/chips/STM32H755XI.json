@@ -12857,6 +12857,19 @@
               "field": "USB_OTG_FSLPEN"
             }
           },
+          "usb": {
+            "kind": "Otg",
+            "speed": "Full",
+            "device_endpoints": 9,
+            "host_channels": 16,
+            "ram_words": 1024,
+            "tx_fifo_count": 9,
+            "tx_fifo_min_words": 16,
+            "rx_fifo_margin_words": 30,
+            "dedicated_tx_fifo": true,
+            "double_buffer": false,
+            "max_packet_size": 64
+          },
           "pins": [
             {
               "pin": "PA10",
@@ -12928,6 +12941,19 @@
               "register": "AHB1LPENR",
               "field": "USB_OTG_HSLPEN"
             }
+          },
+          "usb": {
+            "kind": "Otg",
+            "speed": "High",
+            "device_endpoints": 9,
+            "host_channels": 16,
+            "ram_words": 1024,
+            "tx_fifo_count": 9,
+            "tx_fifo_min_words": 16,
+            "rx_fifo_margin_words": 30,
+            "dedicated_tx_fifo": true,
+            "double_buffer": false,
+            "max_packet_size": 512
           },
           "pins": [
             {
@@ -25382,6 +25408,19 @@
               "field": "USB_OTG_FSLPEN"
             }
           },
+          "usb": {
+            "kind": "Otg",
+            "speed": "Full",
+            "device_endpoints": 9,
+            "host_channels": 16,
+            "ram_words": 1024,
+            "tx_fifo_count": 9,
+            "tx_fifo_min_words": 16,
+            "rx_fifo_margin_words": 30,
+            "dedicated_tx_fifo": true,
+            "double_buffer": false,
+            "max_packet_size": 64
+          },
           "pins": [
             {
               "pin": "PA10",
@@ -25453,6 +25492,19 @@
               "register": "AHB1LPENR",
               "field": "USB_OTG_HSLPEN"
             }
+          },
+          "usb": {
+            "kind": "Otg",
+            "speed": "High",
+            "device_endpoints": 9,
+            "host_channels": 16,
+            "ram_words": 1024,
+            "tx_fifo_count": 9,
+            "tx_fifo_min_words": 16,
+            "rx_fifo_margin_words": 30,
+            "dedicated_tx_fifo": true,
+            "double_buffer": false,
+            "max_packet_size": 512
           },
           "pins": [
             {
@@ -27024,21 +27076,10 @@
     }
   ],
   "power": {
-    "dialect": "DomainPdds",
     "stopwuck": true,
     "modes": [
       {
-        "kind": "Stop0",
-        "selector": 0,
-        "min_svos": 3,
-        "surviving_clocks": [
-          "HSI",
-          "CSI",
-          "LSE",
-          "LSI"
-        ],
-        "min_residency_us": 100,
-        "exit_latency_us": 30
+        "kind": "Stop"
       }
     ]
   }

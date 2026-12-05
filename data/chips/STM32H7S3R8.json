@@ -5529,6 +5529,19 @@
               "field": "USB_OTG_FSLPEN"
             }
           },
+          "usb": {
+            "kind": "Otg",
+            "speed": "Full",
+            "device_endpoints": 6,
+            "host_channels": 12,
+            "ram_words": 320,
+            "tx_fifo_count": 6,
+            "tx_fifo_min_words": 16,
+            "rx_fifo_margin_words": 30,
+            "dedicated_tx_fifo": true,
+            "double_buffer": false,
+            "max_packet_size": 64
+          },
           "pins": [
             {
               "pin": "PA8",
@@ -6644,21 +6657,10 @@
     }
   ],
   "power": {
-    "dialect": "DomainPdds",
     "stopwuck": true,
     "modes": [
       {
-        "kind": "Stop0",
-        "selector": 0,
-        "min_svos": 3,
-        "surviving_clocks": [
-          "HSI",
-          "CSI",
-          "LSE",
-          "LSI"
-        ],
-        "min_residency_us": 100,
-        "exit_latency_us": 30
+        "kind": "Stop"
       }
     ]
   }

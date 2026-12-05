@@ -6663,6 +6663,17 @@
               "field": "USBLPEN"
             }
           },
+          "usb": {
+            "kind": "Pma",
+            "speed": "Full",
+            "device_endpoints": 8,
+            "host_channels": 8,
+            "ram_bytes": 2048,
+            "dedicated_tx_fifo": false,
+            "double_buffer": true,
+            "pma_granularity": 4,
+            "max_packet_size": 64
+          },
           "pins": [
             {
               "pin": "PA11",
@@ -7455,21 +7466,10 @@
     }
   ],
   "power": {
-    "dialect": "PmcrSvos",
     "stopwuck": true,
     "modes": [
       {
-        "kind": "Stop0",
-        "selector": 0,
-        "min_svos": 3,
-        "surviving_clocks": [
-          "HSI",
-          "CSI",
-          "LSE",
-          "LSI"
-        ],
-        "min_residency_us": 20,
-        "exit_latency_us": 15
+        "kind": "Stop"
       }
     ]
   }

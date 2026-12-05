@@ -42,6 +42,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA0",
@@ -220,6 +221,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &adccommon::REGISTERS,
         }),
         rcc: None,
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -269,6 +271,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA0",
@@ -474,6 +477,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[],
         dma_channels: &[
             PeripheralDmaChannel {
@@ -554,6 +558,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA0",
@@ -637,6 +642,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA12",
@@ -720,6 +726,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA0",
@@ -803,6 +810,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PB0",
@@ -876,6 +884,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PB0",
@@ -954,6 +963,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA10",
@@ -1032,6 +1042,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PB12",
@@ -1105,6 +1116,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PB12",
@@ -1168,6 +1180,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[],
         dma_channels: &[
             PeripheralDmaChannel {
@@ -1248,6 +1261,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -1297,6 +1311,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[PeripheralPin {
             pin: "PA4",
             signal: "OUT1",
@@ -1370,6 +1385,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[],
         dma_channels: &[
             PeripheralDmaChannel {
@@ -1439,6 +1455,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[PeripheralPin {
             pin: "PA5",
             signal: "OUT1",
@@ -1512,6 +1529,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[],
         dma_channels: &[
             PeripheralDmaChannel {
@@ -1581,6 +1599,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[],
         dma_channels: &[
             PeripheralDmaChannel {
@@ -1650,6 +1669,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[],
         dma_channels: &[
             PeripheralDmaChannel {
@@ -1719,6 +1739,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[],
         dma_channels: &[
             PeripheralDmaChannel {
@@ -1788,6 +1809,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[],
         dma_channels: &[
             PeripheralDmaChannel {
@@ -1825,6 +1847,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &dbgmcu::REGISTERS,
         }),
         rcc: None,
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -1869,6 +1892,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: Some(50),
             },
         }),
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -1889,6 +1913,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &exti::REGISTERS,
         }),
         rcc: None,
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2003,6 +2028,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA11",
@@ -2070,6 +2096,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &fdcanram::REGISTERS,
         }),
         rcc: None,
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2087,6 +2114,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &fdcanram::REGISTERS,
         }),
         rcc: None,
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2128,6 +2156,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2175,6 +2204,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[],
         dma_channels: &[
             PeripheralDmaChannel {
@@ -2255,6 +2285,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2324,6 +2355,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2393,6 +2425,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2437,6 +2470,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2481,6 +2515,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2525,6 +2560,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2569,6 +2605,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2613,6 +2650,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2657,6 +2695,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2701,6 +2740,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2718,6 +2758,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &gtzc::REGISTERS,
         }),
         rcc: None,
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2735,6 +2776,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &gtzc::REGISTERS,
         }),
         rcc: None,
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2779,6 +2821,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[],
         dma_channels: &[
             PeripheralDmaChannel {
@@ -2843,6 +2886,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA10",
@@ -3304,6 +3348,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: Some(21),
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA15",
@@ -3426,6 +3471,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: Some(22),
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA10",
@@ -3558,6 +3604,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: Some(24),
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA11",
@@ -3695,6 +3742,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &icache::REGISTERS,
         }),
         rcc: None,
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -3715,6 +3763,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &iwdg::REGISTERS,
         }),
         rcc: None,
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -3767,6 +3816,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: Some(38),
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA1",
@@ -3924,6 +3974,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: Some(37),
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA10",
@@ -4085,6 +4136,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -4105,6 +4157,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &pwr::REGISTERS,
         }),
         rcc: None,
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA0",
@@ -4204,6 +4257,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -4225,6 +4279,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40026000,
         registers: None,
         rcc: None,
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -4237,6 +4292,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40026040,
         registers: None,
         rcc: None,
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -4254,6 +4310,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &rcc::REGISTERS,
         }),
         rcc: None,
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA12",
@@ -4361,6 +4418,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -4410,6 +4468,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA1",
@@ -4505,6 +4564,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: Some(40),
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA14",
@@ -4691,6 +4751,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: Some(41),
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA11",
@@ -4919,6 +4980,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -4936,6 +4998,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &tamp::REGISTERS,
         }),
         rcc: None,
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA0",
@@ -5019,6 +5082,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA10",
@@ -5356,6 +5420,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA1",
@@ -5449,6 +5514,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA0",
@@ -5542,6 +5608,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PB6",
@@ -5635,6 +5702,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA11",
@@ -5728,6 +5796,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PB12",
@@ -5826,6 +5895,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA1",
@@ -6050,6 +6120,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA12",
@@ -6201,6 +6272,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA10",
@@ -6347,6 +6419,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA0",
@@ -6597,6 +6670,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[],
         dma_channels: &[
             PeripheralDmaChannel {
@@ -6691,6 +6765,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[],
         dma_channels: &[
             PeripheralDmaChannel {
@@ -6785,6 +6860,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[],
         dma_channels: &[
             PeripheralDmaChannel {
@@ -6879,6 +6955,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[],
         dma_channels: &[
             PeripheralDmaChannel {
@@ -6973,6 +7050,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA0",
@@ -7339,6 +7417,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA5",
@@ -7405,6 +7484,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &tscal::REGISTERS,
         }),
         rcc: None,
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -7422,6 +7502,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &tscal::REGISTERS,
         }),
         rcc: None,
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -7471,6 +7552,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: Some(28),
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA0",
@@ -7637,6 +7719,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: Some(29),
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA5",
@@ -7768,6 +7851,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: Some(30),
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA8",
@@ -7857,6 +7941,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &uid::REGISTERS,
         }),
         rcc: None,
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -7906,6 +7991,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: Some(25),
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA10",
@@ -8052,6 +8138,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: Some(26),
             },
         }),
+        usb: None,
         pins: &[
             PeripheralPin {
                 pin: "PA0",
@@ -8193,6 +8280,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -8210,6 +8298,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &vrefintcal::REGISTERS,
         }),
         rcc: None,
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -8251,6 +8340,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
+        usb: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,

@@ -108,15 +108,9 @@ pub static METADATA: Metadata = Metadata {
     dma_channels: DMA_CHANNELS,
     pins: PINS,
     power: Some(Power {
-        dialect: PowerDialect::PmcrSvos,
         stopwuck: true,
         modes: &[PowerMode {
-            kind: PowerModeKind::Stop0,
-            selector: 0,
-            min_svos: Some(3),
-            surviving_clocks: &["HSI", "CSI", "LSE", "LSI"],
-            min_residency_us: 20,
-            exit_latency_us: 15,
+            kind: PowerModeKind::Stop,
         }],
     }),
     adc_calibration: Some(AdcCalibration {

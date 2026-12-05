@@ -547,7 +547,8 @@
               "modes": {
                 "stop0": true,
                 "stop1": true,
-                "stop2": true
+                "stop2": true,
+                "stop3": true
               },
               "wake_capable": true
             }
@@ -580,7 +581,8 @@
               "modes": {
                 "stop0": true,
                 "stop1": true,
-                "stop2": true
+                "stop2": true,
+                "stop3": true
               },
               "wake_capable": true
             }
@@ -613,7 +615,8 @@
               "modes": {
                 "stop0": true,
                 "stop1": true,
-                "stop2": true
+                "stop2": true,
+                "stop3": true
               },
               "wake_capable": true
             }
@@ -646,7 +649,8 @@
               "modes": {
                 "stop0": true,
                 "stop1": true,
-                "stop2": true
+                "stop2": true,
+                "stop3": true
               },
               "wake_capable": true
             }
@@ -1266,7 +1270,8 @@
               "modes": {
                 "stop0": true,
                 "stop1": true,
-                "stop2": true
+                "stop2": true,
+                "stop3": true
               },
               "wake_capable": true
             }
@@ -1439,7 +1444,8 @@
               "modes": {
                 "stop0": true,
                 "stop1": true,
-                "stop2": true
+                "stop2": true,
+                "stop3": true
               },
               "autonomous": true,
               "wake_capable": true
@@ -1675,7 +1681,8 @@
               "modes": {
                 "stop0": true,
                 "stop1": true,
-                "stop2": true
+                "stop2": true,
+                "stop3": true
               },
               "wake_capable": true
             }
@@ -2080,6 +2087,17 @@
               "register": "APB2SMENR",
               "field": "USBSMEN"
             }
+          },
+          "usb": {
+            "kind": "Pma",
+            "speed": "Full",
+            "device_endpoints": 8,
+            "host_channels": 8,
+            "ram_bytes": 2048,
+            "dedicated_tx_fifo": false,
+            "double_buffer": true,
+            "pma_granularity": 4,
+            "max_packet_size": 64
           },
           "pins": [
             {
@@ -2508,40 +2526,18 @@
     }
   ],
   "power": {
-    "dialect": "LpmsSrWuscr",
     "modes": [
       {
-        "kind": "Stop0",
-        "selector": 0,
-        "surviving_clocks": [
-          "HSI",
-          "LSE",
-          "LSI"
-        ],
-        "min_residency_us": 100,
-        "exit_latency_us": 20
+        "kind": "Stop0"
       },
       {
-        "kind": "Stop1",
-        "selector": 1,
-        "surviving_clocks": [
-          "HSI",
-          "LSE",
-          "LSI"
-        ],
-        "min_residency_us": 500,
-        "exit_latency_us": 40
+        "kind": "Stop1"
       },
       {
-        "kind": "Stop2",
-        "selector": 2,
-        "surviving_clocks": [
-          "HSI",
-          "LSE",
-          "LSI"
-        ],
-        "min_residency_us": 900,
-        "exit_latency_us": 70
+        "kind": "Stop2"
+      },
+      {
+        "kind": "Stop3"
       }
     ]
   }

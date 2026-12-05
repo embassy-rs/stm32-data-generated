@@ -12957,6 +12957,19 @@
               "field": "OTG1LPEN"
             }
           },
+          "usb": {
+            "kind": "Otg",
+            "speed": "High",
+            "device_endpoints": 9,
+            "host_channels": 16,
+            "ram_words": 1024,
+            "tx_fifo_count": 9,
+            "tx_fifo_min_words": 16,
+            "rx_fifo_margin_words": 30,
+            "dedicated_tx_fifo": true,
+            "double_buffer": false,
+            "max_packet_size": 512
+          },
           "interrupts": [
             {
               "signal": "EP1_IN",
@@ -13002,6 +13015,19 @@
               "register": "AHB5LPENR",
               "field": "OTG2LPEN"
             }
+          },
+          "usb": {
+            "kind": "Otg",
+            "speed": "High",
+            "device_endpoints": 9,
+            "host_channels": 16,
+            "ram_words": 1024,
+            "tx_fifo_count": 9,
+            "tx_fifo_min_words": 16,
+            "rx_fifo_margin_words": 30,
+            "dedicated_tx_fifo": true,
+            "double_buffer": false,
+            "max_packet_size": 512
           },
           "interrupts": [
             {
@@ -14815,20 +14841,10 @@
     }
   ],
   "power": {
-    "dialect": "DomainPdds",
     "stopwuck": true,
     "modes": [
       {
-        "kind": "Stop0",
-        "selector": 0,
-        "surviving_clocks": [
-          "HSI",
-          "MSI",
-          "LSE",
-          "LSI"
-        ],
-        "min_residency_us": 100,
-        "exit_latency_us": 30
+        "kind": "Stop"
       }
     ]
   }

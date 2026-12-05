@@ -12318,6 +12318,19 @@
               "wake_capable": true
             }
           },
+          "usb": {
+            "kind": "Otg",
+            "speed": "High",
+            "device_endpoints": 9,
+            "host_channels": 16,
+            "ram_words": 1024,
+            "tx_fifo_count": 9,
+            "tx_fifo_min_words": 16,
+            "rx_fifo_margin_words": 30,
+            "dedicated_tx_fifo": true,
+            "double_buffer": false,
+            "max_packet_size": 512
+          },
           "pins": [
             {
               "pin": "PA10",
@@ -13432,54 +13445,19 @@
     }
   ],
   "power": {
-    "dialect": "LpmsSrWuscr",
     "stopwuck": true,
     "modes": [
       {
-        "kind": "Stop0",
-        "selector": 0,
-        "surviving_clocks": [
-          "HSI",
-          "MSIK",
-          "LSE",
-          "LSI"
-        ],
-        "min_residency_us": 100,
-        "exit_latency_us": 23
+        "kind": "Stop0"
       },
       {
-        "kind": "Stop1",
-        "selector": 1,
-        "surviving_clocks": [
-          "HSI",
-          "MSIK",
-          "LSE",
-          "LSI"
-        ],
-        "min_residency_us": 500,
-        "exit_latency_us": 37
+        "kind": "Stop1"
       },
       {
-        "kind": "Stop2",
-        "selector": 2,
-        "surviving_clocks": [
-          "HSI",
-          "MSIK",
-          "LSE",
-          "LSI"
-        ],
-        "min_residency_us": 900,
-        "exit_latency_us": 58
+        "kind": "Stop2"
       },
       {
-        "kind": "Stop3",
-        "selector": 3,
-        "surviving_clocks": [
-          "LSE",
-          "LSI"
-        ],
-        "min_residency_us": 200000,
-        "exit_latency_us": 130
+        "kind": "Stop3"
       }
     ]
   }

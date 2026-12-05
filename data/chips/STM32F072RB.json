@@ -4842,14 +4842,12 @@
           },
           "usb": {
             "kind": "Pma",
+            "ram_bytes": 1024,
+            "granularity": 2,
+            "double_buffer": true,
             "speed": "Full",
             "device_endpoints": 8,
-            "host_channels": 8,
-            "ram_bytes": 1024,
-            "dedicated_tx_fifo": false,
-            "double_buffer": true,
-            "pma_granularity": 2,
-            "max_packet_size": 64
+            "host_channels": 8
           },
           "pins": [
             {

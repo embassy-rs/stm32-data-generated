@@ -4162,19 +4162,18 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         }),
         usb: Some(PeripheralUsb {
-            kind: UsbKind::Pma,
+            kind: UsbKind::Pma(UsbPma {
+                ram_bytes: 512,
+                granularity: 2,
+                double_buffer: true,
+            }),
             speed: UsbSpeed::Full,
             device_endpoints: 8,
             host_channels: 8,
-            ram_words: None,
-            ram_bytes: Some(512),
-            tx_fifo_count: None,
-            tx_fifo_min_words: None,
-            rx_fifo_margin_words: None,
-            dedicated_tx_fifo: false,
-            double_buffer: true,
-            pma_granularity: Some(2),
-            max_packet_size: 64,
+            phys: &[UsbPhy::Internal],
+            vbus_sensing: false,
+            id_pin: false,
+            sof_output: false,
         }),
         pins: &[
             PeripheralPin {

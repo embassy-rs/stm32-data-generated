@@ -62,10 +62,7 @@ pub static METADATA: Metadata = Metadata {
     dma_channels: DMA_CHANNELS,
     pins: PINS,
     power: Some(Power {
-        stopwuck: false,
-        modes: &[PowerMode {
-            kind: PowerModeKind::Deepstop,
-        }],
+        modes: &[PowerMode::Sleep, PowerMode::Deepstop],
     }),
     adc_calibration: None,
 };

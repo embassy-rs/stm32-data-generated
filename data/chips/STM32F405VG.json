@@ -987,10 +987,14 @@
               "register": "APB2ENR",
               "field": "ADC1EN"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB2LPENR",
               "field": "ADC1LPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -1231,10 +1235,14 @@
               "register": "APB2ENR",
               "field": "ADC2EN"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB2LPENR",
               "field": "ADC2LPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -1466,10 +1474,14 @@
               "register": "APB2ENR",
               "field": "ADC3EN"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB2LPENR",
               "field": "ADC3LPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -1673,10 +1685,14 @@
               "register": "APB1RSTR",
               "field": "CAN1RST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB1LPENR",
               "field": "CAN1LPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -1748,10 +1764,14 @@
               "register": "APB1RSTR",
               "field": "CAN2RST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB1LPENR",
               "field": "CAN2LPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -1813,10 +1833,14 @@
               "register": "AHB1RSTR",
               "field": "CRCRST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "AHB1LPENR",
               "field": "CRCLPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           }
         },
         {
@@ -1838,10 +1862,14 @@
               "register": "APB1RSTR",
               "field": "DACRST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB1LPENR",
               "field": "DACLPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -1930,10 +1958,14 @@
               "register": "AHB1RSTR",
               "field": "DMA1RST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "AHB1LPENR",
               "field": "DMA1LPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "interrupts": [
             {
@@ -1997,10 +2029,14 @@
               "register": "AHB1RSTR",
               "field": "DMA2RST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "AHB1LPENR",
               "field": "DMA2LPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "interrupts": [
             {
@@ -2154,10 +2190,14 @@
               "register": "AHB3RSTR",
               "field": "FSMCRST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "AHB3LPENR",
               "field": "FSMCLPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -2442,17 +2482,14 @@
               "register": "AHB1RSTR",
               "field": "GPIOARST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "AHB1LPENR",
               "field": "GPIOALPEN"
-            },
-            "low_power": {
-              "modes": {
-                "stop0": true,
-                "stop1": true
-              },
-              "wake_capable": true
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           }
         },
         {
@@ -2474,17 +2511,14 @@
               "register": "AHB1RSTR",
               "field": "GPIOBRST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "AHB1LPENR",
               "field": "GPIOBLPEN"
-            },
-            "low_power": {
-              "modes": {
-                "stop0": true,
-                "stop1": true
-              },
-              "wake_capable": true
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           }
         },
         {
@@ -2506,17 +2540,14 @@
               "register": "AHB1RSTR",
               "field": "GPIOCRST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "AHB1LPENR",
               "field": "GPIOCLPEN"
-            },
-            "low_power": {
-              "modes": {
-                "stop0": true,
-                "stop1": true
-              },
-              "wake_capable": true
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           }
         },
         {
@@ -2538,17 +2569,14 @@
               "register": "AHB1RSTR",
               "field": "GPIODRST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "AHB1LPENR",
               "field": "GPIODLPEN"
-            },
-            "low_power": {
-              "modes": {
-                "stop0": true,
-                "stop1": true
-              },
-              "wake_capable": true
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           }
         },
         {
@@ -2570,17 +2598,14 @@
               "register": "AHB1RSTR",
               "field": "GPIOERST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "AHB1LPENR",
               "field": "GPIOELPEN"
-            },
-            "low_power": {
-              "modes": {
-                "stop0": true,
-                "stop1": true
-              },
-              "wake_capable": true
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           }
         },
         {
@@ -2602,17 +2627,14 @@
               "register": "AHB1RSTR",
               "field": "GPIOFRST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "AHB1LPENR",
               "field": "GPIOFLPEN"
-            },
-            "low_power": {
-              "modes": {
-                "stop0": true,
-                "stop1": true
-              },
-              "wake_capable": true
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           }
         },
         {
@@ -2634,17 +2656,14 @@
               "register": "AHB1RSTR",
               "field": "GPIOGRST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "AHB1LPENR",
               "field": "GPIOGLPEN"
-            },
-            "low_power": {
-              "modes": {
-                "stop0": true,
-                "stop1": true
-              },
-              "wake_capable": true
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           }
         },
         {
@@ -2666,17 +2685,14 @@
               "register": "AHB1RSTR",
               "field": "GPIOHRST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "AHB1LPENR",
               "field": "GPIOHLPEN"
-            },
-            "low_power": {
-              "modes": {
-                "stop0": true,
-                "stop1": true
-              },
-              "wake_capable": true
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           }
         },
         {
@@ -2698,17 +2714,14 @@
               "register": "AHB1RSTR",
               "field": "GPIOIRST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "AHB1LPENR",
               "field": "GPIOILPEN"
-            },
-            "low_power": {
-              "modes": {
-                "stop0": true,
-                "stop1": true
-              },
-              "wake_capable": true
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           }
         },
         {
@@ -2730,10 +2743,14 @@
               "register": "APB1RSTR",
               "field": "I2C1RST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB1LPENR",
               "field": "I2C1LPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -2814,10 +2831,14 @@
               "register": "APB1RSTR",
               "field": "I2C2RST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB1LPENR",
               "field": "I2C2LPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -2883,10 +2904,14 @@
               "register": "APB1RSTR",
               "field": "I2C3RST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB1LPENR",
               "field": "I2C3LPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -2948,6 +2973,10 @@
               "field": "SPI2RST"
             }
           },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
+          },
           "interrupts": [
             {
               "signal": "GLOBAL",
@@ -2986,6 +3015,10 @@
               "register": "APB1RSTR",
               "field": "SPI3RST"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "interrupts": [
             {
@@ -3039,17 +3072,14 @@
               "register": "APB1RSTR",
               "field": "PWRRST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB1LPENR",
               "field": "PWRLPEN"
-            },
-            "low_power": {
-              "modes": {
-                "stop0": true,
-                "stop1": true
-              },
-              "wake_capable": true
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -3125,10 +3155,14 @@
               "register": "AHB2RSTR",
               "field": "RNGRST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "AHB2LPENR",
               "field": "RNGLPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "interrupts": [
             {
@@ -3195,10 +3229,14 @@
               "register": "APB2RSTR",
               "field": "SDIORST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB2LPENR",
               "field": "SDIOLPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -3310,10 +3348,14 @@
               "register": "APB2RSTR",
               "field": "SPI1RST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB2LPENR",
               "field": "SPI1LPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -3405,10 +3447,14 @@
               "register": "APB1RSTR",
               "field": "SPI2RST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB1LPENR",
               "field": "SPI2LPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -3535,10 +3581,14 @@
               "register": "APB1RSTR",
               "field": "SPI3RST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB1LPENR",
               "field": "SPI3LPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -3675,17 +3725,14 @@
               "register": "APB2RSTR",
               "field": "SYSCFGRST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB2LPENR",
               "field": "SYSCFGLPEN"
-            },
-            "low_power": {
-              "modes": {
-                "stop0": true,
-                "stop1": true
-              },
-              "wake_capable": true
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           }
         },
         {
@@ -3707,10 +3754,14 @@
               "register": "APB2RSTR",
               "field": "TIM1RST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB2LPENR",
               "field": "TIM1LPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -3928,10 +3979,14 @@
               "register": "APB2RSTR",
               "field": "TIM10RST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB2LPENR",
               "field": "TIM10LPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -3994,10 +4049,14 @@
               "register": "APB2RSTR",
               "field": "TIM11RST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB2LPENR",
               "field": "TIM11LPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -4060,10 +4119,14 @@
               "register": "APB1RSTR",
               "field": "TIM12RST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB1LPENR",
               "field": "TIM12LPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -4131,10 +4194,14 @@
               "register": "APB1RSTR",
               "field": "TIM13RST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB1LPENR",
               "field": "TIM13LPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -4197,10 +4264,14 @@
               "register": "APB1RSTR",
               "field": "TIM14RST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB1LPENR",
               "field": "TIM14LPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -4263,10 +4334,14 @@
               "register": "APB1RSTR",
               "field": "TIM2RST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB1LPENR",
               "field": "TIM2LPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -4421,10 +4496,14 @@
               "register": "APB1RSTR",
               "field": "TIM3RST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB1LPENR",
               "field": "TIM3LPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -4569,10 +4648,14 @@
               "register": "APB1RSTR",
               "field": "TIM4RST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB1LPENR",
               "field": "TIM4LPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -4697,10 +4780,14 @@
               "register": "APB1RSTR",
               "field": "TIM5RST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB1LPENR",
               "field": "TIM5LPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -4825,10 +4912,14 @@
               "register": "APB1RSTR",
               "field": "TIM6RST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB1LPENR",
               "field": "TIM6LPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "interrupts": [
             {
@@ -4891,10 +4982,14 @@
               "register": "APB1RSTR",
               "field": "TIM7RST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB1LPENR",
               "field": "TIM7LPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "interrupts": [
             {
@@ -4962,10 +5057,14 @@
               "register": "APB2RSTR",
               "field": "TIM8RST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB2LPENR",
               "field": "TIM8LPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -5123,10 +5222,14 @@
               "register": "APB2RSTR",
               "field": "TIM9RST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB2LPENR",
               "field": "TIM9LPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -5222,10 +5325,14 @@
               "register": "APB1RSTR",
               "field": "UART4RST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB1LPENR",
               "field": "UART4LPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -5287,10 +5394,14 @@
               "register": "APB1RSTR",
               "field": "UART5RST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB1LPENR",
               "field": "UART5LPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -5351,10 +5462,14 @@
               "register": "APB2RSTR",
               "field": "USART1RST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB2LPENR",
               "field": "USART1LPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -5436,10 +5551,14 @@
               "register": "APB1RSTR",
               "field": "USART2RST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB1LPENR",
               "field": "USART2LPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -5531,10 +5650,14 @@
               "register": "APB1RSTR",
               "field": "USART3RST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB1LPENR",
               "field": "USART3LPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -5646,10 +5769,14 @@
               "register": "APB2RSTR",
               "field": "USART6RST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB2LPENR",
               "field": "USART6LPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -5716,32 +5843,14 @@
               "register": "AHB2RSTR",
               "field": "USB_OTG_FSRST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "AHB2LPENR",
               "field": "USB_OTG_FSLPEN"
-            },
-            "low_power": {
-              "modes": {
-                "stop0": true,
-                "stop1": true
-              },
-              "wake_capable": true,
-              "wake_exti": 18
             }
           },
-          "usb": {
-            "kind": "Otg",
-            "ram_words": 320,
-            "tx_fifo_count": 4,
-            "tx_fifo_min_words": 16,
-            "rx_fifo_margin_words": 30,
-            "dedicated_tx_fifo": true,
-            "speed": "Full",
-            "device_endpoints": 4,
-            "host_channels": 8,
-            "vbus_sensing": true,
-            "id_pin": true,
-            "sof_output": true
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -5807,36 +5916,14 @@
               "register": "AHB1RSTR",
               "field": "USB_OTG_HSRST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "AHB1LPENR",
               "field": "USB_OTG_HSLPEN"
-            },
-            "low_power": {
-              "modes": {
-                "stop0": true,
-                "stop1": true
-              },
-              "wake_capable": true,
-              "wake_exti": 20
             }
           },
-          "usb": {
-            "kind": "Otg",
-            "ram_words": 1024,
-            "tx_fifo_count": 6,
-            "tx_fifo_min_words": 16,
-            "rx_fifo_margin_words": 30,
-            "dedicated_tx_fifo": true,
-            "speed": "High",
-            "device_endpoints": 6,
-            "host_channels": 12,
-            "phys": [
-              "Internal",
-              "Ulpi"
-            ],
-            "vbus_sensing": true,
-            "id_pin": true,
-            "sof_output": true
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "pins": [
             {
@@ -5975,10 +6062,14 @@
               "register": "APB1RSTR",
               "field": "WWDGRST"
             },
-            "stop_enable": {
+            "sleep_enable": {
               "register": "APB1LPENR",
               "field": "WWDGLPEN"
             }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "StopLp"
           },
           "interrupts": [
             {
@@ -6641,12 +6732,9 @@
   ],
   "power": {
     "modes": [
-      {
-        "kind": "StopMr"
-      },
-      {
-        "kind": "StopLp"
-      }
+      "Sleep",
+      "StopMr",
+      "StopLp"
     ]
   }
 }

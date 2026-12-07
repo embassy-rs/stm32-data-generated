@@ -138,26 +138,23 @@ pub struct Metadata {
 
 #[derive(Debug, Eq, PartialEq, Clone)]
 pub struct Power {
-    pub stopwuck: bool,
+    /// The modes the CPU can sleep in and resume from with program, peripheral-register and I/O
+    /// state kept, ordered from shallowest (always `Sleep`) to deepest.
     pub modes: &'static [PowerMode],
 }
 
+/// A power mode, named as in the reference manual.
 #[derive(Debug, Eq, PartialEq, Clone, Copy)]
-pub enum PowerModeKind {
+pub enum PowerMode {
+    Sleep,
     Stop0,
     Stop1,
     Stop2,
-    Stop3,
     StopMr,
     StopLp,
     Stop,
     Deepstop,
     UltraDeepstop,
-}
-
-#[derive(Debug, Eq, PartialEq, Clone)]
-pub struct PowerMode {
-    pub kind: PowerModeKind,
 }
 
 #[derive(Debug, Eq, PartialEq, Clone, Copy)]
@@ -243,7 +240,8 @@ pub struct Peripheral {
     pub address: u64,
     pub registers: Option<PeripheralRegisters>,
     pub rcc: Option<PeripheralRcc>,
-    pub usb: Option<PeripheralUsb>,
+    /// Set on every peripheral with `rcc` when the chip has `power`.
+    pub power: Option<PeripheralPower>,
     pub pins: &'static [PeripheralPin],
     pub dma_channels: &'static [PeripheralDmaChannel],
     /// Memory regions this DMA controller is allowed to access, by name
@@ -287,9 +285,13 @@ pub struct PeripheralRcc {
     pub kernel_clock: PeripheralRccKernelClock,
     pub enable: Option<PeripheralRccRegister>,
     pub reset: Option<PeripheralRccRegister>,
+    /// Keeps the clock on while the CPU sleeps: `xxSMEN`, `xxLPEN` or `xxSLPEN`,
+    /// depending on the family. On some families it also gates the clock in Stop.
+    pub sleep_enable: Option<PeripheralRccRegister>,
+    /// Keeps the clock on in Stop, separate from `sleep_enable`: `xxSTPEN` (U3).
     pub stop_enable: Option<PeripheralRccRegister>,
+    /// Autonomous mode enable: `xxAMEN` in `SRDAMR` (U5, H7A3/B3) or `D3AMR` (H7).
     pub autonomous_enable: Option<PeripheralRccRegister>,
-    pub low_power: PeripheralLowPower,
 }
 
 #[derive(Debug, Eq, PartialEq, Clone)]
@@ -315,85 +317,14 @@ pub struct PeripheralRccMux {
     pub prescaler: Option<PeripheralRccRegister>,
 }
 
-#[derive(Debug, Eq, PartialEq, Clone, Default)]
-pub struct PeripheralLowPower {
-    pub modes: StopModes,
-    pub autonomous: bool,
-    pub wake_capable: bool,
-    pub wake_exti: Option<u8>,
-}
-
-/// USB controller capabilities, mirrored from `data/usb.yaml`.
-#[derive(Debug, Eq, PartialEq, Clone)]
-pub struct PeripheralUsb {
-    pub kind: UsbKind,
-    pub speed: UsbSpeed,
-    /// Number of device endpoints, including EP0.
-    pub device_endpoints: u8,
-    /// Number of host channels (pipes).
-    pub host_channels: u8,
-    /// PHYs available to this instance.
-    pub phys: &'static [UsbPhy],
-    /// True if VBUS sensing is available.
-    pub vbus_sensing: bool,
-    /// True if the OTG ID pin is available.
-    pub id_pin: bool,
-    /// True if a SOF output pin is available.
-    pub sof_output: bool,
-}
-
-#[derive(Debug, Eq, PartialEq, Clone)]
-pub enum UsbKind {
-    /// Synopsys OTG core with a DFIFO.
-    Otg(UsbOtg),
-    /// Full-speed core with a packet memory area and BTABLE.
-    Pma(UsbPma),
-}
-
+/// The deepest power modes a peripheral tolerates. Both are one of the chip's `Power::modes`.
 #[derive(Debug, Eq, PartialEq, Clone, Copy)]
-pub struct UsbOtg {
-    /// DFIFO size in 32-bit words.
-    pub ram_words: u16,
-    /// Number of dedicated TX FIFOs.
-    pub tx_fifo_count: u8,
-    /// Minimum TX FIFO size, in words.
-    pub tx_fifo_min_words: u16,
-    /// Fixed RX FIFO safety margin, in words.
-    pub rx_fifo_margin_words: u16,
-    /// True if each IN endpoint has its own TX FIFO (device mode).
-    pub dedicated_tx_fifo: bool,
-}
-
-#[derive(Debug, Eq, PartialEq, Clone, Copy)]
-pub struct UsbPma {
-    /// PMA size in bytes.
-    pub ram_bytes: u16,
-    /// PMA allocation granularity, in bytes.
-    pub granularity: u8,
-    /// True if the controller can double-buffer bulk endpoints.
-    pub double_buffer: bool,
-}
-
-#[derive(Debug, Eq, PartialEq, Clone, Copy)]
-pub enum UsbPhy {
-    /// PHY integrated in the STM32.
-    Internal,
-    /// External high-speed PHY behind the ULPI interface.
-    Ulpi,
-}
-
-#[derive(Debug, Eq, PartialEq, Clone, Copy)]
-pub enum UsbSpeed {
-    Full,
-    High,
-}
-
-#[derive(Debug, Eq, PartialEq, Clone, Copy, Default)]
-pub struct StopModes {
-    pub stop0: bool,
-    pub stop1: bool,
-    pub stop2: bool,
-    pub stop3: bool,
+pub struct PeripheralPower {
+    /// While operating: it keeps working, provided its kernel clock is one that runs (or is
+    /// started on demand) in that mode.
+    pub active_deepest_mode: PowerMode,
+    /// While enabled and idle: its registers are kept, and it may stay enabled.
+    pub idle_deepest_mode: PowerMode,
 }
 
 #[derive(Debug, Eq, PartialEq, Clone)]

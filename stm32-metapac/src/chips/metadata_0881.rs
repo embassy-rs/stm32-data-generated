@@ -5,7 +5,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x48003000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA0",
@@ -157,7 +157,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x48003300,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -170,7 +170,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x48003100,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA4",
@@ -277,7 +277,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x5c005000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -295,7 +295,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &cec::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA15",
@@ -322,7 +322,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x58009000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -335,7 +335,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x4c004000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -353,7 +353,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &cryp::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -374,7 +374,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &cryp::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -390,7 +390,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40017000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA4",
@@ -417,7 +417,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x50081000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -435,7 +435,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &dcmi::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA10",
@@ -722,7 +722,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &dfsdm::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PB0",
@@ -1103,7 +1103,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &dma::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -1154,7 +1154,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &dma::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -1205,7 +1205,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &dmamux::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -1226,7 +1226,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &dsihost::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PB11",
@@ -1268,7 +1268,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &dts::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -1289,7 +1289,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &exti::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -1372,7 +1372,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &can::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA11",
@@ -1449,7 +1449,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &can::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PB12",
@@ -1501,7 +1501,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &fdcanram::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -1519,7 +1519,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &fdcanram::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -1537,7 +1537,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &fmc::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PB7",
@@ -1924,7 +1924,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &gpio::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -1942,7 +1942,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &gpio::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -1960,7 +1960,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &gpio::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -1978,7 +1978,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &gpio::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -1996,7 +1996,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &gpio::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2014,7 +2014,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &gpio::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2032,7 +2032,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &gpio::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2050,7 +2050,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &gpio::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2068,7 +2068,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &gpio::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2086,7 +2086,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &gpio::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2104,7 +2104,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &gpio::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2122,7 +2122,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &gpio::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2135,7 +2135,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x59000000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2151,7 +2151,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x54002000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2167,7 +2167,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x4c002000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2183,7 +2183,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x5002a000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA4",
@@ -2292,7 +2292,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x4c000000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2308,7 +2308,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40012000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PB5",
@@ -2401,7 +2401,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40013000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PB10",
@@ -2519,7 +2519,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40014000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA8",
@@ -2572,7 +2572,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x5c002000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PB5",
@@ -2700,7 +2700,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40015000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA11",
@@ -2778,7 +2778,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x5c009000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA11",
@@ -2866,7 +2866,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x4c001000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2901,7 +2901,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &iwdg::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2919,7 +2919,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &iwdg::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2932,7 +2932,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40009000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PD12",
@@ -2989,7 +2989,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x50021000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PB10",
@@ -3041,7 +3041,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x50022000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[PeripheralPin {
             pin: "PA1",
             signal: "OUT",
@@ -3061,7 +3061,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x50023000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[PeripheralPin {
             pin: "PA2",
             signal: "OUT",
@@ -3081,7 +3081,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x50024000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[PeripheralPin {
             pin: "PA3",
             signal: "OUT",
@@ -3101,7 +3101,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x5a001000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA1",
@@ -3669,7 +3669,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x58000000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -3685,7 +3685,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x50001000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA0",
@@ -3756,7 +3756,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &quadspi::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA1",
@@ -3923,7 +3923,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &rcc::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA13",
@@ -4001,7 +4001,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &rng::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -4022,7 +4022,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &rng::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -4038,7 +4038,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x5c004000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PB15",
@@ -4090,7 +4090,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x4400a000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PB2",
@@ -4253,7 +4253,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x4400b000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA0",
@@ -4391,7 +4391,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x4400c000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PD0",
@@ -4459,7 +4459,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x50027000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA10",
@@ -4667,7 +4667,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x58005000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA15",
@@ -4814,7 +4814,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x58007000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA0",
@@ -4991,7 +4991,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x48004000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PD0",
@@ -5078,7 +5078,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x4000d000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PC4",
@@ -5135,7 +5135,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x44004000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA15",
@@ -5282,7 +5282,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x4000b000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA11",
@@ -5479,7 +5479,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x4000c000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA10",
@@ -5646,7 +5646,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x44005000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PE11",
@@ -5703,7 +5703,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x44009000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PF11",
@@ -5780,7 +5780,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x5c001000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA15",
@@ -5877,7 +5877,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x50020000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -5890,7 +5890,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x5c00a000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PC1",
@@ -5937,7 +5937,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x44000000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA10",
@@ -6141,7 +6141,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40006000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PB14",
@@ -6217,7 +6217,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40007000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA6",
@@ -6283,7 +6283,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40008000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA7",
@@ -6349,7 +6349,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x44006000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA0",
@@ -6444,7 +6444,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x44007000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PB4",
@@ -6540,7 +6540,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x44008000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PB5",
@@ -6626,7 +6626,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40000000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA0",
@@ -6743,7 +6743,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40001000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA6",
@@ -6850,7 +6850,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40002000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PB6",
@@ -6942,7 +6942,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40003000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA0",
@@ -7039,7 +7039,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40004000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -7085,7 +7085,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40005000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -7131,7 +7131,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x44001000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA0",
@@ -7350,7 +7350,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40010000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA0",
@@ -7472,7 +7472,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40011000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PB12",
@@ -7534,7 +7534,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40018000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA15",
@@ -7621,7 +7621,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40019000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PD14",
@@ -7703,7 +7703,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &uid::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -7716,7 +7716,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x5c000000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA10",
@@ -7848,7 +7848,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x4000e000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA0",
@@ -7955,7 +7955,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x4000f000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PB10",
@@ -8082,7 +8082,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x44003000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PC6",
@@ -8174,7 +8174,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x49000000,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA10",
@@ -8206,7 +8206,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &vrefbuf::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -8224,7 +8224,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &wwdg::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,

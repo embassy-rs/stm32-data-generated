@@ -20,24 +20,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "APB2RSTR",
                 field: "ADC1RST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "APB2LPENR",
                 field: "ADC1LPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: false,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: false,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[
             PeripheralPin {
                 pin: "PA0",
@@ -161,7 +154,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40012700,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -189,24 +182,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "APB1RSTR",
                 field: "COMPRST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "APB1LPENR",
                 field: "COMPLPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: false,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: false,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[
             PeripheralPin {
                 pin: "PA0",
@@ -344,24 +330,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "APB1RSTR",
                 field: "COMPRST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "APB1LPENR",
                 field: "COMPLPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: false,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: false,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[
             PeripheralPin {
                 pin: "PB3",
@@ -424,24 +403,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "AHBRSTR",
                 field: "CRCRST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "AHBLPENR",
                 field: "CRCLPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: false,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: false,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -469,24 +441,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "APB1RSTR",
                 field: "DACRST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "APB1LPENR",
                 field: "DACLPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: false,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: false,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[
             PeripheralPin {
                 pin: "PA4",
@@ -560,7 +525,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &dbgmcu::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -588,24 +553,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "AHBRSTR",
                 field: "DMA1RST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "AHBLPENR",
                 field: "DMA1LPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: false,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: false,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -662,24 +620,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "AHBRSTR",
                 field: "DMA2RST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "AHBLPENR",
                 field: "DMA2LPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: false,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: false,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -718,7 +669,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &exti::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -811,24 +762,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "AHBRSTR",
                 field: "FLASHRST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "AHBLPENR",
                 field: "FLASHLPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: false,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: false,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -859,24 +803,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "AHBRSTR",
                 field: "GPIOARST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "AHBLPENR",
                 field: "GPIOALPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: true,
-                    stop1: true,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: true,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -904,24 +841,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "AHBRSTR",
                 field: "GPIOBRST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "AHBLPENR",
                 field: "GPIOBLPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: true,
-                    stop1: true,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: true,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -949,24 +879,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "AHBRSTR",
                 field: "GPIOCRST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "AHBLPENR",
                 field: "GPIOCLPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: true,
-                    stop1: true,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: true,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -994,24 +917,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "AHBRSTR",
                 field: "GPIODRST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "AHBLPENR",
                 field: "GPIODLPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: true,
-                    stop1: true,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: true,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -1039,24 +955,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "AHBRSTR",
                 field: "GPIOERST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "AHBLPENR",
                 field: "GPIOELPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: true,
-                    stop1: true,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: true,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -1084,24 +993,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "AHBRSTR",
                 field: "GPIOFRST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "AHBLPENR",
                 field: "GPIOFLPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: true,
-                    stop1: true,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: true,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -1129,24 +1031,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "AHBRSTR",
                 field: "GPIOGRST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "AHBLPENR",
                 field: "GPIOGLPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: true,
-                    stop1: true,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: true,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -1174,24 +1069,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "AHBRSTR",
                 field: "GPIOHRST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "AHBLPENR",
                 field: "GPIOHLPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: true,
-                    stop1: true,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: true,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -1219,24 +1107,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "APB1RSTR",
                 field: "I2C1RST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "APB1LPENR",
                 field: "I2C1LPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: false,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: false,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[
             PeripheralPin {
                 pin: "PB5",
@@ -1316,24 +1197,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "APB1RSTR",
                 field: "I2C2RST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "APB1LPENR",
                 field: "I2C2LPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: false,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: false,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[
             PeripheralPin {
                 pin: "PB10",
@@ -1393,7 +1267,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &iwdg::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -1421,24 +1295,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "APB1RSTR",
                 field: "LCDRST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "APB1LPENR",
                 field: "LCDLPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: false,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: false,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[
             PeripheralPin {
                 pin: "PA1",
@@ -1675,7 +1542,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40007c5c,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA1",
@@ -1704,7 +1571,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40007c5d,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA6",
@@ -1733,7 +1600,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40007c5e,
         registers: None,
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PC1",
@@ -1777,24 +1644,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "APB1RSTR",
                 field: "PWRRST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "APB1LPENR",
                 field: "PWRLPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: true,
-                    stop1: true,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: true,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[
             PeripheralPin {
                 pin: "PA0",
@@ -1823,7 +1683,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &rcc::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA8",
@@ -1870,7 +1730,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &rtc::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[
             PeripheralPin {
                 pin: "PA0",
@@ -1946,24 +1806,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "APB2RSTR",
                 field: "SDIORST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "APB2LPENR",
                 field: "SDIOLPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: false,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: false,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[
             PeripheralPin {
                 pin: "PB8",
@@ -2045,24 +1898,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "APB2RSTR",
                 field: "SPI1RST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "APB2LPENR",
                 field: "SPI1LPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: false,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: false,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[
             PeripheralPin {
                 pin: "PA11",
@@ -2161,24 +2007,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "APB1RSTR",
                 field: "SPI2RST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "APB1LPENR",
                 field: "SPI2LPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: false,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: false,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[
             PeripheralPin {
                 pin: "PB12",
@@ -2267,24 +2106,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "APB1RSTR",
                 field: "SPI3RST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "APB1LPENR",
                 field: "SPI3LPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: false,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: false,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[
             PeripheralPin {
                 pin: "PA15",
@@ -2408,24 +2240,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "APB2RSTR",
                 field: "SYSCFGRST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "APB2LPENR",
                 field: "SYSCFGLPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: true,
-                    stop1: true,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: true,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2453,24 +2278,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "APB2RSTR",
                 field: "TIM10RST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "APB2LPENR",
                 field: "TIM10LPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: false,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: false,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[
             PeripheralPin {
                 pin: "PA6",
@@ -2547,24 +2365,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "APB2RSTR",
                 field: "TIM11RST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "APB2LPENR",
                 field: "TIM11LPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: false,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: false,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[
             PeripheralPin {
                 pin: "PA7",
@@ -2641,24 +2452,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "APB1RSTR",
                 field: "TIM2RST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "APB1LPENR",
                 field: "TIM2LPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: false,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: false,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[
             PeripheralPin {
                 pin: "PA0",
@@ -2821,24 +2625,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "APB1RSTR",
                 field: "TIM3RST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "APB1LPENR",
                 field: "TIM3LPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: false,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: false,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[
             PeripheralPin {
                 pin: "PA6",
@@ -2996,24 +2793,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "APB1RSTR",
                 field: "TIM4RST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "APB1LPENR",
                 field: "TIM4LPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: false,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: false,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[
             PeripheralPin {
                 pin: "PB6",
@@ -3128,24 +2918,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "APB1RSTR",
                 field: "TIM5RST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "APB1LPENR",
                 field: "TIM5LPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: false,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: false,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[
             PeripheralPin {
                 pin: "PA0",
@@ -3276,24 +3059,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "APB1RSTR",
                 field: "TIM6RST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "APB1LPENR",
                 field: "TIM6LPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: false,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: false,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[],
         dma_channels: &[PeripheralDmaChannel {
             signal: "UP",
@@ -3361,24 +3137,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "APB1RSTR",
                 field: "TIM7RST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "APB1LPENR",
                 field: "TIM7LPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: false,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: false,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[],
         dma_channels: &[PeripheralDmaChannel {
             signal: "UP",
@@ -3446,24 +3215,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "APB2RSTR",
                 field: "TIM9RST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "APB2LPENR",
                 field: "TIM9LPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: false,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: false,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[
             PeripheralPin {
                 pin: "PA2",
@@ -3535,7 +3297,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &tscal::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -3553,7 +3315,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &tscal::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -3581,24 +3343,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "APB1RSTR",
                 field: "UART4RST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "APB1LPENR",
                 field: "UART4LPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: false,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: false,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[
             PeripheralPin {
                 pin: "PC10",
@@ -3657,24 +3412,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "APB1RSTR",
                 field: "UART5RST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "APB1LPENR",
                 field: "UART5LPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: false,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: false,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[
             PeripheralPin {
                 pin: "PC12",
@@ -3723,7 +3471,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &uid::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -3751,24 +3499,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "APB2RSTR",
                 field: "USART1RST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "APB2LPENR",
                 field: "USART1LPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: false,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: false,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[
             PeripheralPin {
                 pin: "PA10",
@@ -3852,24 +3593,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "APB1RSTR",
                 field: "USART2RST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "APB1LPENR",
                 field: "USART2LPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: false,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: false,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[
             PeripheralPin {
                 pin: "PA0",
@@ -3943,24 +3677,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "APB1RSTR",
                 field: "USART3RST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "APB1LPENR",
                 field: "USART3LPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: false,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: false,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[
             PeripheralPin {
                 pin: "PB10",
@@ -4049,36 +3776,16 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "APB1RSTR",
                 field: "USBRST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "APB1LPENR",
                 field: "USBLPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: false,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: false,
-                wake_exti: None,
-            },
         }),
-        usb: Some(PeripheralUsb {
-            kind: UsbKind::Pma(UsbPma {
-                ram_bytes: 512,
-                granularity: 2,
-                double_buffer: true,
-            }),
-            speed: UsbSpeed::Full,
-            device_endpoints: 8,
-            host_channels: 8,
-            phys: &[UsbPhy::Internal],
-            vbus_sensing: false,
-            id_pin: false,
-            sof_output: false,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
         }),
         pins: &[
             PeripheralPin {
@@ -4121,7 +3828,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &usbram::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -4139,7 +3846,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             ir: &vrefintcal::REGISTERS,
         }),
         rcc: None,
-        usb: None,
+        power: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -4167,24 +3874,17 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "APB1RSTR",
                 field: "WWDGRST",
             }),
-            stop_enable: Some(PeripheralRccRegister {
+            sleep_enable: Some(PeripheralRccRegister {
                 register: "APB1LPENR",
                 field: "WWDGLPEN",
             }),
+            stop_enable: None,
             autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: false,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: false,
-                wake_exti: None,
-            },
         }),
-        usb: None,
+        power: Some(PeripheralPower {
+            active_deepest_mode: PowerMode::Sleep,
+            idle_deepest_mode: PowerMode::StopLp,
+        }),
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,

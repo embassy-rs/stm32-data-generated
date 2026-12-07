@@ -37,15 +37,7 @@ pub static METADATA: Metadata = Metadata {
     dma_channels: DMA_CHANNELS,
     pins: PINS,
     power: Some(Power {
-        stopwuck: true,
-        modes: &[
-            PowerMode {
-                kind: PowerModeKind::StopMr,
-            },
-            PowerMode {
-                kind: PowerModeKind::StopLp,
-            },
-        ],
+        modes: &[PowerMode::Sleep, PowerMode::StopMr, PowerMode::StopLp],
     }),
     adc_calibration: Some(AdcCalibration {
         vrefint: Some(VrefCalibration {

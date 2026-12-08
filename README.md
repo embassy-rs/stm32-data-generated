@@ -13,7 +13,7 @@ The following table shows which STM32 peripheral versions are supported across d
 | [ADC](#adc) | v2_g0, ❌ | v3_c5 | v2_f0, ❌ | v1_f1, ❌ | v1_f4 | v1_f1, v3_f3, ❌ | v1_f4 | v1_f4 | v2_g0, ❌ | v3_g4 | v3_g5 | v3_g4 | v3_g4, v3_h7 | ❌ | v2_l0, ❌ | v1_l1, ❌ | v3_l4 | v3_l4 | v3_l4 | ❌ | v3_n6 | v2_g0, ❌ | v3_u3 | v3_u5, ❌ | v2_wb1, v3_l4, ❌ | wb0, wb07 | v2_wba, ❌ | v2_g0, ❌ |
 | [ADCCOMMON](#adccommon) | | v4 | | | v2 | v3 | v2 | v2 | | v3 | v4 | v3 | v3, v4 | v4 | | | v3 | v3 | v3 | | v4 | | v4 | v4 | v3 | | | |
 | [ADF](#adf) | | | | | | | | | | | | v1 | v1 | ❌ | | | | | | | v1 | | v1 | v1 | | | | |
-| [AES](#aes) | | v3b | | | | | f7 | f7 | v2 | v2 | v3b | v3b | | | v1 | v1 | f7 | v2 | v2 | | | v2 | v3b | v3a | v2, ❌ | | v3b | v2 |
+| [AES](#aes) | | v3b | | | | | f7 | f7 | v2 | v2 | v3b | v3b | | | v1 | v1 | f7 | v2 | v2 | | | v2 | v3b | v3a | v2 | | v3b | v2 |
 | [AFIO](#afio) | | | | f1 | | | | | | | | | | | | | | | | | | | | | | | | |
 | [BDMA](#bdma) | v1 | | v1, v2 | v1 | | v1 | | | v1 | v1 | | | v1 | | v2 | v1 | v2 | v1 | v1 | | | v1 | | | v1 | v1 | | v1 |
 | [BKP](#bkp) | | | | v1 | | | | | | | | | | | | | | | | | | | | | | | | |
@@ -180,7 +180,6 @@ The following table shows which STM32 peripheral versions are supported across d
 - **v2**: STM32G0, STM32G4, STM32L4+, STM32L5, STM32U0, STM32WB, STM32WL
 - **v3a**: STM32U5
 - **v3b**: STM32C5, STM32G5, STM32H5, STM32U3, STM32WBA
-- **❌ Unsupported**: STM32WB
 
 ### AFIO
 

@@ -839,6 +839,11 @@
         {
           "name": "AES2",
           "address": 1476401152,
+          "registers": {
+            "kind": "aes",
+            "version": "v2",
+            "block": "AES"
+          },
           "rcc": {
             "bus_clock": "HCLK3",
             "kernel_clock": "HCLK3",

@@ -1014,38 +1014,38 @@ pub mod regs {
         #[doc = "Disconnect threshold adjustment."]
         #[must_use]
         #[inline(always)]
-        pub const fn compdistune(&self) -> u8 {
+        pub const fn compdistune(&self) -> super::vals::Compdistune {
             let val = (self.0 >> 0usize) & 0x07;
-            val as u8
+            super::vals::Compdistune::from_bits(val as u8)
         }
         #[doc = "Disconnect threshold adjustment."]
         #[inline(always)]
-        pub const fn set_compdistune(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
+        pub const fn set_compdistune(&mut self, val: super::vals::Compdistune) {
+            self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
         }
         #[doc = "Squelch threshold adjustment."]
         #[must_use]
         #[inline(always)]
-        pub const fn sqrxtune(&self) -> u8 {
+        pub const fn sqrxtune(&self) -> super::vals::Sqrxtune {
             let val = (self.0 >> 4usize) & 0x07;
-            val as u8
+            super::vals::Sqrxtune::from_bits(val as u8)
         }
         #[doc = "Squelch threshold adjustment."]
         #[inline(always)]
-        pub const fn set_sqrxtune(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 4usize)) | (((val as u32) & 0x07) << 4usize);
+        pub const fn set_sqrxtune(&mut self, val: super::vals::Sqrxtune) {
+            self.0 = (self.0 & !(0x07 << 4usize)) | (((val.to_bits() as u32) & 0x07) << 4usize);
         }
         #[doc = "High-speed (HS) transmitter preemphasis current control."]
         #[must_use]
         #[inline(always)]
-        pub const fn txpreempamptune(&self) -> u8 {
+        pub const fn txpreempamptune(&self) -> super::vals::Txpreempamptune {
             let val = (self.0 >> 13usize) & 0x03;
-            val as u8
+            super::vals::Txpreempamptune::from_bits(val as u8)
         }
         #[doc = "High-speed (HS) transmitter preemphasis current control."]
         #[inline(always)]
-        pub const fn set_txpreempamptune(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 13usize)) | (((val as u32) & 0x03) << 13usize);
+        pub const fn set_txpreempamptune(&mut self, val: super::vals::Txpreempamptune) {
+            self.0 = (self.0 & !(0x03 << 13usize)) | (((val.to_bits() as u32) & 0x03) << 13usize);
         }
     }
     impl Default for Otghsphytuner2 {
@@ -1069,7 +1069,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Otghsphytuner2 {{ compdistune: {=u8:?}, sqrxtune: {=u8:?}, txpreempamptune: {=u8:?} }}",
+                "Otghsphytuner2 {{ compdistune: {:?}, sqrxtune: {:?}, txpreempamptune: {:?} }}",
                 self.compdistune(),
                 self.sqrxtune(),
                 self.txpreempamptune()
@@ -1324,6 +1324,44 @@ pub mod regs {
     }
 }
 pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Compdistune {
+        _RESERVED_0 = 0x0,
+        #[doc = "0% (default value)"]
+        ZeroPercent = 0x01,
+        #[doc = "+5.9% (recommended value)"]
+        Plus5_9percent = 0x02,
+        _RESERVED_3 = 0x03,
+        _RESERVED_4 = 0x04,
+        _RESERVED_5 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl Compdistune {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Compdistune {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Compdistune {
+        #[inline(always)]
+        fn from(val: u8) -> Compdistune {
+            Compdistune::from_bits(val)
+        }
+    }
+    impl From<Compdistune> for u8 {
+        #[inline(always)]
+        fn from(val: Compdistune) -> u8 {
+            Compdistune::to_bits(val)
+        }
+    }
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
@@ -1675,6 +1713,80 @@ pub mod vals {
         #[inline(always)]
         fn from(val: IncrHdpl) -> u8 {
             IncrHdpl::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Sqrxtune {
+        #[doc = "+15% (recommended value)"]
+        Plus15percent = 0x0,
+        _RESERVED_1 = 0x01,
+        _RESERVED_2 = 0x02,
+        #[doc = "0% (default value)"]
+        ZeroPercent = 0x03,
+        _RESERVED_4 = 0x04,
+        _RESERVED_5 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl Sqrxtune {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Sqrxtune {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Sqrxtune {
+        #[inline(always)]
+        fn from(val: u8) -> Sqrxtune {
+            Sqrxtune::from_bits(val)
+        }
+    }
+    impl From<Sqrxtune> for u8 {
+        #[inline(always)]
+        fn from(val: Sqrxtune) -> u8 {
+            Sqrxtune::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Txpreempamptune {
+        #[doc = "HS transmitter preemphasis circuit disabled"]
+        Disable = 0x0,
+        #[doc = "HS transmitter preemphasis circuit sources 1x preemphasis current"]
+        X1 = 0x01,
+        #[doc = "HS transmitter preemphasis circuit sources 2x preemphasis current"]
+        X2 = 0x02,
+        #[doc = "HS transmitter preemphasis circuit sources 3x preemphasis current"]
+        X3 = 0x03,
+    }
+    impl Txpreempamptune {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Txpreempamptune {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Txpreempamptune {
+        #[inline(always)]
+        fn from(val: u8) -> Txpreempamptune {
+            Txpreempamptune::from_bits(val)
+        }
+    }
+    impl From<Txpreempamptune> for u8 {
+        #[inline(always)]
+        fn from(val: Txpreempamptune) -> u8 {
+            Txpreempamptune::to_bits(val)
         }
     }
 }

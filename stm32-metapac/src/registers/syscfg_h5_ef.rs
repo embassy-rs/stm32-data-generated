@@ -684,7 +684,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Compdistune"),
                 },
                 Field {
                     name: "sqrxtune",
@@ -692,7 +692,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Sqrxtune"),
                 },
                 Field {
                     name: "txpreempamptune",
@@ -700,7 +700,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Txpreempamptune"),
                 },
             ],
         },
@@ -830,6 +830,23 @@ pub(crate) static REGISTERS: IR = IR {
         },
     ],
     enums: &[
+        Enum {
+            name: "Compdistune",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Plus5_9percent",
+                    description: Some("+5.9% (recommended value)"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "ZeroPercent",
+                    description: Some("0% (default value)"),
+                    value: 1,
+                },
+            ],
+        },
         Enum {
             name: "Cs",
             description: None,
@@ -985,6 +1002,50 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "NoIncrement",
                     description: Some("no increment"),
                     value: 180,
+                },
+            ],
+        },
+        Enum {
+            name: "Sqrxtune",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Plus15percent",
+                    description: Some("+15% (recommended value)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "ZeroPercent",
+                    description: Some("0% (default value)"),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "Txpreempamptune",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Disable",
+                    description: Some("HS transmitter preemphasis circuit disabled"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "X1",
+                    description: Some("HS transmitter preemphasis circuit sources 1x preemphasis current"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "X2",
+                    description: Some("HS transmitter preemphasis circuit sources 2x preemphasis current"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "X3",
+                    description: Some("HS transmitter preemphasis circuit sources 3x preemphasis current"),
+                    value: 3,
                 },
             ],
         },

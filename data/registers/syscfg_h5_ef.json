@@ -425,19 +425,22 @@
         "name": "COMPDISTUNE",
         "description": "Disconnect threshold adjustment.",
         "bit_offset": 0,
-        "bit_size": 3
+        "bit_size": 3,
+        "enum": "COMPDISTUNE"
       },
       {
         "name": "SQRXTUNE",
         "description": "Squelch threshold adjustment.",
         "bit_offset": 4,
-        "bit_size": 3
+        "bit_size": 3,
+        "enum": "SQRXTUNE"
       },
       {
         "name": "TXPREEMPAMPTUNE",
         "description": "High-speed (HS) transmitter preemphasis current control.",
         "bit_offset": 13,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "TXPREEMPAMPTUNE"
       }
     ]
   },
@@ -527,6 +530,21 @@
         "description": "FPU security enable Note: This bit can only be written through privilege transaction.",
         "bit_offset": 3,
         "bit_size": 1
+      }
+    ]
+  },
+  "enum/COMPDISTUNE": {
+    "bit_size": 3,
+    "variants": [
+      {
+        "name": "ZeroPercent",
+        "description": "0% (default value)",
+        "value": 1
+      },
+      {
+        "name": "Plus5_9Percent",
+        "description": "+5.9% (recommended value)",
+        "value": 2
       }
     ]
   },
@@ -667,6 +685,46 @@
         "name": "NoIncrement",
         "description": "no increment",
         "value": 180
+      }
+    ]
+  },
+  "enum/SQRXTUNE": {
+    "bit_size": 3,
+    "variants": [
+      {
+        "name": "Plus15Percent",
+        "description": "+15% (recommended value)",
+        "value": 0
+      },
+      {
+        "name": "ZeroPercent",
+        "description": "0% (default value)",
+        "value": 3
+      }
+    ]
+  },
+  "enum/TXPREEMPAMPTUNE": {
+    "bit_size": 2,
+    "variants": [
+      {
+        "name": "Disable",
+        "description": "HS transmitter preemphasis circuit disabled",
+        "value": 0
+      },
+      {
+        "name": "X1",
+        "description": "HS transmitter preemphasis circuit sources 1x preemphasis current",
+        "value": 1
+      },
+      {
+        "name": "X2",
+        "description": "HS transmitter preemphasis circuit sources 2x preemphasis current",
+        "value": 2
+      },
+      {
+        "name": "X3",
+        "description": "HS transmitter preemphasis circuit sources 3x preemphasis current",
+        "value": 3
       }
     ]
   }

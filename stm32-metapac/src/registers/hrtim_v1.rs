@@ -4,7 +4,7 @@ pub(crate) static REGISTERS: IR = IR {
     blocks: &[
         Block {
             name: "Hrtim",
-            extends: None,
+            extends: Some("HRTIM_CORE"),
             description: Some("High Resolution Timer"),
             items: &[
                 BlockItem {
@@ -52,41 +52,41 @@ pub(crate) static REGISTERS: IR = IR {
                     }),
                 },
                 BlockItem {
-                    name: "mcntr",
-                    description: Some("Master Timer Counter Register"),
+                    name: "cnt",
+                    description: Some("Timer X Counter Register"),
                     array: None,
                     byte_offset: 0x10,
                     inner: BlockItemInner::Register(Register {
                         access: Access::ReadWrite,
                         bit_size: 32,
-                        fieldset: Some("Mcntr"),
+                        fieldset: Some("Timxcnt"),
                     }),
                 },
                 BlockItem {
-                    name: "mper",
-                    description: Some("Master Timer Period Register"),
+                    name: "per",
+                    description: Some("Timer X Period Register"),
                     array: None,
                     byte_offset: 0x14,
                     inner: BlockItemInner::Register(Register {
                         access: Access::ReadWrite,
                         bit_size: 32,
-                        fieldset: Some("Mper"),
+                        fieldset: Some("Timxper"),
                     }),
                 },
                 BlockItem {
-                    name: "mrep",
-                    description: Some("Master Timer Repetition Register"),
+                    name: "rep",
+                    description: Some("Timer X Repetition Register"),
                     array: None,
                     byte_offset: 0x18,
                     inner: BlockItemInner::Register(Register {
                         access: Access::ReadWrite,
                         bit_size: 32,
-                        fieldset: Some("Mrep"),
+                        fieldset: Some("Timxrep"),
                     }),
                 },
                 BlockItem {
-                    name: "mcmp",
-                    description: Some("Master Timer Compare X Register"),
+                    name: "cmp",
+                    description: Some("Timer X Compare X Register"),
                     array: Some(Array::Cursed(CursedArray {
                         offsets: &[0, 8, 12, 16],
                     })),
@@ -94,7 +94,7 @@ pub(crate) static REGISTERS: IR = IR {
                     inner: BlockItemInner::Register(Register {
                         access: Access::ReadWrite,
                         bit_size: 32,
-                        fieldset: Some("Mcmp"),
+                        fieldset: Some("Timxcmp"),
                     }),
                 },
                 BlockItem {
@@ -360,8 +360,61 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Block {
-            name: "HrtimTim",
+            name: "HrtimCore",
             extends: None,
+            description: Some("Virtual timing unit for common part of master and slave timing units"),
+            items: &[
+                BlockItem {
+                    name: "cnt",
+                    description: Some("Timer X Counter Register"),
+                    array: None,
+                    byte_offset: 0x10,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("Timxcnt"),
+                    }),
+                },
+                BlockItem {
+                    name: "per",
+                    description: Some("Timer X Period Register"),
+                    array: None,
+                    byte_offset: 0x14,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("Timxper"),
+                    }),
+                },
+                BlockItem {
+                    name: "rep",
+                    description: Some("Timer X Repetition Register"),
+                    array: None,
+                    byte_offset: 0x18,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("Timxrep"),
+                    }),
+                },
+                BlockItem {
+                    name: "cmp",
+                    description: Some("Timer X Compare X Register"),
+                    array: Some(Array::Cursed(CursedArray {
+                        offsets: &[0, 8, 12, 16],
+                    })),
+                    byte_offset: 0x1c,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("Timxcmp"),
+                    }),
+                },
+            ],
+        },
+        Block {
+            name: "HrtimTim",
+            extends: Some("HRTIM_CORE"),
             description: Some("High Resolution Timer: Timing Unit"),
             items: &[
                 BlockItem {
@@ -2100,34 +2153,6 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "Mcmp",
-            extends: None,
-            description: Some("Master Timer Compare X Register"),
-            bit_size: 32,
-            fields: &[Field {
-                name: "mcmp",
-                description: Some("Master Timer Compare X value"),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 16,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Mcntr",
-            extends: None,
-            description: Some("Master Timer Counter Register"),
-            bit_size: 32,
-            fields: &[Field {
-                name: "mcnt",
-                description: Some("Counter value"),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 16,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
             name: "Mcr",
             extends: None,
             description: Some("Master Timer Control Register"),
@@ -2406,34 +2431,6 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
             ],
-        },
-        FieldSet {
-            name: "Mper",
-            extends: None,
-            description: Some("Master Timer Period Register"),
-            bit_size: 32,
-            fields: &[Field {
-                name: "mper",
-                description: Some("Master Timer Period value"),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 16,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Mrep",
-            extends: None,
-            description: Some("Master Timer Repetition Register"),
-            bit_size: 32,
-            fields: &[Field {
-                name: "mrep",
-                description: Some("Master Timer Repetition counter value"),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 8,
-                array: None,
-                enumm: None,
-            }],
         },
         FieldSet {
             name: "Timxccr",

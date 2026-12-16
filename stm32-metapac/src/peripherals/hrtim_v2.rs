@@ -39,24 +39,24 @@ impl Hrtim {
     pub const fn mdier(self) -> crate::common::Reg<regs::Mdier, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
     }
-    #[doc = "Master Timer Counter Register"]
+    #[doc = "Timer X Counter Register"]
     #[inline(always)]
-    pub const fn mcntr(self) -> crate::common::Reg<regs::Mcntr, crate::common::RW> {
+    pub const fn cnt(self) -> crate::common::Reg<regs::Timxcnt, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
     }
-    #[doc = "Master Timer Period Register"]
+    #[doc = "Timer X Period Register"]
     #[inline(always)]
-    pub const fn mper(self) -> crate::common::Reg<regs::Mper, crate::common::RW> {
+    pub const fn per(self) -> crate::common::Reg<regs::Timxper, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
     }
-    #[doc = "Master Timer Repetition Register"]
+    #[doc = "Timer X Repetition Register"]
     #[inline(always)]
-    pub const fn mrep(self) -> crate::common::Reg<regs::Mrep, crate::common::RW> {
+    pub const fn rep(self) -> crate::common::Reg<regs::Timxrep, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
     }
-    #[doc = "Master Timer Compare X Register"]
+    #[doc = "Timer X Compare X Register"]
     #[inline(always)]
-    pub const fn mcmp(self, n: usize) -> crate::common::Reg<regs::Mcmp, crate::common::RW> {
+    pub const fn cmp(self, n: usize) -> crate::common::Reg<regs::Timxcmp, crate::common::RW> {
         assert!(n < 4usize);
         unsafe {
             crate::common::Reg::from_ptr(
@@ -230,6 +230,49 @@ Register"]
     #[inline(always)]
     pub const fn fltinr4(self) -> crate::common::Reg<regs::HrtimFltinr4, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x040cusize) as _) }
+    }
+}
+#[doc = "Virtual timing unit for common part of master and slave timing units"]
+#[derive(Copy, Clone, Eq, PartialEq)]
+pub struct HrtimCore {
+    ptr: *mut u8,
+}
+unsafe impl Send for HrtimCore {}
+unsafe impl Sync for HrtimCore {}
+impl HrtimCore {
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr as _ }
+    }
+    #[inline(always)]
+    pub const fn as_ptr(&self) -> *mut () {
+        self.ptr as _
+    }
+    #[doc = "Timer X Counter Register"]
+    #[inline(always)]
+    pub const fn cnt(self) -> crate::common::Reg<regs::Timxcnt, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
+    }
+    #[doc = "Timer X Period Register"]
+    #[inline(always)]
+    pub const fn per(self) -> crate::common::Reg<regs::Timxper, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
+    }
+    #[doc = "Timer X Repetition Register"]
+    #[inline(always)]
+    pub const fn rep(self) -> crate::common::Reg<regs::Timxrep, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
+    }
+    #[doc = "Timer X Compare X Register"]
+    #[inline(always)]
+    pub const fn cmp(self, n: usize) -> crate::common::Reg<regs::Timxcmp, crate::common::RW> {
+        assert!(n < 4usize);
+        unsafe {
+            crate::common::Reg::from_ptr(
+                self.ptr
+                    .wrapping_add(0x1cusize + ([0usize, 8usize, 12usize, 16usize][n] as usize)) as _,
+            )
+        }
     }
 }
 #[doc = "High Resolution Timer: Timing Unit"]
@@ -1852,160 +1895,136 @@ pub mod regs {
             let offs = 6usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "DTxR register update enable"]
+        #[doc = "DT register update enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn timdtr(&self) -> bool {
+        pub const fn dt(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "DTxR register update enable"]
+        #[doc = "DT register update enable"]
         #[inline(always)]
-        pub const fn set_timdtr(&mut self, val: bool) {
+        pub const fn set_dt(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
-        #[doc = "SET1xR register update enable"]
+        #[doc = "SETR register X update enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn timset1r(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
+        pub const fn setr(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 11usize + n * 2usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "SET1xR register update enable"]
+        #[doc = "SETR register X update enable"]
         #[inline(always)]
-        pub const fn set_timset1r(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
+        pub const fn set_setr(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 11usize + n * 2usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "RST1xR register update enable"]
+        #[doc = "RSTR register X update enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn timrst1r(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
+        pub const fn rstr(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 12usize + n * 2usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "RST1xR register update enable"]
+        #[doc = "RSTR register X update enable"]
         #[inline(always)]
-        pub const fn set_timrst1r(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
+        pub const fn set_rstr(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 12usize + n * 2usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "SET2xR register update enable"]
+        #[doc = "EEF register X update enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn timset2r(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
+        pub const fn eef(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 15usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "SET2xR register update enable"]
+        #[doc = "EEF register X update enable"]
         #[inline(always)]
-        pub const fn set_timset2r(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
+        pub const fn set_eef(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 15usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "RST2xR register update enable"]
+        #[doc = "RST register update enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn timrst2r(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "RST2xR register update enable"]
-        #[inline(always)]
-        pub const fn set_timrst2r(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "EEFxR1 register update enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timeefr1(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "EEFxR1 register update enable"]
-        #[inline(always)]
-        pub const fn set_timeefr1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-        #[doc = "EEFxR2 register update enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timeefr2(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "EEFxR2 register update enable"]
-        #[inline(always)]
-        pub const fn set_timeefr2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "RSTxR register update enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timrstr(&self) -> bool {
+        pub const fn rst(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "RSTxR register update enable"]
+        #[doc = "RST register update enable"]
         #[inline(always)]
-        pub const fn set_timrstr(&mut self, val: bool) {
+        pub const fn set_rst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "CHPxR register update enable"]
+        #[doc = "CHP register update enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn timchpr(&self) -> bool {
+        pub const fn chp(&self) -> bool {
             let val = (self.0 >> 18usize) & 0x01;
             val != 0
         }
-        #[doc = "CHPxR register update enable"]
+        #[doc = "CHP register update enable"]
         #[inline(always)]
-        pub const fn set_timchpr(&mut self, val: bool) {
+        pub const fn set_chp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
         }
-        #[doc = "OUTxR register update enable"]
+        #[doc = "OUTR register update enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn timoutr(&self) -> bool {
+        pub const fn outr(&self) -> bool {
             let val = (self.0 >> 19usize) & 0x01;
             val != 0
         }
-        #[doc = "OUTxR register update enable"]
+        #[doc = "OUTR register update enable"]
         #[inline(always)]
-        pub const fn set_timoutr(&mut self, val: bool) {
+        pub const fn set_outr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
         }
-        #[doc = "FLTxR register update enable"]
+        #[doc = "FLT register update enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn timfltr(&self) -> bool {
+        pub const fn flt(&self) -> bool {
             let val = (self.0 >> 20usize) & 0x01;
             val != 0
         }
-        #[doc = "FLTxR register update enable"]
+        #[doc = "FLT register update enable"]
         #[inline(always)]
-        pub const fn set_timfltr(&mut self, val: bool) {
+        pub const fn set_flt(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
         }
         #[doc = "CR2 register update enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn timcr2(&self) -> bool {
+        pub const fn cr2(&self) -> bool {
             let val = (self.0 >> 21usize) & 0x01;
             val != 0
         }
         #[doc = "CR2 register update enable"]
         #[inline(always)]
-        pub const fn set_timcr2(&mut self, val: bool) {
+        pub const fn set_cr2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
-        #[doc = "EEFxR3 register update enable"]
+        #[doc = "EEFR3 register update enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn timeefr3(&self) -> bool {
+        pub const fn eefr3(&self) -> bool {
             let val = (self.0 >> 22usize) & 0x01;
             val != 0
         }
-        #[doc = "EEFxR3 register update enable"]
+        #[doc = "EEFR3 register update enable"]
         #[inline(always)]
-        pub const fn set_timeefr3(&mut self, val: bool) {
+        pub const fn set_eefr3(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
     }
@@ -2029,19 +2048,19 @@ pub mod regs {
                 .field("cmp[1]", &self.cmp(1usize))
                 .field("cmp[2]", &self.cmp(2usize))
                 .field("cmp[3]", &self.cmp(3usize))
-                .field("timdtr", &self.timdtr())
-                .field("timset1r", &self.timset1r())
-                .field("timrst1r", &self.timrst1r())
-                .field("timset2r", &self.timset2r())
-                .field("timrst2r", &self.timrst2r())
-                .field("timeefr1", &self.timeefr1())
-                .field("timeefr2", &self.timeefr2())
-                .field("timrstr", &self.timrstr())
-                .field("timchpr", &self.timchpr())
-                .field("timoutr", &self.timoutr())
-                .field("timfltr", &self.timfltr())
-                .field("timcr2", &self.timcr2())
-                .field("timeefr3", &self.timeefr3())
+                .field("dt", &self.dt())
+                .field("setr[0]", &self.setr(0usize))
+                .field("setr[1]", &self.setr(1usize))
+                .field("rstr[0]", &self.rstr(0usize))
+                .field("rstr[1]", &self.rstr(1usize))
+                .field("eef[0]", &self.eef(0usize))
+                .field("eef[1]", &self.eef(1usize))
+                .field("rst", &self.rst())
+                .field("chp", &self.chp())
+                .field("outr", &self.outr())
+                .field("flt", &self.flt())
+                .field("cr2", &self.cr2())
+                .field("eefr3", &self.eefr3())
                 .finish()
         }
     }
@@ -2050,7 +2069,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimBdtupr {{ cr: {=bool:?}, icr: {=bool:?}, dier: {=bool:?}, cnt: {=bool:?}, per: {=bool:?}, rep: {=bool:?}, cmp[0]: {=bool:?}, cmp[1]: {=bool:?}, cmp[2]: {=bool:?}, cmp[3]: {=bool:?}, timdtr: {=bool:?}, timset1r: {=bool:?}, timrst1r: {=bool:?}, timset2r: {=bool:?}, timrst2r: {=bool:?}, timeefr1: {=bool:?}, timeefr2: {=bool:?}, timrstr: {=bool:?}, timchpr: {=bool:?}, timoutr: {=bool:?}, timfltr: {=bool:?}, timcr2: {=bool:?}, timeefr3: {=bool:?} }}",
+                "HrtimBdtupr {{ cr: {=bool:?}, icr: {=bool:?}, dier: {=bool:?}, cnt: {=bool:?}, per: {=bool:?}, rep: {=bool:?}, cmp[0]: {=bool:?}, cmp[1]: {=bool:?}, cmp[2]: {=bool:?}, cmp[3]: {=bool:?}, dt: {=bool:?}, setr[0]: {=bool:?}, setr[1]: {=bool:?}, rstr[0]: {=bool:?}, rstr[1]: {=bool:?}, eef[0]: {=bool:?}, eef[1]: {=bool:?}, rst: {=bool:?}, chp: {=bool:?}, outr: {=bool:?}, flt: {=bool:?}, cr2: {=bool:?}, eefr3: {=bool:?} }}",
                 self.cr(),
                 self.icr(),
                 self.dier(),
@@ -2061,19 +2080,19 @@ pub mod regs {
                 self.cmp(1usize),
                 self.cmp(2usize),
                 self.cmp(3usize),
-                self.timdtr(),
-                self.timset1r(),
-                self.timrst1r(),
-                self.timset2r(),
-                self.timrst2r(),
-                self.timeefr1(),
-                self.timeefr2(),
-                self.timrstr(),
-                self.timchpr(),
-                self.timoutr(),
-                self.timfltr(),
-                self.timcr2(),
-                self.timeefr3()
+                self.dt(),
+                self.setr(0usize),
+                self.setr(1usize),
+                self.rstr(0usize),
+                self.rstr(1usize),
+                self.eef(0usize),
+                self.eef(1usize),
+                self.rst(),
+                self.chp(),
+                self.outr(),
+                self.flt(),
+                self.cr2(),
+                self.eefr3()
             )
         }
     }
@@ -4497,78 +4516,6 @@ pub mod regs {
             )
         }
     }
-    #[doc = "Master Timer Compare X Register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Mcmp(pub u32);
-    impl Mcmp {
-        #[doc = "Master Timer Compare X value"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mcmp(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0xffff;
-            val as u16
-        }
-        #[doc = "Master Timer Compare X value"]
-        #[inline(always)]
-        pub const fn set_mcmp(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-        }
-    }
-    impl Default for Mcmp {
-        #[inline(always)]
-        fn default() -> Mcmp {
-            Mcmp(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Mcmp {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Mcmp").field("mcmp", &self.mcmp()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Mcmp {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Mcmp {{ mcmp: {=u16:?} }}", self.mcmp())
-        }
-    }
-    #[doc = "Master Timer Counter Register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Mcntr(pub u32);
-    impl Mcntr {
-        #[doc = "Counter value"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mcnt(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0xffff;
-            val as u16
-        }
-        #[doc = "Counter value"]
-        #[inline(always)]
-        pub const fn set_mcnt(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-        }
-    }
-    impl Default for Mcntr {
-        #[inline(always)]
-        fn default() -> Mcntr {
-            Mcntr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Mcntr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Mcntr").field("mcnt", &self.mcnt()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Mcntr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Mcntr {{ mcnt: {=u16:?} }}", self.mcnt())
-        }
-    }
     #[doc = "Master Timer Control Register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
@@ -5181,78 +5128,6 @@ pub mod regs {
                 self.sync(),
                 self.mupd()
             )
-        }
-    }
-    #[doc = "Master Timer Period Register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Mper(pub u32);
-    impl Mper {
-        #[doc = "Master Timer Period value"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mper(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0xffff;
-            val as u16
-        }
-        #[doc = "Master Timer Period value"]
-        #[inline(always)]
-        pub const fn set_mper(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-        }
-    }
-    impl Default for Mper {
-        #[inline(always)]
-        fn default() -> Mper {
-            Mper(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Mper {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Mper").field("mper", &self.mper()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Mper {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Mper {{ mper: {=u16:?} }}", self.mper())
-        }
-    }
-    #[doc = "Master Timer Repetition Register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Mrep(pub u32);
-    impl Mrep {
-        #[doc = "Master Timer Repetition counter value"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mrep(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0xff;
-            val as u8
-        }
-        #[doc = "Master Timer Repetition counter value"]
-        #[inline(always)]
-        pub const fn set_mrep(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-        }
-    }
-    impl Default for Mrep {
-        #[inline(always)]
-        fn default() -> Mrep {
-            Mrep(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Mrep {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Mrep").field("mrep", &self.mrep()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Mrep {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Mrep {{ mrep: {=u8:?} }}", self.mrep())
         }
     }
     #[doc = "Timerx Capture X Control Register"]

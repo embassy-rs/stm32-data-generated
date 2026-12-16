@@ -39,24 +39,24 @@ impl Hrtim {
     pub const fn mdier(self) -> crate::common::Reg<regs::Mdier, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
     }
-    #[doc = "Master Timer Counter Register"]
+    #[doc = "Timer X Counter Register"]
     #[inline(always)]
-    pub const fn mcntr(self) -> crate::common::Reg<regs::Mcntr, crate::common::RW> {
+    pub const fn cnt(self) -> crate::common::Reg<regs::Timxcnt, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
     }
-    #[doc = "Master Timer Period Register"]
+    #[doc = "Timer X Period Register"]
     #[inline(always)]
-    pub const fn mper(self) -> crate::common::Reg<regs::Mper, crate::common::RW> {
+    pub const fn per(self) -> crate::common::Reg<regs::Timxper, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
     }
-    #[doc = "Master Timer Repetition Register"]
+    #[doc = "Timer X Repetition Register"]
     #[inline(always)]
-    pub const fn mrep(self) -> crate::common::Reg<regs::Mrep, crate::common::RW> {
+    pub const fn rep(self) -> crate::common::Reg<regs::Timxrep, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
     }
-    #[doc = "Master Timer Compare X Register"]
+    #[doc = "Timer X Compare X Register"]
     #[inline(always)]
-    pub const fn mcmp(self, n: usize) -> crate::common::Reg<regs::Mcmp, crate::common::RW> {
+    pub const fn cmp(self, n: usize) -> crate::common::Reg<regs::Timxcmp, crate::common::RW> {
         assert!(n < 4usize);
         unsafe {
             crate::common::Reg::from_ptr(
@@ -194,6 +194,49 @@ Register"]
     #[inline(always)]
     pub const fn bdmadr(self) -> crate::common::Reg<regs::HrtimBdmadr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03f0usize) as _) }
+    }
+}
+#[doc = "Virtual timing unit for common part of master and slave timing units"]
+#[derive(Copy, Clone, Eq, PartialEq)]
+pub struct HrtimCore {
+    ptr: *mut u8,
+}
+unsafe impl Send for HrtimCore {}
+unsafe impl Sync for HrtimCore {}
+impl HrtimCore {
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr as _ }
+    }
+    #[inline(always)]
+    pub const fn as_ptr(&self) -> *mut () {
+        self.ptr as _
+    }
+    #[doc = "Timer X Counter Register"]
+    #[inline(always)]
+    pub const fn cnt(self) -> crate::common::Reg<regs::Timxcnt, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
+    }
+    #[doc = "Timer X Period Register"]
+    #[inline(always)]
+    pub const fn per(self) -> crate::common::Reg<regs::Timxper, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
+    }
+    #[doc = "Timer X Repetition Register"]
+    #[inline(always)]
+    pub const fn rep(self) -> crate::common::Reg<regs::Timxrep, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
+    }
+    #[doc = "Timer X Compare X Register"]
+    #[inline(always)]
+    pub const fn cmp(self, n: usize) -> crate::common::Reg<regs::Timxcmp, crate::common::RW> {
+        assert!(n < 4usize);
+        unsafe {
+            crate::common::Reg::from_ptr(
+                self.ptr
+                    .wrapping_add(0x1cusize + ([0usize, 8usize, 12usize, 16usize][n] as usize)) as _,
+            )
+        }
     }
 }
 #[doc = "High Resolution Timer: Timing Unit"]
@@ -3635,78 +3678,6 @@ pub mod regs {
             )
         }
     }
-    #[doc = "Master Timer Compare X Register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Mcmp(pub u32);
-    impl Mcmp {
-        #[doc = "Master Timer Compare X value"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mcmp(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0xffff;
-            val as u16
-        }
-        #[doc = "Master Timer Compare X value"]
-        #[inline(always)]
-        pub const fn set_mcmp(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-        }
-    }
-    impl Default for Mcmp {
-        #[inline(always)]
-        fn default() -> Mcmp {
-            Mcmp(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Mcmp {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Mcmp").field("mcmp", &self.mcmp()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Mcmp {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Mcmp {{ mcmp: {=u16:?} }}", self.mcmp())
-        }
-    }
-    #[doc = "Master Timer Counter Register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Mcntr(pub u32);
-    impl Mcntr {
-        #[doc = "Counter value"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mcnt(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0xffff;
-            val as u16
-        }
-        #[doc = "Counter value"]
-        #[inline(always)]
-        pub const fn set_mcnt(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-        }
-    }
-    impl Default for Mcntr {
-        #[inline(always)]
-        fn default() -> Mcntr {
-            Mcntr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Mcntr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Mcntr").field("mcnt", &self.mcnt()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Mcntr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Mcntr {{ mcnt: {=u16:?} }}", self.mcnt())
-        }
-    }
     #[doc = "Master Timer Control Register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
@@ -4303,78 +4274,6 @@ pub mod regs {
                 self.sync(),
                 self.mupd()
             )
-        }
-    }
-    #[doc = "Master Timer Period Register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Mper(pub u32);
-    impl Mper {
-        #[doc = "Master Timer Period value"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mper(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0xffff;
-            val as u16
-        }
-        #[doc = "Master Timer Period value"]
-        #[inline(always)]
-        pub const fn set_mper(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-        }
-    }
-    impl Default for Mper {
-        #[inline(always)]
-        fn default() -> Mper {
-            Mper(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Mper {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Mper").field("mper", &self.mper()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Mper {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Mper {{ mper: {=u16:?} }}", self.mper())
-        }
-    }
-    #[doc = "Master Timer Repetition Register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Mrep(pub u32);
-    impl Mrep {
-        #[doc = "Master Timer Repetition counter value"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mrep(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0xff;
-            val as u8
-        }
-        #[doc = "Master Timer Repetition counter value"]
-        #[inline(always)]
-        pub const fn set_mrep(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-        }
-    }
-    impl Default for Mrep {
-        #[inline(always)]
-        fn default() -> Mrep {
-            Mrep(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Mrep {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Mrep").field("mrep", &self.mrep()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Mrep {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Mrep {{ mrep: {=u8:?} }}", self.mrep())
         }
     }
     #[doc = "Timerx Capture X Control Register"]

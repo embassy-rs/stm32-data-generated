@@ -354,10 +354,6 @@
           },
           "interrupts": [
             {
-              "signal": "CH0",
-              "interrupt": "DMA"
-            },
-            {
               "signal": "CH1",
               "interrupt": "DMA"
             },
@@ -383,6 +379,10 @@
             },
             {
               "signal": "CH7",
+              "interrupt": "DMA"
+            },
+            {
+              "signal": "CH8",
               "interrupt": "DMA"
             }
           ]
@@ -1757,6 +1757,13 @@
           "channel": 6,
           "dmamux": "DMAMUX1",
           "dmamux_channel": 6
+        },
+        {
+          "name": "DMA1_CH8",
+          "dma": "DMA1",
+          "channel": 7,
+          "dmamux": "DMAMUX1",
+          "dmamux_channel": 7
         }
       ],
       "pins": [

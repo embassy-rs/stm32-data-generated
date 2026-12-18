@@ -188,10 +188,6 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
-                signal: "CH0",
-                interrupt: "DMA",
-            },
-            PeripheralInterrupt {
                 signal: "CH1",
                 interrupt: "DMA",
             },
@@ -217,6 +213,10 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
             PeripheralInterrupt {
                 signal: "CH7",
+                interrupt: "DMA",
+            },
+            PeripheralInterrupt {
+                signal: "CH8",
                 interrupt: "DMA",
             },
         ],
@@ -2127,6 +2127,14 @@ pub(crate) static DMA_CHANNELS: &[DmaChannel] = &[
         channel: 6,
         dmamux: Some("DMAMUX1"),
         dmamux_channel: Some(6),
+        supports_2d: None,
+    },
+    DmaChannel {
+        name: "DMA1_CH8",
+        dma: "DMA1",
+        channel: 7,
+        dmamux: Some("DMAMUX1"),
+        dmamux_channel: Some(7),
         supports_2d: None,
     },
 ];

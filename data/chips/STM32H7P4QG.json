@@ -2794,7 +2794,8 @@
             },
             {
               "pin": "PA15",
-              "signal": "RX"
+              "signal": "RX",
+              "af": 9
             },
             {
               "pin": "PA6",
@@ -2907,11 +2908,13 @@
             },
             {
               "pin": "PA13",
-              "signal": "RX"
+              "signal": "RX",
+              "af": 13
             },
             {
               "pin": "PA14",
-              "signal": "TX"
+              "signal": "TX",
+              "af": 13
             },
             {
               "pin": "PA4",
@@ -2979,11 +2982,13 @@
             },
             {
               "pin": "PB3",
-              "signal": "RX"
+              "signal": "RX",
+              "af": 6
             },
             {
               "pin": "PB4",
-              "signal": "TX"
+              "signal": "TX",
+              "af": 6
             },
             {
               "pin": "PB7",
@@ -4063,15 +4068,18 @@
             },
             {
               "pin": "PA13",
-              "signal": "FLT7"
+              "signal": "FLT7",
+              "af": 1
             },
             {
               "pin": "PA15",
-              "signal": "EEV6"
+              "signal": "EEV6",
+              "af": 12
             },
             {
               "pin": "PA15",
-              "signal": "SCIN"
+              "signal": "SCIN",
+              "af": 1
             },
             {
               "pin": "PA2",
@@ -4155,11 +4163,13 @@
             },
             {
               "pin": "PB3",
-              "signal": "FLT5"
+              "signal": "FLT5",
+              "af": 12
             },
             {
               "pin": "PB4",
-              "signal": "EEV15"
+              "signal": "EEV15",
+              "af": 12
             },
             {
               "pin": "PB5",
@@ -4218,11 +4228,13 @@
             },
             {
               "pin": "PC14",
-              "signal": "FLT7"
+              "signal": "FLT7",
+              "af": 11
             },
             {
               "pin": "PC15",
-              "signal": "FLT8"
+              "signal": "FLT8",
+              "af": 11
             },
             {
               "pin": "PC3",
@@ -4466,15 +4478,18 @@
             },
             {
               "pin": "PH0",
-              "signal": "EEV7"
+              "signal": "EEV7",
+              "af": 1
             },
             {
               "pin": "PH1",
-              "signal": "EEV11"
+              "signal": "EEV11",
+              "af": 1
             },
             {
               "pin": "PH1",
-              "signal": "FLT1"
+              "signal": "FLT1",
+              "af": 12
             },
             {
               "pin": "PI2",
@@ -4726,11 +4741,13 @@
             },
             {
               "pin": "PC14",
-              "signal": "EEV2"
+              "signal": "EEV2",
+              "af": 13
             },
             {
               "pin": "PC15",
-              "signal": "FLT8"
+              "signal": "FLT8",
+              "af": 12
             },
             {
               "pin": "PC2",
@@ -5014,7 +5031,8 @@
             },
             {
               "pin": "PH0",
-              "signal": "FLT1"
+              "signal": "FLT1",
+              "af": 13
             }
           ],
           "interrupts": [
@@ -5248,11 +5266,13 @@
           "pins": [
             {
               "pin": "PA15",
-              "signal": "SCL"
+              "signal": "SCL",
+              "af": 4
             },
             {
               "pin": "PB4",
-              "signal": "SMBA"
+              "signal": "SMBA",
+              "af": 9
             },
             {
               "pin": "PB5",
@@ -5368,11 +5388,13 @@
             },
             {
               "pin": "PB3",
-              "signal": "SDA"
+              "signal": "SDA",
+              "af": 4
             },
             {
               "pin": "PB4",
-              "signal": "SCL"
+              "signal": "SCL",
+              "af": 4
             },
             {
               "pin": "PB8",
@@ -5498,15 +5520,18 @@
           "pins": [
             {
               "pin": "PA13",
-              "signal": "SCL"
+              "signal": "SCL",
+              "af": 4
             },
             {
               "pin": "PB3",
-              "signal": "SDA"
+              "signal": "SDA",
+              "af": 8
             },
             {
               "pin": "PB4",
-              "signal": "SCL"
+              "signal": "SCL",
+              "af": 8
             },
             {
               "pin": "PB5",
@@ -5622,15 +5647,18 @@
           "pins": [
             {
               "pin": "PA15",
-              "signal": "SCL"
+              "signal": "SCL",
+              "af": 3
             },
             {
               "pin": "PB3",
-              "signal": "SDA"
+              "signal": "SDA",
+              "af": 11
             },
             {
               "pin": "PB4",
-              "signal": "SCL"
+              "signal": "SCL",
+              "af": 11
             },
             {
               "pin": "PB8",
@@ -5826,11 +5854,13 @@
             },
             {
               "pin": "PC14",
-              "signal": "IN1"
+              "signal": "IN1",
+              "af": 5
             },
             {
               "pin": "PC15",
-              "signal": "IN2"
+              "signal": "IN2",
+              "af": 5
             },
             {
               "pin": "PC4",
@@ -6212,7 +6242,8 @@
             },
             {
               "pin": "PB3",
-              "signal": "IN1"
+              "signal": "IN1",
+              "af": 9
             },
             {
               "pin": "PE2",
@@ -6341,7 +6372,8 @@
             },
             {
               "pin": "PA14",
-              "signal": "CTS"
+              "signal": "CTS",
+              "af": 3
             },
             {
               "pin": "PA2",
@@ -6410,11 +6442,13 @@
             },
             {
               "pin": "PC14",
-              "signal": "RX"
+              "signal": "RX",
+              "af": 3
             },
             {
               "pin": "PC15",
-              "signal": "TX"
+              "signal": "TX",
+              "af": 3
             },
             {
               "pin": "PG10",
@@ -6902,7 +6936,8 @@
             },
             {
               "pin": "PA13",
-              "signal": "MOSI"
+              "signal": "MOSI",
+              "af": 5
             },
             {
               "pin": "PA14",
@@ -6910,7 +6945,8 @@
             },
             {
               "pin": "PA14",
-              "signal": "SCK"
+              "signal": "SCK",
+              "af": 5
             },
             {
               "pin": "PA15",
@@ -6918,7 +6954,8 @@
             },
             {
               "pin": "PA15",
-              "signal": "NSS"
+              "signal": "NSS",
+              "af": 11
             },
             {
               "pin": "PA4",
@@ -7359,7 +7396,8 @@
             },
             {
               "pin": "PH0",
-              "signal": "SCK"
+              "signal": "SCK",
+              "af": 5
             },
             {
               "pin": "PH1",
@@ -7367,7 +7405,8 @@
             },
             {
               "pin": "PH1",
-              "signal": "SCK"
+              "signal": "SCK",
+              "af": 5
             }
           ],
           "interrupts": [
@@ -7438,7 +7477,8 @@
             },
             {
               "pin": "PA13",
-              "signal": "MOSI"
+              "signal": "MOSI",
+              "af": 7
             },
             {
               "pin": "PB0",
@@ -7913,7 +7953,8 @@
             },
             {
               "pin": "PA13",
-              "signal": "MOSI"
+              "signal": "MOSI",
+              "af": 8
             },
             {
               "pin": "PA2",
@@ -8230,7 +8271,8 @@
             },
             {
               "pin": "PC14",
-              "signal": "BKIN"
+              "signal": "BKIN",
+              "af": 2
             },
             {
               "pin": "PC2",
@@ -8359,11 +8401,13 @@
             },
             {
               "pin": "PH0",
-              "signal": "CH3N"
+              "signal": "CH3N",
+              "af": 2
             },
             {
               "pin": "PH1",
-              "signal": "ETR"
+              "signal": "ETR",
+              "af": 2
             }
           ],
           "interrupts": [
@@ -8501,7 +8545,8 @@
             },
             {
               "pin": "PH1",
-              "signal": "CH1"
+              "signal": "CH1",
+              "af": 14
             }
           ],
           "interrupts": [
@@ -8745,7 +8790,8 @@
             },
             {
               "pin": "PH0",
-              "signal": "CH1"
+              "signal": "CH1",
+              "af": 14
             }
           ],
           "interrupts": [
@@ -8899,15 +8945,18 @@
             },
             {
               "pin": "PA13",
-              "signal": "BKIN"
+              "signal": "BKIN",
+              "af": 9
             },
             {
               "pin": "PA14",
-              "signal": "CH1"
+              "signal": "CH1",
+              "af": 9
             },
             {
               "pin": "PA15",
-              "signal": "BKIN"
+              "signal": "BKIN",
+              "af": 13
             },
             {
               "pin": "PA2",
@@ -8941,7 +8990,8 @@
             },
             {
               "pin": "PC15",
-              "signal": "BKIN"
+              "signal": "BKIN",
+              "af": 1
             },
             {
               "pin": "PC5",
@@ -9082,7 +9132,8 @@
             },
             {
               "pin": "PA14",
-              "signal": "CH1N"
+              "signal": "CH1N",
+              "af": 1
             },
             {
               "pin": "PA6",
@@ -9101,7 +9152,8 @@
             },
             {
               "pin": "PB4",
-              "signal": "CH1"
+              "signal": "CH1",
+              "af": 1
             },
             {
               "pin": "PB5",
@@ -9110,7 +9162,8 @@
             },
             {
               "pin": "PC14",
-              "signal": "BKIN"
+              "signal": "BKIN",
+              "af": 1
             },
             {
               "pin": "PD15",
@@ -9220,7 +9273,8 @@
             },
             {
               "pin": "PA15",
-              "signal": "CH1N"
+              "signal": "CH1N",
+              "af": 7
             },
             {
               "pin": "PA7",
@@ -9234,7 +9288,8 @@
             },
             {
               "pin": "PB4",
-              "signal": "BKIN"
+              "signal": "BKIN",
+              "af": 7
             },
             {
               "pin": "PB9",
@@ -9359,7 +9414,8 @@
             },
             {
               "pin": "PA15",
-              "signal": "CH1"
+              "signal": "CH1",
+              "af": 14
             },
             {
               "pin": "PA2",
@@ -9398,11 +9454,13 @@
             },
             {
               "pin": "PB3",
-              "signal": "CH2"
+              "signal": "CH2",
+              "af": 1
             },
             {
               "pin": "PB4",
-              "signal": "CH1"
+              "signal": "CH1",
+              "af": 10
             },
             {
               "pin": "PB7",
@@ -9874,15 +9932,18 @@
           "pins": [
             {
               "pin": "PA13",
-              "signal": "CH4"
+              "signal": "CH4",
+              "af": 2
             },
             {
               "pin": "PA15",
-              "signal": "CH3"
+              "signal": "CH3",
+              "af": 8
             },
             {
               "pin": "PA15",
-              "signal": "ETR"
+              "signal": "ETR",
+              "af": 6
             },
             {
               "pin": "PA4",
@@ -9911,11 +9972,13 @@
             },
             {
               "pin": "PB3",
-              "signal": "ETR"
+              "signal": "ETR",
+              "af": 2
             },
             {
               "pin": "PB4",
-              "signal": "CH1"
+              "signal": "CH1",
+              "af": 2
             },
             {
               "pin": "PC6",
@@ -10079,11 +10142,13 @@
           "pins": [
             {
               "pin": "PA14",
-              "signal": "CH1"
+              "signal": "CH1",
+              "af": 2
             },
             {
               "pin": "PA15",
-              "signal": "CH2"
+              "signal": "CH2",
+              "af": 2
             },
             {
               "pin": "PA8",
@@ -10092,7 +10157,8 @@
             },
             {
               "pin": "PB3",
-              "signal": "ETR"
+              "signal": "ETR",
+              "af": 10
             },
             {
               "pin": "PB5",
@@ -10376,7 +10442,8 @@
             },
             {
               "pin": "PH0",
-              "signal": "CH1"
+              "signal": "CH1",
+              "af": 4
             }
           ],
           "interrupts": [
@@ -10656,15 +10723,18 @@
             },
             {
               "pin": "PA13",
-              "signal": "CH3N"
+              "signal": "CH3N",
+              "af": 14
             },
             {
               "pin": "PA14",
-              "signal": "CH1"
+              "signal": "CH1",
+              "af": 14
             },
             {
               "pin": "PA15",
-              "signal": "BKIN"
+              "signal": "BKIN",
+              "af": 10
             },
             {
               "pin": "PA5",
@@ -10718,11 +10788,13 @@
             },
             {
               "pin": "PB3",
-              "signal": "CH1N"
+              "signal": "CH1N",
+              "af": 5
             },
             {
               "pin": "PB4",
-              "signal": "CH2N"
+              "signal": "CH2N",
+              "af": 5
             },
             {
               "pin": "PB5",
@@ -10776,7 +10848,8 @@
             },
             {
               "pin": "PC15",
-              "signal": "BKIN"
+              "signal": "BKIN",
+              "af": 4
             },
             {
               "pin": "PC4",
@@ -10865,11 +10938,13 @@
             },
             {
               "pin": "PH0",
-              "signal": "CH3"
+              "signal": "CH3",
+              "af": 3
             },
             {
               "pin": "PH1",
-              "signal": "CH4"
+              "signal": "CH4",
+              "af": 4
             },
             {
               "pin": "PI2",
@@ -11159,11 +11234,13 @@
             },
             {
               "pin": "PC14",
-              "signal": "RX"
+              "signal": "RX",
+              "af": 8
             },
             {
               "pin": "PC15",
-              "signal": "TX"
+              "signal": "TX",
+              "af": 8
             },
             {
               "pin": "PD0",
@@ -11270,19 +11347,23 @@
             },
             {
               "pin": "PB3",
-              "signal": "RTS"
+              "signal": "RTS",
+              "af": 14
             },
             {
               "pin": "PB4",
-              "signal": "CTS"
+              "signal": "CTS",
+              "af": 14
             },
             {
               "pin": "PC14",
-              "signal": "RX"
+              "signal": "RX",
+              "af": 9
             },
             {
               "pin": "PC15",
-              "signal": "TX"
+              "signal": "TX",
+              "af": 9
             },
             {
               "pin": "PD2",
@@ -11374,11 +11455,13 @@
             },
             {
               "pin": "PB3",
-              "signal": "RX"
+              "signal": "RX",
+              "af": 13
             },
             {
               "pin": "PB4",
-              "signal": "TX"
+              "signal": "TX",
+              "af": 13
             },
             {
               "pin": "PD11",
@@ -11480,7 +11563,8 @@
           "pins": [
             {
               "pin": "PA14",
-              "signal": "TX"
+              "signal": "TX",
+              "af": 7
             },
             {
               "pin": "PB8",
@@ -11855,11 +11939,13 @@
             },
             {
               "pin": "PH0",
-              "signal": "TX"
+              "signal": "TX",
+              "af": 7
             },
             {
               "pin": "PH1",
-              "signal": "RX"
+              "signal": "RX",
+              "af": 7
             }
           ],
           "interrupts": [
@@ -12099,11 +12185,13 @@
             },
             {
               "pin": "PC14",
-              "signal": "RX"
+              "signal": "RX",
+              "af": 7
             },
             {
               "pin": "PC15",
-              "signal": "TX"
+              "signal": "TX",
+              "af": 7
             },
             {
               "pin": "PD3",
@@ -12235,7 +12323,8 @@
             },
             {
               "pin": "PB3",
-              "signal": "TX"
+              "signal": "TX",
+              "af": 7
             },
             {
               "pin": "PB5",
@@ -12564,7 +12653,8 @@
             },
             {
               "pin": "PA15",
-              "signal": "IO6"
+              "signal": "IO6",
+              "af": 5
             },
             {
               "pin": "PA2",
@@ -12598,11 +12688,13 @@
             },
             {
               "pin": "PB3",
-              "signal": "IO4"
+              "signal": "IO4",
+              "af": 3
             },
             {
               "pin": "PB4",
-              "signal": "IO5"
+              "signal": "IO5",
+              "af": 3
             },
             {
               "pin": "PB9",
@@ -12711,11 +12803,13 @@
             },
             {
               "pin": "PH0",
-              "signal": "DQS0"
+              "signal": "DQS0",
+              "af": 8
             },
             {
               "pin": "PH1",
-              "signal": "NCS2"
+              "signal": "NCS2",
+              "af": 8
             }
           ],
           "interrupts": [

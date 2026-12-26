@@ -51,7 +51,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 4,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Inm"),
                 },
                 Field {
                     name: "inpsel",
@@ -91,7 +91,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 4,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Blanking"),
                 },
                 Field {
                     name: "brgen",
@@ -161,6 +161,90 @@ pub(crate) static REGISTERS: IR = IR {
         },
     ],
     enums: &[
+        Enum {
+            name: "Blanking",
+            description: None,
+            bit_size: 4,
+            variants: &[
+                EnumVariant {
+                    name: "Blank1",
+                    description: Some("TIM1_OC5 (all comparators)."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Blank10",
+                    description: Some("COMP1/3/6/8: TIM20_OC7, COMP2/4/5/7: TIM20_OC6."),
+                    value: 10,
+                },
+                EnumVariant {
+                    name: "Blank11",
+                    description: Some("TIM15_OC1 (all comparators)."),
+                    value: 11,
+                },
+                EnumVariant {
+                    name: "Blank12",
+                    description: Some("TIM15_OC2 (all comparators)."),
+                    value: 12,
+                },
+                EnumVariant {
+                    name: "Blank14",
+                    description: Some("COMP1: TIM9_OC1, reserved for all others."),
+                    value: 14,
+                },
+                EnumVariant {
+                    name: "Blank15",
+                    description: Some(
+                        "COMP1-8: PLAY1_OUT6, PLAY1_OUT7, PLAY1_OUT8, PLAY1_OUT9, PLAY1_OUT10, PLAY1_OUT11, PLAY1_OUT12, PLAY1_OUT13.",
+                    ),
+                    value: 15,
+                },
+                EnumVariant {
+                    name: "Blank2",
+                    description: Some("COMP1/3/6/8: TIM1_OC7, COMP2/4/5/7: TIM1_OC6."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Blank3",
+                    description: Some("COMP1/2/5: TIM2_OC3, COMP3/6: TIM2_OC4, COMP4/7/8: TIM9_OC1."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Blank4",
+                    description: Some("COMP1/2/3/5/7/8: TIM3_OC3, COMP4: TIM3_OC4, COMP6: TIM9_OC1."),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Blank5",
+                    description: Some("TIM4_OC3 (all comparators)."),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Blank6",
+                    description: Some("TIM8_OC5 (all comparators)."),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Blank7",
+                    description: Some("COMP1/3/6/8: TIM8_OC7, COMP2/4/5/7: TIM8_OC6."),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "Blank8",
+                    description: Some("TIM12_OC1 (all comparators)."),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "Blank9",
+                    description: Some("TIM20_OC5 (all comparators)."),
+                    value: 9,
+                },
+                EnumVariant {
+                    name: "NoBlanking",
+                    description: Some("No blanking."),
+                    value: 0,
+                },
+            ],
+        },
         Enum {
             name: "Fpsc",
             description: None,
@@ -319,6 +403,63 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "None",
                     description: Some("No hysteresis."),
                     value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Inm",
+            description: None,
+            bit_size: 4,
+            variants: &[
+                EnumVariant {
+                    name: "Daca",
+                    description: Some("For COMP1-8: DAC1, DAC2, VSSA, VSSA, DAC5, DAC6, DAC7, DAC8"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Dacb",
+                    description: Some("For COMP1-8: DAC8, DAC9, DAC9, DAC10, DAC2, VSSA, VSSA, VSSA"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Dacc",
+                    description: Some("For COMP1-8: VSSA, VSSA, DAC1, DAC1, DAC10, DAC8, DAC6, DAC5"),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "HalfVRef",
+                    description: Some("1/2 VREFINT."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Inm1",
+                    description: Some("COMPx_INM1 GPIO."),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "Inm2",
+                    description: Some("COMPx_INM2 GPIO."),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "OtherInm",
+                    description: Some("Inm of the paired comparator COMP1-2, COMP3-4, COMP5-6, COMP7-8."),
+                    value: 9,
+                },
+                EnumVariant {
+                    name: "QuarterVRef",
+                    description: Some("1/4 VREFINT."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "ThreeQuarterVRef",
+                    description: Some("3/4 VREFINT."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "VRef",
+                    description: Some("VREFINT."),
+                    value: 3,
                 },
             ],
         },

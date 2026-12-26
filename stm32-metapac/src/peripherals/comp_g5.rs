@@ -51,14 +51,14 @@ pub mod regs {
         #[doc = "Comparator signal selector for inverting input INM."]
         #[must_use]
         #[inline(always)]
-        pub const fn inmsel(&self) -> u8 {
+        pub const fn inmsel(&self) -> super::vals::Inm {
             let val = (self.0 >> 4usize) & 0x0f;
-            val as u8
+            super::vals::Inm::from_bits(val as u8)
         }
         #[doc = "Comparator signal selector for inverting input INM."]
         #[inline(always)]
-        pub const fn set_inmsel(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 4usize)) | (((val as u32) & 0x0f) << 4usize);
+        pub const fn set_inmsel(&mut self, val: super::vals::Inm) {
+            self.0 = (self.0 & !(0x0f << 4usize)) | (((val.to_bits() as u32) & 0x0f) << 4usize);
         }
         #[doc = "Comparator signal selector for non-inverting input INP."]
         #[must_use]
@@ -111,14 +111,14 @@ pub mod regs {
         #[doc = "Comparator blanking source selector."]
         #[must_use]
         #[inline(always)]
-        pub const fn blanksel(&self) -> u8 {
+        pub const fn blanksel(&self) -> super::vals::Blanking {
             let val = (self.0 >> 19usize) & 0x0f;
-            val as u8
+            super::vals::Blanking::from_bits(val as u8)
         }
         #[doc = "Comparator blanking source selector."]
         #[inline(always)]
-        pub const fn set_blanksel(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 19usize)) | (((val as u32) & 0x0f) << 19usize);
+        pub const fn set_blanksel(&mut self, val: super::vals::Blanking) {
+            self.0 = (self.0 & !(0x0f << 19usize)) | (((val.to_bits() as u32) & 0x0f) << 19usize);
         }
         #[doc = "Vrefint resistor bridge enable."]
         #[must_use]
@@ -211,7 +211,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Csr {{ en: {=bool:?}, inmsel: {=u8:?}, inpsel: {=u8:?}, winout: {:?}, polarity: {:?}, hyst: {:?}, blanksel: {=u8:?}, brgen: {=bool:?}, scalen: {=bool:?}, dglt: {=bool:?}, value: {=bool:?}, lock: {=bool:?} }}",
+                "Csr {{ en: {=bool:?}, inmsel: {:?}, inpsel: {=u8:?}, winout: {:?}, polarity: {:?}, hyst: {:?}, blanksel: {:?}, brgen: {=bool:?}, scalen: {=bool:?}, dglt: {=bool:?}, value: {=bool:?}, lock: {=bool:?} }}",
                 self.en(),
                 self.inmsel(),
                 self.inpsel(),
@@ -280,6 +280,65 @@ pub mod regs {
     }
 }
 pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Blanking {
+        #[doc = "No blanking."]
+        NoBlanking = 0x0,
+        #[doc = "TIM1_OC5 (all comparators)."]
+        Blank1 = 0x01,
+        #[doc = "COMP1/3/6/8: TIM1_OC7, COMP2/4/5/7: TIM1_OC6."]
+        Blank2 = 0x02,
+        #[doc = "COMP1/2/5: TIM2_OC3, COMP3/6: TIM2_OC4, COMP4/7/8: TIM9_OC1."]
+        Blank3 = 0x03,
+        #[doc = "COMP1/2/3/5/7/8: TIM3_OC3, COMP4: TIM3_OC4, COMP6: TIM9_OC1."]
+        Blank4 = 0x04,
+        #[doc = "TIM4_OC3 (all comparators)."]
+        Blank5 = 0x05,
+        #[doc = "TIM8_OC5 (all comparators)."]
+        Blank6 = 0x06,
+        #[doc = "COMP1/3/6/8: TIM8_OC7, COMP2/4/5/7: TIM8_OC6."]
+        Blank7 = 0x07,
+        #[doc = "TIM12_OC1 (all comparators)."]
+        Blank8 = 0x08,
+        #[doc = "TIM20_OC5 (all comparators)."]
+        Blank9 = 0x09,
+        #[doc = "COMP1/3/6/8: TIM20_OC7, COMP2/4/5/7: TIM20_OC6."]
+        Blank10 = 0x0a,
+        #[doc = "TIM15_OC1 (all comparators)."]
+        Blank11 = 0x0b,
+        #[doc = "TIM15_OC2 (all comparators)."]
+        Blank12 = 0x0c,
+        _RESERVED_d = 0x0d,
+        #[doc = "COMP1: TIM9_OC1, reserved for all others."]
+        Blank14 = 0x0e,
+        #[doc = "COMP1-8: PLAY1_OUT6, PLAY1_OUT7, PLAY1_OUT8, PLAY1_OUT9, PLAY1_OUT10, PLAY1_OUT11, PLAY1_OUT12, PLAY1_OUT13."]
+        Blank15 = 0x0f,
+    }
+    impl Blanking {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Blanking {
+            unsafe { core::mem::transmute(val & 0x0f) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Blanking {
+        #[inline(always)]
+        fn from(val: u8) -> Blanking {
+            Blanking::from_bits(val)
+        }
+    }
+    impl From<Blanking> for u8 {
+        #[inline(always)]
+        fn from(val: Blanking) -> u8 {
+            Blanking::to_bits(val)
+        }
+    }
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
@@ -418,6 +477,60 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Hysteresis) -> u8 {
             Hysteresis::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Inm {
+        #[doc = "1/4 VREFINT."]
+        QuarterVRef = 0x0,
+        #[doc = "1/2 VREFINT."]
+        HalfVRef = 0x01,
+        #[doc = "3/4 VREFINT."]
+        ThreeQuarterVRef = 0x02,
+        #[doc = "VREFINT."]
+        VRef = 0x03,
+        #[doc = "For COMP1-8: DAC1, DAC2, VSSA, VSSA, DAC5, DAC6, DAC7, DAC8"]
+        Daca = 0x04,
+        #[doc = "For COMP1-8: DAC8, DAC9, DAC9, DAC10, DAC2, VSSA, VSSA, VSSA"]
+        Dacb = 0x05,
+        #[doc = "For COMP1-8: VSSA, VSSA, DAC1, DAC1, DAC10, DAC8, DAC6, DAC5"]
+        Dacc = 0x06,
+        #[doc = "COMPx_INM1 GPIO."]
+        Inm1 = 0x07,
+        #[doc = "COMPx_INM2 GPIO."]
+        Inm2 = 0x08,
+        #[doc = "Inm of the paired comparator COMP1-2, COMP3-4, COMP5-6, COMP7-8."]
+        OtherInm = 0x09,
+        _RESERVED_a = 0x0a,
+        _RESERVED_b = 0x0b,
+        _RESERVED_c = 0x0c,
+        _RESERVED_d = 0x0d,
+        _RESERVED_e = 0x0e,
+        _RESERVED_f = 0x0f,
+    }
+    impl Inm {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Inm {
+            unsafe { core::mem::transmute(val & 0x0f) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Inm {
+        #[inline(always)]
+        fn from(val: u8) -> Inm {
+            Inm::from_bits(val)
+        }
+    }
+    impl From<Inm> for u8 {
+        #[inline(always)]
+        fn from(val: Inm) -> u8 {
+            Inm::to_bits(val)
         }
     }
     #[repr(u8)]

@@ -19,25 +19,157 @@ impl Hrtim {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "Master Timer Control Register"]
+    #[doc = "High Resolution Timer: Master Timer"]
     #[inline(always)]
-    pub const fn mcr(self) -> crate::common::Reg<regs::Mcr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
+    pub const fn master(self) -> HrtimMaster {
+        unsafe { HrtimMaster::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
-    #[doc = "Master Timer Interrupt Status Register"]
+    #[doc = "High Resolution Timer: Timing Unit"]
     #[inline(always)]
-    pub const fn misr(self) -> crate::common::Reg<regs::Misr, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
+    pub const fn tim(self, n: usize) -> HrtimTim {
+        assert!(n < 5usize);
+        unsafe { HrtimTim::from_ptr(self.ptr.wrapping_add(0x80usize + n * 128usize) as _) }
     }
-    #[doc = "Master Timer Interrupt Clear Register"]
+    #[doc = "High Resolution Timer: Control Register 1"]
     #[inline(always)]
-    pub const fn micr(self) -> crate::common::Reg<regs::Micr, crate::common::W> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
+    pub const fn cr1(self) -> crate::common::Reg<regs::Cr1, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0380usize) as _) }
     }
-    #[doc = "Master Timer DMA / Interrupt Enable Register"]
+    #[doc = "High Resolution Timer: Control Register 2"]
     #[inline(always)]
-    pub const fn mdier(self) -> crate::common::Reg<regs::Mdier, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
+    pub const fn cr2(self) -> crate::common::Reg<regs::Cr2, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0384usize) as _) }
+    }
+    #[doc = "High Resolution Timer: Interrupt Status Register"]
+    #[inline(always)]
+    pub const fn isr(self) -> crate::common::Reg<regs::Isr, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0388usize) as _) }
+    }
+    #[doc = "High Resolution Timer: Interrupt Clear Register"]
+    #[inline(always)]
+    pub const fn icr(self) -> crate::common::Reg<regs::Icr, crate::common::W> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x038cusize) as _) }
+    }
+    #[doc = "High Resolution Timer: Interrupt Enable Register"]
+    #[inline(always)]
+    pub const fn ier(self) -> crate::common::Reg<regs::Ier, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0390usize) as _) }
+    }
+    #[doc = "High Resolution Timer: Output Enable Register"]
+    #[inline(always)]
+    pub const fn oenr(self) -> crate::common::Reg<regs::Oenr, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0394usize) as _) }
+    }
+    #[doc = "High Resolution Timer: Output Disable Register"]
+    #[inline(always)]
+    pub const fn odisr(self) -> crate::common::Reg<regs::Odisr, crate::common::W> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0398usize) as _) }
+    }
+    #[doc = "High Resolution Timer: Output Disable Status Register"]
+    #[inline(always)]
+    pub const fn odsr(self) -> crate::common::Reg<regs::Odsr, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x039cusize) as _) }
+    }
+    #[doc = "High Resolution Timer: Burst Mode Control Register"]
+    #[inline(always)]
+    pub const fn bmcr(self) -> crate::common::Reg<regs::Bmcr, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03a0usize) as _) }
+    }
+    #[doc = "High Resolution Timer: Burst Mode Trigger Register"]
+    #[inline(always)]
+    pub const fn bmtrgr(self) -> crate::common::Reg<regs::Bmtrgr, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03a4usize) as _) }
+    }
+    #[doc = "High Resolution Timer: Burst Mode Compare Register"]
+    #[inline(always)]
+    pub const fn bmcmpr(self) -> crate::common::Reg<regs::Bmcmpr, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03a8usize) as _) }
+    }
+    #[doc = "High Resolution Timer: Burst Mode Period Register"]
+    #[inline(always)]
+    pub const fn bmper(self) -> crate::common::Reg<regs::Bmper, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03acusize) as _) }
+    }
+    #[doc = "High Resolution Timer: External Event Control Register 1"]
+    #[inline(always)]
+    pub const fn eecr1(self) -> crate::common::Reg<regs::Eecr1, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03b0usize) as _) }
+    }
+    #[doc = "High Resolution Timer: External Event Control Register 2"]
+    #[inline(always)]
+    pub const fn eecr2(self) -> crate::common::Reg<regs::Eecr2, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03b4usize) as _) }
+    }
+    #[doc = "High Resolution Timer: External Event Control Register 3"]
+    #[inline(always)]
+    pub const fn eecr3(self) -> crate::common::Reg<regs::Eecr3, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03b8usize) as _) }
+    }
+    #[doc = "High Resolution Timer: ADC Trigger \\[1, 3\\]
+Register"]
+    #[inline(always)]
+    pub const fn adc1r(self, n: usize) -> crate::common::Reg<regs::Adc1r, crate::common::RW> {
+        assert!(n < 2usize);
+        unsafe {
+            crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03bcusize + ([0usize, 8usize][n] as usize)) as _)
+        }
+    }
+    #[doc = "High Resolution Timer: ADC Trigger \\[2, 4\\]
+Register"]
+    #[inline(always)]
+    pub const fn adc2r(self, n: usize) -> crate::common::Reg<regs::Adc2r, crate::common::RW> {
+        assert!(n < 2usize);
+        unsafe {
+            crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03c0usize + ([0usize, 8usize][n] as usize)) as _)
+        }
+    }
+    #[doc = "High Resolution Timer: DLL Control Register (not available on STM32H7)"]
+    #[inline(always)]
+    pub const fn dllcr(self) -> crate::common::Reg<regs::Dllcr, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03ccusize) as _) }
+    }
+    #[doc = "High Resolution Timer: Fault Input Register 1"]
+    #[inline(always)]
+    pub const fn fltinr1(self) -> crate::common::Reg<regs::Fltinr1, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03d0usize) as _) }
+    }
+    #[doc = "High Resolution Timer: Fault Input Register 2"]
+    #[inline(always)]
+    pub const fn fltinr2(self) -> crate::common::Reg<regs::Fltinr2, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03d4usize) as _) }
+    }
+    #[doc = "High Resolution Timer: Burst DMA Master timer update Register"]
+    #[inline(always)]
+    pub const fn bdmupr(self) -> crate::common::Reg<regs::Bdmupr, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03d8usize) as _) }
+    }
+    #[doc = "High Resolution Timer: Burst DMA Timer X update Register"]
+    #[inline(always)]
+    pub const fn bdtupr(self, n: usize) -> crate::common::Reg<regs::Bdtupr, crate::common::RW> {
+        assert!(n < 5usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03dcusize + n * 4usize) as _) }
+    }
+    #[doc = "High Resolution Timer: Burst DMA Data Register"]
+    #[inline(always)]
+    pub const fn bdmadr(self) -> crate::common::Reg<regs::Bdmadr, crate::common::W> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03f0usize) as _) }
+    }
+}
+#[doc = "Virtual timing unit for common part of master and slave timing units"]
+#[derive(Copy, Clone, Eq, PartialEq)]
+pub struct HrtimCore {
+    ptr: *mut u8,
+}
+unsafe impl Send for HrtimCore {}
+unsafe impl Sync for HrtimCore {}
+impl HrtimCore {
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr as _ }
+    }
+    #[inline(always)]
+    pub const fn as_ptr(&self) -> *mut () {
+        self.ptr as _
     }
     #[doc = "Timer X Counter Register"]
     #[inline(always)]
@@ -65,145 +197,15 @@ impl Hrtim {
             )
         }
     }
-    #[doc = "High Resolution Timer: Timing Unit"]
-    #[inline(always)]
-    pub const fn tim(self, n: usize) -> HrtimTim {
-        assert!(n < 5usize);
-        unsafe { HrtimTim::from_ptr(self.ptr.wrapping_add(0x80usize + n * 128usize) as _) }
-    }
-    #[doc = "High Resolution Timer: Control Register 1"]
-    #[inline(always)]
-    pub const fn cr1(self) -> crate::common::Reg<regs::HrtimCr1, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0380usize) as _) }
-    }
-    #[doc = "High Resolution Timer: Control Register 2"]
-    #[inline(always)]
-    pub const fn cr2(self) -> crate::common::Reg<regs::HrtimCr2, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0384usize) as _) }
-    }
-    #[doc = "High Resolution Timer: Interrupt Status Register"]
-    #[inline(always)]
-    pub const fn isr(self) -> crate::common::Reg<regs::HrtimIsr, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0388usize) as _) }
-    }
-    #[doc = "High Resolution Timer: Interrupt Clear Register"]
-    #[inline(always)]
-    pub const fn icr(self) -> crate::common::Reg<regs::HrtimIcr, crate::common::W> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x038cusize) as _) }
-    }
-    #[doc = "High Resolution Timer: Interrupt Enable Register"]
-    #[inline(always)]
-    pub const fn ier(self) -> crate::common::Reg<regs::HrtimIer, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0390usize) as _) }
-    }
-    #[doc = "High Resolution Timer: Output Enable Register"]
-    #[inline(always)]
-    pub const fn oenr(self) -> crate::common::Reg<regs::HrtimOenr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0394usize) as _) }
-    }
-    #[doc = "High Resolution Timer: Output Disable Register"]
-    #[inline(always)]
-    pub const fn odisr(self) -> crate::common::Reg<regs::HrtimOdisr, crate::common::W> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0398usize) as _) }
-    }
-    #[doc = "High Resolution Timer: Output Disable Status Register"]
-    #[inline(always)]
-    pub const fn odsr(self) -> crate::common::Reg<regs::HrtimOdsr, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x039cusize) as _) }
-    }
-    #[doc = "High Resolution Timer: Burst Mode Control Register"]
-    #[inline(always)]
-    pub const fn bmcr(self) -> crate::common::Reg<regs::HrtimBmcr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03a0usize) as _) }
-    }
-    #[doc = "High Resolution Timer: Burst Mode Trigger Register"]
-    #[inline(always)]
-    pub const fn bmtrgr(self) -> crate::common::Reg<regs::HrtimBmtrgr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03a4usize) as _) }
-    }
-    #[doc = "High Resolution Timer: Burst Mode Compare Register"]
-    #[inline(always)]
-    pub const fn bmcmpr(self) -> crate::common::Reg<regs::HrtimBmcmpr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03a8usize) as _) }
-    }
-    #[doc = "High Resolution Timer: Burst Mode Period Register"]
-    #[inline(always)]
-    pub const fn bmper(self) -> crate::common::Reg<regs::HrtimBmper, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03acusize) as _) }
-    }
-    #[doc = "High Resolution Timer: External Event Control Register 1"]
-    #[inline(always)]
-    pub const fn eecr1(self) -> crate::common::Reg<regs::HrtimEecr1, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03b0usize) as _) }
-    }
-    #[doc = "High Resolution Timer: External Event Control Register 2"]
-    #[inline(always)]
-    pub const fn eecr2(self) -> crate::common::Reg<regs::HrtimEecr2, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03b4usize) as _) }
-    }
-    #[doc = "High Resolution Timer: External Event Control Register 3"]
-    #[inline(always)]
-    pub const fn eecr3(self) -> crate::common::Reg<regs::HrtimEecr3, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03b8usize) as _) }
-    }
-    #[doc = "High Resolution Timer: ADC Trigger \\[1, 3\\]
-Register"]
-    #[inline(always)]
-    pub const fn adc1r(self, n: usize) -> crate::common::Reg<regs::HrtimAdc1r, crate::common::RW> {
-        assert!(n < 2usize);
-        unsafe {
-            crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03bcusize + ([0usize, 8usize][n] as usize)) as _)
-        }
-    }
-    #[doc = "High Resolution Timer: ADC Trigger \\[2, 4\\]
-Register"]
-    #[inline(always)]
-    pub const fn adc2r(self, n: usize) -> crate::common::Reg<regs::HrtimAdc2r, crate::common::RW> {
-        assert!(n < 2usize);
-        unsafe {
-            crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03c0usize + ([0usize, 8usize][n] as usize)) as _)
-        }
-    }
-    #[doc = "High Resolution Timer: DLL Control Register (not available on STM32H7)"]
-    #[inline(always)]
-    pub const fn dllcr(self) -> crate::common::Reg<regs::HrtimDllcr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03ccusize) as _) }
-    }
-    #[doc = "High Resolution Timer: Fault Input Register 1"]
-    #[inline(always)]
-    pub const fn fltinr1(self) -> crate::common::Reg<regs::HrtimFltinr1, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03d0usize) as _) }
-    }
-    #[doc = "High Resolution Timer: Fault Input Register 2"]
-    #[inline(always)]
-    pub const fn fltinr2(self) -> crate::common::Reg<regs::HrtimFltinr2, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03d4usize) as _) }
-    }
-    #[doc = "High Resolution Timer: Burst DMA Master timer update Register"]
-    #[inline(always)]
-    pub const fn bdmupr(self) -> crate::common::Reg<regs::HrtimBdmupr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03d8usize) as _) }
-    }
-    #[doc = "High Resolution Timer: Burst DMA Timer X update Register"]
-    #[inline(always)]
-    pub const fn bdtupr(self, n: usize) -> crate::common::Reg<regs::HrtimBdtupr, crate::common::RW> {
-        assert!(n < 5usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03dcusize + n * 4usize) as _) }
-    }
-    #[doc = "High Resolution Timer: Burst DMA Data Register"]
-    #[inline(always)]
-    pub const fn bdmadr(self) -> crate::common::Reg<regs::HrtimBdmadr, crate::common::W> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03f0usize) as _) }
-    }
 }
-#[doc = "Virtual timing unit for common part of master and slave timing units"]
+#[doc = "High Resolution Timer: Master Timer"]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct HrtimCore {
+pub struct HrtimMaster {
     ptr: *mut u8,
 }
-unsafe impl Send for HrtimCore {}
-unsafe impl Sync for HrtimCore {}
-impl HrtimCore {
+unsafe impl Send for HrtimMaster {}
+unsafe impl Sync for HrtimMaster {}
+impl HrtimMaster {
     #[inline(always)]
     pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
         Self { ptr: ptr as _ }
@@ -211,6 +213,26 @@ impl HrtimCore {
     #[inline(always)]
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
+    }
+    #[doc = "Master Timer Control Register"]
+    #[inline(always)]
+    pub const fn cr(self) -> crate::common::Reg<regs::Mcr, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
+    }
+    #[doc = "Master Timer Interrupt Status Register"]
+    #[inline(always)]
+    pub const fn isr(self) -> crate::common::Reg<regs::Misr, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
+    }
+    #[doc = "Master Timer Interrupt Clear Register"]
+    #[inline(always)]
+    pub const fn icr(self) -> crate::common::Reg<regs::Micr, crate::common::W> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
+    }
+    #[doc = "Master Timer DMA / Interrupt Enable Register"]
+    #[inline(always)]
+    pub const fn dier(self) -> crate::common::Reg<regs::Mdier, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
     }
     #[doc = "Timer X Counter Register"]
     #[inline(always)]
@@ -367,8 +389,8 @@ pub mod regs {
     #[doc = "High Resolution Timer: ADC Trigger 1 and 3 Register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct HrtimAdc1r(pub u32);
-    impl HrtimAdc1r {
+    pub struct Adc1r(pub u32);
+    impl Adc1r {
         #[doc = "ADC trigger 1/3 on master compare X"]
         #[must_use]
         #[inline(always)]
@@ -678,16 +700,16 @@ pub mod regs {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
         }
     }
-    impl Default for HrtimAdc1r {
+    impl Default for Adc1r {
         #[inline(always)]
-        fn default() -> HrtimAdc1r {
-            HrtimAdc1r(0)
+        fn default() -> Adc1r {
+            Adc1r(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for HrtimAdc1r {
+    impl core::fmt::Debug for Adc1r {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("HrtimAdc1r")
+            f.debug_struct("Adc1r")
                 .field("adcmc[0]", &self.adcmc(0usize))
                 .field("adcmc[1]", &self.adcmc(1usize))
                 .field("adcmc[2]", &self.adcmc(2usize))
@@ -724,11 +746,11 @@ pub mod regs {
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for HrtimAdc1r {
+    impl defmt::Format for Adc1r {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimAdc1r {{ adcmc[0]: {=bool:?}, adcmc[1]: {=bool:?}, adcmc[2]: {=bool:?}, adcmc[3]: {=bool:?}, adcmper: {=bool:?}, adceev[0]: {=bool:?}, adceev[1]: {=bool:?}, adceev[2]: {=bool:?}, adceev[3]: {=bool:?}, adceev[4]: {=bool:?}, adctac2: {=bool:?}, adctac3: {=bool:?}, adctac4: {=bool:?}, adctaper: {=bool:?}, adctarst: {=bool:?}, adctbc2: {=bool:?}, adctbc3: {=bool:?}, adctbc4: {=bool:?}, adctbper: {=bool:?}, adctbrst: {=bool:?}, adctcc2: {=bool:?}, adctcc3: {=bool:?}, adctcc4: {=bool:?}, adctcper: {=bool:?}, adctdc2: {=bool:?}, adctdc3: {=bool:?}, adctdc4: {=bool:?}, adctdper: {=bool:?}, adctec2: {=bool:?}, adctec3: {=bool:?}, adctec4: {=bool:?}, adcteper: {=bool:?} }}",
+                "Adc1r {{ adcmc[0]: {=bool:?}, adcmc[1]: {=bool:?}, adcmc[2]: {=bool:?}, adcmc[3]: {=bool:?}, adcmper: {=bool:?}, adceev[0]: {=bool:?}, adceev[1]: {=bool:?}, adceev[2]: {=bool:?}, adceev[3]: {=bool:?}, adceev[4]: {=bool:?}, adctac2: {=bool:?}, adctac3: {=bool:?}, adctac4: {=bool:?}, adctaper: {=bool:?}, adctarst: {=bool:?}, adctbc2: {=bool:?}, adctbc3: {=bool:?}, adctbc4: {=bool:?}, adctbper: {=bool:?}, adctbrst: {=bool:?}, adctcc2: {=bool:?}, adctcc3: {=bool:?}, adctcc4: {=bool:?}, adctcper: {=bool:?}, adctdc2: {=bool:?}, adctdc3: {=bool:?}, adctdc4: {=bool:?}, adctdper: {=bool:?}, adctec2: {=bool:?}, adctec3: {=bool:?}, adctec4: {=bool:?}, adcteper: {=bool:?} }}",
                 self.adcmc(0usize),
                 self.adcmc(1usize),
                 self.adcmc(2usize),
@@ -767,8 +789,8 @@ pub mod regs {
     #[doc = "High Resolution Timer: ADC Trigger 2 and 4 Register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct HrtimAdc2r(pub u32);
-    impl HrtimAdc2r {
+    pub struct Adc2r(pub u32);
+    impl Adc2r {
         #[doc = "ADC trigger 2/4 on master compare X"]
         #[must_use]
         #[inline(always)]
@@ -1078,16 +1100,16 @@ pub mod regs {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
         }
     }
-    impl Default for HrtimAdc2r {
+    impl Default for Adc2r {
         #[inline(always)]
-        fn default() -> HrtimAdc2r {
-            HrtimAdc2r(0)
+        fn default() -> Adc2r {
+            Adc2r(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for HrtimAdc2r {
+    impl core::fmt::Debug for Adc2r {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("HrtimAdc2r")
+            f.debug_struct("Adc2r")
                 .field("adcmc[0]", &self.adcmc(0usize))
                 .field("adcmc[1]", &self.adcmc(1usize))
                 .field("adcmc[2]", &self.adcmc(2usize))
@@ -1124,11 +1146,11 @@ pub mod regs {
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for HrtimAdc2r {
+    impl defmt::Format for Adc2r {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimAdc2r {{ adcmc[0]: {=bool:?}, adcmc[1]: {=bool:?}, adcmc[2]: {=bool:?}, adcmc[3]: {=bool:?}, adcmper: {=bool:?}, adceev[0]: {=bool:?}, adceev[1]: {=bool:?}, adceev[2]: {=bool:?}, adceev[3]: {=bool:?}, adceev[4]: {=bool:?}, adctac2: {=bool:?}, adctac3: {=bool:?}, adctac4: {=bool:?}, adctaper: {=bool:?}, adctbc2: {=bool:?}, adctbc3: {=bool:?}, adctbc4: {=bool:?}, adctbper: {=bool:?}, adctcc2: {=bool:?}, adctcc3: {=bool:?}, adctcc4: {=bool:?}, adctcper: {=bool:?}, adctcrst: {=bool:?}, adctdc2: {=bool:?}, adctdc3: {=bool:?}, adctdc4: {=bool:?}, adctdper: {=bool:?}, adctdrst: {=bool:?}, adctec2: {=bool:?}, adctec3: {=bool:?}, adctec4: {=bool:?}, adcterst: {=bool:?} }}",
+                "Adc2r {{ adcmc[0]: {=bool:?}, adcmc[1]: {=bool:?}, adcmc[2]: {=bool:?}, adcmc[3]: {=bool:?}, adcmper: {=bool:?}, adceev[0]: {=bool:?}, adceev[1]: {=bool:?}, adceev[2]: {=bool:?}, adceev[3]: {=bool:?}, adceev[4]: {=bool:?}, adctac2: {=bool:?}, adctac3: {=bool:?}, adctac4: {=bool:?}, adctaper: {=bool:?}, adctbc2: {=bool:?}, adctbc3: {=bool:?}, adctbc4: {=bool:?}, adctbper: {=bool:?}, adctcc2: {=bool:?}, adctcc3: {=bool:?}, adctcc4: {=bool:?}, adctcper: {=bool:?}, adctcrst: {=bool:?}, adctdc2: {=bool:?}, adctdc3: {=bool:?}, adctdc4: {=bool:?}, adctdper: {=bool:?}, adctdrst: {=bool:?}, adctec2: {=bool:?}, adctec3: {=bool:?}, adctec4: {=bool:?}, adcterst: {=bool:?} }}",
                 self.adcmc(0usize),
                 self.adcmc(1usize),
                 self.adcmc(2usize),
@@ -1167,8 +1189,8 @@ pub mod regs {
     #[doc = "High Resolution Timer: Burst DMA Data Register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct HrtimBdmadr(pub u32);
-    impl HrtimBdmadr {
+    pub struct Bdmadr(pub u32);
+    impl Bdmadr {
         #[doc = "Burst DMA Data register"]
         #[must_use]
         #[inline(always)]
@@ -1182,165 +1204,29 @@ pub mod regs {
             self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
         }
     }
-    impl Default for HrtimBdmadr {
+    impl Default for Bdmadr {
         #[inline(always)]
-        fn default() -> HrtimBdmadr {
-            HrtimBdmadr(0)
+        fn default() -> Bdmadr {
+            Bdmadr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for HrtimBdmadr {
+    impl core::fmt::Debug for Bdmadr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("HrtimBdmadr").field("bdmadr", &self.bdmadr()).finish()
+            f.debug_struct("Bdmadr").field("bdmadr", &self.bdmadr()).finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for HrtimBdmadr {
+    impl defmt::Format for Bdmadr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "HrtimBdmadr {{ bdmadr: {=u32:?} }}", self.bdmadr())
+            defmt::write!(f, "Bdmadr {{ bdmadr: {=u32:?} }}", self.bdmadr())
         }
     }
     #[doc = "High Resolution Timer: Burst DMA Master timer update Register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct HrtimBdmupr(pub u32);
-    impl HrtimBdmupr {
-        #[doc = "MCR register update enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mcr(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "MCR register update enable"]
-        #[inline(always)]
-        pub const fn set_mcr(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "MICR register update enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn micr(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "MICR register update enable"]
-        #[inline(always)]
-        pub const fn set_micr(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "MDIER register update enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mdier(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "MDIER register update enable"]
-        #[inline(always)]
-        pub const fn set_mdier(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "MCNT register update enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mcnt(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "MCNT register update enable"]
-        #[inline(always)]
-        pub const fn set_mcnt(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "MPER register update enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mper(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "MPER register update enable"]
-        #[inline(always)]
-        pub const fn set_mper(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "MREP register update enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mrep(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "MREP register update enable"]
-        #[inline(always)]
-        pub const fn set_mrep(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "MCMP register X update enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mcmp(&self, n: usize) -> bool {
-            assert!(n < 4usize);
-            let offs = 6usize + n * 1usize;
-            let val = (self.0 >> offs) & 0x01;
-            val != 0
-        }
-        #[doc = "MCMP register X update enable"]
-        #[inline(always)]
-        pub const fn set_mcmp(&mut self, n: usize, val: bool) {
-            assert!(n < 4usize);
-            let offs = 6usize + n * 1usize;
-            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
-        }
-    }
-    impl Default for HrtimBdmupr {
-        #[inline(always)]
-        fn default() -> HrtimBdmupr {
-            HrtimBdmupr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for HrtimBdmupr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("HrtimBdmupr")
-                .field("mcr", &self.mcr())
-                .field("micr", &self.micr())
-                .field("mdier", &self.mdier())
-                .field("mcnt", &self.mcnt())
-                .field("mper", &self.mper())
-                .field("mrep", &self.mrep())
-                .field("mcmp[0]", &self.mcmp(0usize))
-                .field("mcmp[1]", &self.mcmp(1usize))
-                .field("mcmp[2]", &self.mcmp(2usize))
-                .field("mcmp[3]", &self.mcmp(3usize))
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for HrtimBdmupr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "HrtimBdmupr {{ mcr: {=bool:?}, micr: {=bool:?}, mdier: {=bool:?}, mcnt: {=bool:?}, mper: {=bool:?}, mrep: {=bool:?}, mcmp[0]: {=bool:?}, mcmp[1]: {=bool:?}, mcmp[2]: {=bool:?}, mcmp[3]: {=bool:?} }}",
-                self.mcr(),
-                self.micr(),
-                self.mdier(),
-                self.mcnt(),
-                self.mper(),
-                self.mrep(),
-                self.mcmp(0usize),
-                self.mcmp(1usize),
-                self.mcmp(2usize),
-                self.mcmp(3usize)
-            )
-        }
-    }
-    #[doc = "High Resolution Timer: Burst DMA Timer X update Register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct HrtimBdtupr(pub u32);
-    impl HrtimBdtupr {
+    pub struct Bdmupr(pub u32);
+    impl Bdmupr {
         #[doc = "CR register update enable"]
         #[must_use]
         #[inline(always)]
@@ -1429,149 +1315,17 @@ pub mod regs {
             let offs = 6usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "DTxR register update enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timdtr(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "DTxR register update enable"]
-        #[inline(always)]
-        pub const fn set_timdtr(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "SET1xR register update enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timset1r(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SET1xR register update enable"]
-        #[inline(always)]
-        pub const fn set_timset1r(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "RST1xR register update enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timrst1r(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "RST1xR register update enable"]
-        #[inline(always)]
-        pub const fn set_timrst1r(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "SET2xR register update enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timset2r(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SET2xR register update enable"]
-        #[inline(always)]
-        pub const fn set_timset2r(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "RST2xR register update enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timrst2r(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "RST2xR register update enable"]
-        #[inline(always)]
-        pub const fn set_timrst2r(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "EEFxR1 register update enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timeefr1(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "EEFxR1 register update enable"]
-        #[inline(always)]
-        pub const fn set_timeefr1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-        #[doc = "EEFxR2 register update enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timeefr2(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "EEFxR2 register update enable"]
-        #[inline(always)]
-        pub const fn set_timeefr2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "RSTxR register update enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timrstr(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "RSTxR register update enable"]
-        #[inline(always)]
-        pub const fn set_timrstr(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "CHPxR register update enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timchpr(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "CHPxR register update enable"]
-        #[inline(always)]
-        pub const fn set_timchpr(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "OUTxR register update enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timoutr(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "OUTxR register update enable"]
-        #[inline(always)]
-        pub const fn set_timoutr(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-        }
-        #[doc = "FLTxR register update enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timfltr(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
-        }
-        #[doc = "FLTxR register update enable"]
-        #[inline(always)]
-        pub const fn set_timfltr(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-        }
     }
-    impl Default for HrtimBdtupr {
+    impl Default for Bdmupr {
         #[inline(always)]
-        fn default() -> HrtimBdtupr {
-            HrtimBdtupr(0)
+        fn default() -> Bdmupr {
+            Bdmupr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for HrtimBdtupr {
+    impl core::fmt::Debug for Bdmupr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("HrtimBdtupr")
+            f.debug_struct("Bdmupr")
                 .field("cr", &self.cr())
                 .field("icr", &self.icr())
                 .field("dier", &self.dier())
@@ -1582,26 +1336,270 @@ pub mod regs {
                 .field("cmp[1]", &self.cmp(1usize))
                 .field("cmp[2]", &self.cmp(2usize))
                 .field("cmp[3]", &self.cmp(3usize))
-                .field("timdtr", &self.timdtr())
-                .field("timset1r", &self.timset1r())
-                .field("timrst1r", &self.timrst1r())
-                .field("timset2r", &self.timset2r())
-                .field("timrst2r", &self.timrst2r())
-                .field("timeefr1", &self.timeefr1())
-                .field("timeefr2", &self.timeefr2())
-                .field("timrstr", &self.timrstr())
-                .field("timchpr", &self.timchpr())
-                .field("timoutr", &self.timoutr())
-                .field("timfltr", &self.timfltr())
                 .finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for HrtimBdtupr {
+    impl defmt::Format for Bdmupr {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimBdtupr {{ cr: {=bool:?}, icr: {=bool:?}, dier: {=bool:?}, cnt: {=bool:?}, per: {=bool:?}, rep: {=bool:?}, cmp[0]: {=bool:?}, cmp[1]: {=bool:?}, cmp[2]: {=bool:?}, cmp[3]: {=bool:?}, timdtr: {=bool:?}, timset1r: {=bool:?}, timrst1r: {=bool:?}, timset2r: {=bool:?}, timrst2r: {=bool:?}, timeefr1: {=bool:?}, timeefr2: {=bool:?}, timrstr: {=bool:?}, timchpr: {=bool:?}, timoutr: {=bool:?}, timfltr: {=bool:?} }}",
+                "Bdmupr {{ cr: {=bool:?}, icr: {=bool:?}, dier: {=bool:?}, cnt: {=bool:?}, per: {=bool:?}, rep: {=bool:?}, cmp[0]: {=bool:?}, cmp[1]: {=bool:?}, cmp[2]: {=bool:?}, cmp[3]: {=bool:?} }}",
+                self.cr(),
+                self.icr(),
+                self.dier(),
+                self.cnt(),
+                self.per(),
+                self.rep(),
+                self.cmp(0usize),
+                self.cmp(1usize),
+                self.cmp(2usize),
+                self.cmp(3usize)
+            )
+        }
+    }
+    #[doc = "High Resolution Timer: Burst DMA Timer X update Register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Bdtupr(pub u32);
+    impl Bdtupr {
+        #[doc = "CR register update enable"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn cr(&self) -> bool {
+            let val = (self.0 >> 0usize) & 0x01;
+            val != 0
+        }
+        #[doc = "CR register update enable"]
+        #[inline(always)]
+        pub const fn set_cr(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        }
+        #[doc = "ICR register update enable"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn icr(&self) -> bool {
+            let val = (self.0 >> 1usize) & 0x01;
+            val != 0
+        }
+        #[doc = "ICR register update enable"]
+        #[inline(always)]
+        pub const fn set_icr(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        }
+        #[doc = "DIER register update enable"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn dier(&self) -> bool {
+            let val = (self.0 >> 2usize) & 0x01;
+            val != 0
+        }
+        #[doc = "DIER register update enable"]
+        #[inline(always)]
+        pub const fn set_dier(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        }
+        #[doc = "CNT register update enable"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn cnt(&self) -> bool {
+            let val = (self.0 >> 3usize) & 0x01;
+            val != 0
+        }
+        #[doc = "CNT register update enable"]
+        #[inline(always)]
+        pub const fn set_cnt(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+        }
+        #[doc = "PER register update enable"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn per(&self) -> bool {
+            let val = (self.0 >> 4usize) & 0x01;
+            val != 0
+        }
+        #[doc = "PER register update enable"]
+        #[inline(always)]
+        pub const fn set_per(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+        }
+        #[doc = "REP register update enable"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rep(&self) -> bool {
+            let val = (self.0 >> 5usize) & 0x01;
+            val != 0
+        }
+        #[doc = "REP register update enable"]
+        #[inline(always)]
+        pub const fn set_rep(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
+        }
+        #[doc = "CMP register X update enable"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn cmp(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 6usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
+        }
+        #[doc = "CMP register X update enable"]
+        #[inline(always)]
+        pub const fn set_cmp(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 6usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        }
+        #[doc = "DT register update enable"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn dt(&self) -> bool {
+            let val = (self.0 >> 10usize) & 0x01;
+            val != 0
+        }
+        #[doc = "DT register update enable"]
+        #[inline(always)]
+        pub const fn set_dt(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
+        }
+        #[doc = "SETR register X update enable"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn setr(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 11usize + n * 2usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
+        }
+        #[doc = "SETR register X update enable"]
+        #[inline(always)]
+        pub const fn set_setr(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 11usize + n * 2usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        }
+        #[doc = "RSTR register X update enable"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rstr(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 12usize + n * 2usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
+        }
+        #[doc = "RSTR register X update enable"]
+        #[inline(always)]
+        pub const fn set_rstr(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 12usize + n * 2usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        }
+        #[doc = "EEF register X update enable"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn eef(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 15usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
+        }
+        #[doc = "EEF register X update enable"]
+        #[inline(always)]
+        pub const fn set_eef(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 15usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        }
+        #[doc = "RST register update enable"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rst(&self) -> bool {
+            let val = (self.0 >> 17usize) & 0x01;
+            val != 0
+        }
+        #[doc = "RST register update enable"]
+        #[inline(always)]
+        pub const fn set_rst(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
+        }
+        #[doc = "CHP register update enable"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn chp(&self) -> bool {
+            let val = (self.0 >> 18usize) & 0x01;
+            val != 0
+        }
+        #[doc = "CHP register update enable"]
+        #[inline(always)]
+        pub const fn set_chp(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
+        }
+        #[doc = "OUTR register update enable"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn outr(&self) -> bool {
+            let val = (self.0 >> 19usize) & 0x01;
+            val != 0
+        }
+        #[doc = "OUTR register update enable"]
+        #[inline(always)]
+        pub const fn set_outr(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
+        }
+        #[doc = "FLT register update enable"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn flt(&self) -> bool {
+            let val = (self.0 >> 20usize) & 0x01;
+            val != 0
+        }
+        #[doc = "FLT register update enable"]
+        #[inline(always)]
+        pub const fn set_flt(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
+        }
+    }
+    impl Default for Bdtupr {
+        #[inline(always)]
+        fn default() -> Bdtupr {
+            Bdtupr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Bdtupr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Bdtupr")
+                .field("cr", &self.cr())
+                .field("icr", &self.icr())
+                .field("dier", &self.dier())
+                .field("cnt", &self.cnt())
+                .field("per", &self.per())
+                .field("rep", &self.rep())
+                .field("cmp[0]", &self.cmp(0usize))
+                .field("cmp[1]", &self.cmp(1usize))
+                .field("cmp[2]", &self.cmp(2usize))
+                .field("cmp[3]", &self.cmp(3usize))
+                .field("dt", &self.dt())
+                .field("setr[0]", &self.setr(0usize))
+                .field("setr[1]", &self.setr(1usize))
+                .field("rstr[0]", &self.rstr(0usize))
+                .field("rstr[1]", &self.rstr(1usize))
+                .field("eef[0]", &self.eef(0usize))
+                .field("eef[1]", &self.eef(1usize))
+                .field("rst", &self.rst())
+                .field("chp", &self.chp())
+                .field("outr", &self.outr())
+                .field("flt", &self.flt())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Bdtupr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Bdtupr {{ cr: {=bool:?}, icr: {=bool:?}, dier: {=bool:?}, cnt: {=bool:?}, per: {=bool:?}, rep: {=bool:?}, cmp[0]: {=bool:?}, cmp[1]: {=bool:?}, cmp[2]: {=bool:?}, cmp[3]: {=bool:?}, dt: {=bool:?}, setr[0]: {=bool:?}, setr[1]: {=bool:?}, rstr[0]: {=bool:?}, rstr[1]: {=bool:?}, eef[0]: {=bool:?}, eef[1]: {=bool:?}, rst: {=bool:?}, chp: {=bool:?}, outr: {=bool:?}, flt: {=bool:?} }}",
                 self.cr(),
                 self.icr(),
                 self.dier(),
@@ -1612,25 +1610,25 @@ pub mod regs {
                 self.cmp(1usize),
                 self.cmp(2usize),
                 self.cmp(3usize),
-                self.timdtr(),
-                self.timset1r(),
-                self.timrst1r(),
-                self.timset2r(),
-                self.timrst2r(),
-                self.timeefr1(),
-                self.timeefr2(),
-                self.timrstr(),
-                self.timchpr(),
-                self.timoutr(),
-                self.timfltr()
+                self.dt(),
+                self.setr(0usize),
+                self.setr(1usize),
+                self.rstr(0usize),
+                self.rstr(1usize),
+                self.eef(0usize),
+                self.eef(1usize),
+                self.rst(),
+                self.chp(),
+                self.outr(),
+                self.flt()
             )
         }
     }
     #[doc = "High Resolution Timer: Burst Mode Compare Register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct HrtimBmcmpr(pub u32);
-    impl HrtimBmcmpr {
+    pub struct Bmcmpr(pub u32);
+    impl Bmcmpr {
         #[doc = "Burst mode compare value"]
         #[must_use]
         #[inline(always)]
@@ -1644,29 +1642,29 @@ pub mod regs {
             self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
         }
     }
-    impl Default for HrtimBmcmpr {
+    impl Default for Bmcmpr {
         #[inline(always)]
-        fn default() -> HrtimBmcmpr {
-            HrtimBmcmpr(0)
+        fn default() -> Bmcmpr {
+            Bmcmpr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for HrtimBmcmpr {
+    impl core::fmt::Debug for Bmcmpr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("HrtimBmcmpr").field("bmcmp", &self.bmcmp()).finish()
+            f.debug_struct("Bmcmpr").field("bmcmp", &self.bmcmp()).finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for HrtimBmcmpr {
+    impl defmt::Format for Bmcmpr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "HrtimBmcmpr {{ bmcmp: {=u16:?} }}", self.bmcmp())
+            defmt::write!(f, "Bmcmpr {{ bmcmp: {=u16:?} }}", self.bmcmp())
         }
     }
     #[doc = "High Resolution Timer: Burst Mode Control Register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct HrtimBmcr(pub u32);
-    impl HrtimBmcr {
+    pub struct Bmcr(pub u32);
+    impl Bmcr {
         #[doc = "Burst Mode Enable"]
         #[must_use]
         #[inline(always)]
@@ -1768,16 +1766,16 @@ pub mod regs {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
         }
     }
-    impl Default for HrtimBmcr {
+    impl Default for Bmcr {
         #[inline(always)]
-        fn default() -> HrtimBmcr {
-            HrtimBmcr(0)
+        fn default() -> Bmcr {
+            Bmcr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for HrtimBmcr {
+    impl core::fmt::Debug for Bmcr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("HrtimBmcr")
+            f.debug_struct("Bmcr")
                 .field("bme", &self.bme())
                 .field("bmom", &self.bmom())
                 .field("bmclk", &self.bmclk())
@@ -1794,11 +1792,11 @@ pub mod regs {
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for HrtimBmcr {
+    impl defmt::Format for Bmcr {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimBmcr {{ bme: {=bool:?}, bmom: {=bool:?}, bmclk: {:?}, bmprsc: {:?}, bmpren: {=bool:?}, mtbm: {=bool:?}, tbm[0]: {=bool:?}, tbm[1]: {=bool:?}, tbm[2]: {=bool:?}, tbm[3]: {=bool:?}, tbm[4]: {=bool:?}, bmstat: {=bool:?} }}",
+                "Bmcr {{ bme: {=bool:?}, bmom: {=bool:?}, bmclk: {:?}, bmprsc: {:?}, bmpren: {=bool:?}, mtbm: {=bool:?}, tbm[0]: {=bool:?}, tbm[1]: {=bool:?}, tbm[2]: {=bool:?}, tbm[3]: {=bool:?}, tbm[4]: {=bool:?}, bmstat: {=bool:?} }}",
                 self.bme(),
                 self.bmom(),
                 self.bmclk(),
@@ -1817,8 +1815,8 @@ pub mod regs {
     #[doc = "High Resolution Timer: Burst Mode Period Register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct HrtimBmper(pub u32);
-    impl HrtimBmper {
+    pub struct Bmper(pub u32);
+    impl Bmper {
         #[doc = "Burst mode period value"]
         #[must_use]
         #[inline(always)]
@@ -1832,29 +1830,29 @@ pub mod regs {
             self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
         }
     }
-    impl Default for HrtimBmper {
+    impl Default for Bmper {
         #[inline(always)]
-        fn default() -> HrtimBmper {
-            HrtimBmper(0)
+        fn default() -> Bmper {
+            Bmper(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for HrtimBmper {
+    impl core::fmt::Debug for Bmper {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("HrtimBmper").field("bmper", &self.bmper()).finish()
+            f.debug_struct("Bmper").field("bmper", &self.bmper()).finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for HrtimBmper {
+    impl defmt::Format for Bmper {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "HrtimBmper {{ bmper: {=u16:?} }}", self.bmper())
+            defmt::write!(f, "Bmper {{ bmper: {=u16:?} }}", self.bmper())
         }
     }
     #[doc = "High Resolution Timer: Burst Mode Trigger Register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct HrtimBmtrgr(pub u32);
-    impl HrtimBmtrgr {
+    pub struct Bmtrgr(pub u32);
+    impl Bmtrgr {
         #[doc = "Software start"]
         #[must_use]
         #[inline(always)]
@@ -2208,16 +2206,16 @@ pub mod regs {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
         }
     }
-    impl Default for HrtimBmtrgr {
+    impl Default for Bmtrgr {
         #[inline(always)]
-        fn default() -> HrtimBmtrgr {
-            HrtimBmtrgr(0)
+        fn default() -> Bmtrgr {
+            Bmtrgr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for HrtimBmtrgr {
+    impl core::fmt::Debug for Bmtrgr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("HrtimBmtrgr")
+            f.debug_struct("Bmtrgr")
                 .field("sw", &self.sw())
                 .field("mstrst", &self.mstrst())
                 .field("mstrep", &self.mstrep())
@@ -2254,11 +2252,11 @@ pub mod regs {
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for HrtimBmtrgr {
+    impl defmt::Format for Bmtrgr {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimBmtrgr {{ sw: {=bool:?}, mstrst: {=bool:?}, mstrep: {=bool:?}, mstcmp[0]: {=bool:?}, mstcmp[1]: {=bool:?}, mstcmp[2]: {=bool:?}, mstcmp[3]: {=bool:?}, tarst: {=bool:?}, tarep: {=bool:?}, tacmp1: {=bool:?}, tacmp2: {=bool:?}, tbrst: {=bool:?}, tbrep: {=bool:?}, tbcmp1: {=bool:?}, tbcmp2: {=bool:?}, tcrst: {=bool:?}, tcrep: {=bool:?}, tccmp1: {=bool:?}, tccmp2: {=bool:?}, tdrst: {=bool:?}, tdrep: {=bool:?}, tdcmp1: {=bool:?}, tdcmp2: {=bool:?}, terst: {=bool:?}, terep: {=bool:?}, tecmp1: {=bool:?}, tecmp2: {=bool:?}, taeev7: {=bool:?}, tdeev8: {=bool:?}, eev7: {=bool:?}, eev8: {=bool:?}, ochpev: {=bool:?} }}",
+                "Bmtrgr {{ sw: {=bool:?}, mstrst: {=bool:?}, mstrep: {=bool:?}, mstcmp[0]: {=bool:?}, mstcmp[1]: {=bool:?}, mstcmp[2]: {=bool:?}, mstcmp[3]: {=bool:?}, tarst: {=bool:?}, tarep: {=bool:?}, tacmp1: {=bool:?}, tacmp2: {=bool:?}, tbrst: {=bool:?}, tbrep: {=bool:?}, tbcmp1: {=bool:?}, tbcmp2: {=bool:?}, tcrst: {=bool:?}, tcrep: {=bool:?}, tccmp1: {=bool:?}, tccmp2: {=bool:?}, tdrst: {=bool:?}, tdrep: {=bool:?}, tdcmp1: {=bool:?}, tdcmp2: {=bool:?}, terst: {=bool:?}, terep: {=bool:?}, tecmp1: {=bool:?}, tecmp2: {=bool:?}, taeev7: {=bool:?}, tdeev8: {=bool:?}, eev7: {=bool:?}, eev8: {=bool:?}, ochpev: {=bool:?} }}",
                 self.sw(),
                 self.mstrst(),
                 self.mstrep(),
@@ -2297,8 +2295,8 @@ pub mod regs {
     #[doc = "High Resolution Timer: Control Register 1"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct HrtimCr1(pub u32);
-    impl HrtimCr1 {
+    pub struct Cr1(pub u32);
+    impl Cr1 {
         #[doc = "Master Update Disable"]
         #[must_use]
         #[inline(always)]
@@ -2344,16 +2342,16 @@ pub mod regs {
             self.0 = (self.0 & !(0x07 << offs)) | (((val.to_bits() as u32) & 0x07) << offs);
         }
     }
-    impl Default for HrtimCr1 {
+    impl Default for Cr1 {
         #[inline(always)]
-        fn default() -> HrtimCr1 {
-            HrtimCr1(0)
+        fn default() -> Cr1 {
+            Cr1(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for HrtimCr1 {
+    impl core::fmt::Debug for Cr1 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("HrtimCr1")
+            f.debug_struct("Cr1")
                 .field("mudis", &self.mudis())
                 .field("tudis[0]", &self.tudis(0usize))
                 .field("tudis[1]", &self.tudis(1usize))
@@ -2368,11 +2366,11 @@ pub mod regs {
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for HrtimCr1 {
+    impl defmt::Format for Cr1 {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimCr1 {{ mudis: {=bool:?}, tudis[0]: {=bool:?}, tudis[1]: {=bool:?}, tudis[2]: {=bool:?}, tudis[3]: {=bool:?}, tudis[4]: {=bool:?}, adusrc[0]: {:?}, adusrc[1]: {:?}, adusrc[2]: {:?}, adusrc[3]: {:?} }}",
+                "Cr1 {{ mudis: {=bool:?}, tudis[0]: {=bool:?}, tudis[1]: {=bool:?}, tudis[2]: {=bool:?}, tudis[3]: {=bool:?}, tudis[4]: {=bool:?}, adusrc[0]: {:?}, adusrc[1]: {:?}, adusrc[2]: {:?}, adusrc[3]: {:?} }}",
                 self.mudis(),
                 self.tudis(0usize),
                 self.tudis(1usize),
@@ -2389,8 +2387,8 @@ pub mod regs {
     #[doc = "High Resolution Timer: Control Register 2"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct HrtimCr2(pub u32);
-    impl HrtimCr2 {
+    pub struct Cr2(pub u32);
+    impl Cr2 {
         #[doc = "Master Timer Software Update"]
         #[must_use]
         #[inline(always)]
@@ -2448,16 +2446,16 @@ pub mod regs {
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
-    impl Default for HrtimCr2 {
+    impl Default for Cr2 {
         #[inline(always)]
-        fn default() -> HrtimCr2 {
-            HrtimCr2(0)
+        fn default() -> Cr2 {
+            Cr2(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for HrtimCr2 {
+    impl core::fmt::Debug for Cr2 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("HrtimCr2")
+            f.debug_struct("Cr2")
                 .field("mswu", &self.mswu())
                 .field("tswu[0]", &self.tswu(0usize))
                 .field("tswu[1]", &self.tswu(1usize))
@@ -2474,11 +2472,11 @@ pub mod regs {
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for HrtimCr2 {
+    impl defmt::Format for Cr2 {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimCr2 {{ mswu: {=bool:?}, tswu[0]: {=bool:?}, tswu[1]: {=bool:?}, tswu[2]: {=bool:?}, tswu[3]: {=bool:?}, tswu[4]: {=bool:?}, mrst: {=bool:?}, trst[0]: {=bool:?}, trst[1]: {=bool:?}, trst[2]: {=bool:?}, trst[3]: {=bool:?}, trst[4]: {=bool:?} }}",
+                "Cr2 {{ mswu: {=bool:?}, tswu[0]: {=bool:?}, tswu[1]: {=bool:?}, tswu[2]: {=bool:?}, tswu[3]: {=bool:?}, tswu[4]: {=bool:?}, mrst: {=bool:?}, trst[0]: {=bool:?}, trst[1]: {=bool:?}, trst[2]: {=bool:?}, trst[3]: {=bool:?}, trst[4]: {=bool:?} }}",
                 self.mswu(),
                 self.tswu(0usize),
                 self.tswu(1usize),
@@ -2497,8 +2495,8 @@ pub mod regs {
     #[doc = "High Resolution Timer: DLL Control Register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct HrtimDllcr(pub u32);
-    impl HrtimDllcr {
+    pub struct Dllcr(pub u32);
+    impl Dllcr {
         #[doc = "DLL Calibration Start"]
         #[must_use]
         #[inline(always)]
@@ -2536,16 +2534,16 @@ pub mod regs {
             self.0 = (self.0 & !(0x03 << 2usize)) | (((val.to_bits() as u32) & 0x03) << 2usize);
         }
     }
-    impl Default for HrtimDllcr {
+    impl Default for Dllcr {
         #[inline(always)]
-        fn default() -> HrtimDllcr {
-            HrtimDllcr(0)
+        fn default() -> Dllcr {
+            Dllcr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for HrtimDllcr {
+    impl core::fmt::Debug for Dllcr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("HrtimDllcr")
+            f.debug_struct("Dllcr")
                 .field("cal", &self.cal())
                 .field("calen", &self.calen())
                 .field("calrte", &self.calrte())
@@ -2553,11 +2551,11 @@ pub mod regs {
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for HrtimDllcr {
+    impl defmt::Format for Dllcr {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimDllcr {{ cal: {=bool:?}, calen: {=bool:?}, calrte: {:?} }}",
+                "Dllcr {{ cal: {=bool:?}, calen: {=bool:?}, calrte: {:?} }}",
                 self.cal(),
                 self.calen(),
                 self.calrte()
@@ -2567,8 +2565,8 @@ pub mod regs {
     #[doc = "High Resolution Timer: External Events Control Register 1"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct HrtimEecr1(pub u32);
-    impl HrtimEecr1 {
+    pub struct Eecr1(pub u32);
+    impl Eecr1 {
         #[doc = "External Event X Source"]
         #[must_use]
         #[inline(always)]
@@ -2634,16 +2632,16 @@ pub mod regs {
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
-    impl Default for HrtimEecr1 {
+    impl Default for Eecr1 {
         #[inline(always)]
-        fn default() -> HrtimEecr1 {
-            HrtimEecr1(0)
+        fn default() -> Eecr1 {
+            Eecr1(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for HrtimEecr1 {
+    impl core::fmt::Debug for Eecr1 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("HrtimEecr1")
+            f.debug_struct("Eecr1")
                 .field("eesrc[0]", &self.eesrc(0usize))
                 .field("eesrc[1]", &self.eesrc(1usize))
                 .field("eesrc[2]", &self.eesrc(2usize))
@@ -2668,11 +2666,11 @@ pub mod regs {
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for HrtimEecr1 {
+    impl defmt::Format for Eecr1 {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimEecr1 {{ eesrc[0]: {=u8:?}, eesrc[1]: {=u8:?}, eesrc[2]: {=u8:?}, eesrc[3]: {=u8:?}, eesrc[4]: {=u8:?}, eepol[0]: {=bool:?}, eepol[1]: {=bool:?}, eepol[2]: {=bool:?}, eepol[3]: {=bool:?}, eepol[4]: {=bool:?}, eesns[0]: {:?}, eesns[1]: {:?}, eesns[2]: {:?}, eesns[3]: {:?}, eesns[4]: {:?}, eefast[0]: {=bool:?}, eefast[1]: {=bool:?}, eefast[2]: {=bool:?}, eefast[3]: {=bool:?}, eefast[4]: {=bool:?} }}",
+                "Eecr1 {{ eesrc[0]: {=u8:?}, eesrc[1]: {=u8:?}, eesrc[2]: {=u8:?}, eesrc[3]: {=u8:?}, eesrc[4]: {=u8:?}, eepol[0]: {=bool:?}, eepol[1]: {=bool:?}, eepol[2]: {=bool:?}, eepol[3]: {=bool:?}, eepol[4]: {=bool:?}, eesns[0]: {:?}, eesns[1]: {:?}, eesns[2]: {:?}, eesns[3]: {:?}, eesns[4]: {:?}, eefast[0]: {=bool:?}, eefast[1]: {=bool:?}, eefast[2]: {=bool:?}, eefast[3]: {=bool:?}, eefast[4]: {=bool:?} }}",
                 self.eesrc(0usize),
                 self.eesrc(1usize),
                 self.eesrc(2usize),
@@ -2699,8 +2697,8 @@ pub mod regs {
     #[doc = "High Resolution Timer: External Events Control Register 2"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct HrtimEecr2(pub u32);
-    impl HrtimEecr2 {
+    pub struct Eecr2(pub u32);
+    impl Eecr2 {
         #[doc = "External Event X Source"]
         #[must_use]
         #[inline(always)]
@@ -2750,16 +2748,16 @@ pub mod regs {
             self.0 = (self.0 & !(0x03 << offs)) | (((val.to_bits() as u32) & 0x03) << offs);
         }
     }
-    impl Default for HrtimEecr2 {
+    impl Default for Eecr2 {
         #[inline(always)]
-        fn default() -> HrtimEecr2 {
-            HrtimEecr2(0)
+        fn default() -> Eecr2 {
+            Eecr2(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for HrtimEecr2 {
+    impl core::fmt::Debug for Eecr2 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("HrtimEecr2")
+            f.debug_struct("Eecr2")
                 .field("eesrc[0]", &self.eesrc(0usize))
                 .field("eesrc[1]", &self.eesrc(1usize))
                 .field("eesrc[2]", &self.eesrc(2usize))
@@ -2779,11 +2777,11 @@ pub mod regs {
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for HrtimEecr2 {
+    impl defmt::Format for Eecr2 {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimEecr2 {{ eesrc[0]: {=u8:?}, eesrc[1]: {=u8:?}, eesrc[2]: {=u8:?}, eesrc[3]: {=u8:?}, eesrc[4]: {=u8:?}, eepol[0]: {=bool:?}, eepol[1]: {=bool:?}, eepol[2]: {=bool:?}, eepol[3]: {=bool:?}, eepol[4]: {=bool:?}, eesns[0]: {:?}, eesns[1]: {:?}, eesns[2]: {:?}, eesns[3]: {:?}, eesns[4]: {:?} }}",
+                "Eecr2 {{ eesrc[0]: {=u8:?}, eesrc[1]: {=u8:?}, eesrc[2]: {=u8:?}, eesrc[3]: {=u8:?}, eesrc[4]: {=u8:?}, eepol[0]: {=bool:?}, eepol[1]: {=bool:?}, eepol[2]: {=bool:?}, eepol[3]: {=bool:?}, eepol[4]: {=bool:?}, eesns[0]: {:?}, eesns[1]: {:?}, eesns[2]: {:?}, eesns[3]: {:?}, eesns[4]: {:?} }}",
                 self.eesrc(0usize),
                 self.eesrc(1usize),
                 self.eesrc(2usize),
@@ -2805,8 +2803,8 @@ pub mod regs {
     #[doc = "High Resolution Timer: External Events Control Register 3"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct HrtimEecr3(pub u32);
-    impl HrtimEecr3 {
+    pub struct Eecr3(pub u32);
+    impl Eecr3 {
         #[doc = "External Event X filter"]
         #[must_use]
         #[inline(always)]
@@ -2836,16 +2834,16 @@ pub mod regs {
             self.0 = (self.0 & !(0x03 << 30usize)) | (((val.to_bits() as u32) & 0x03) << 30usize);
         }
     }
-    impl Default for HrtimEecr3 {
+    impl Default for Eecr3 {
         #[inline(always)]
-        fn default() -> HrtimEecr3 {
-            HrtimEecr3(0)
+        fn default() -> Eecr3 {
+            Eecr3(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for HrtimEecr3 {
+    impl core::fmt::Debug for Eecr3 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("HrtimEecr3")
+            f.debug_struct("Eecr3")
                 .field("eef[0]", &self.eef(0usize))
                 .field("eef[1]", &self.eef(1usize))
                 .field("eef[2]", &self.eef(2usize))
@@ -2856,11 +2854,11 @@ pub mod regs {
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for HrtimEecr3 {
+    impl defmt::Format for Eecr3 {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimEecr3 {{ eef[0]: {:?}, eef[1]: {:?}, eef[2]: {:?}, eef[3]: {:?}, eef[4]: {:?}, eevsd: {:?} }}",
+                "Eecr3 {{ eef[0]: {:?}, eef[1]: {:?}, eef[2]: {:?}, eef[3]: {:?}, eef[4]: {:?}, eevsd: {:?} }}",
                 self.eef(0usize),
                 self.eef(1usize),
                 self.eef(2usize),
@@ -2873,8 +2871,8 @@ pub mod regs {
     #[doc = "High Resolution Timer: Fault Input Register 1"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct HrtimFltinr1(pub u32);
-    impl HrtimFltinr1 {
+    pub struct Fltinr1(pub u32);
+    impl Fltinr1 {
         #[doc = "Fault X enable"]
         #[must_use]
         #[inline(always)]
@@ -2956,16 +2954,16 @@ pub mod regs {
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
-    impl Default for HrtimFltinr1 {
+    impl Default for Fltinr1 {
         #[inline(always)]
-        fn default() -> HrtimFltinr1 {
-            HrtimFltinr1(0)
+        fn default() -> Fltinr1 {
+            Fltinr1(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for HrtimFltinr1 {
+    impl core::fmt::Debug for Fltinr1 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("HrtimFltinr1")
+            f.debug_struct("Fltinr1")
                 .field("flte[0]", &self.flte(0usize))
                 .field("flte[1]", &self.flte(1usize))
                 .field("flte[2]", &self.flte(2usize))
@@ -2990,11 +2988,11 @@ pub mod regs {
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for HrtimFltinr1 {
+    impl defmt::Format for Fltinr1 {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimFltinr1 {{ flte[0]: {=bool:?}, flte[1]: {=bool:?}, flte[2]: {=bool:?}, flte[3]: {=bool:?}, fltp[0]: {=bool:?}, fltp[1]: {=bool:?}, fltp[2]: {=bool:?}, fltp[3]: {=bool:?}, fltsrc[0]: {=bool:?}, fltsrc[1]: {=bool:?}, fltsrc[2]: {=bool:?}, fltsrc[3]: {=bool:?}, fltf[0]: {:?}, fltf[1]: {:?}, fltf[2]: {:?}, fltf[3]: {:?}, fltlck[0]: {=bool:?}, fltlck[1]: {=bool:?}, fltlck[2]: {=bool:?}, fltlck[3]: {=bool:?} }}",
+                "Fltinr1 {{ flte[0]: {=bool:?}, flte[1]: {=bool:?}, flte[2]: {=bool:?}, flte[3]: {=bool:?}, fltp[0]: {=bool:?}, fltp[1]: {=bool:?}, fltp[2]: {=bool:?}, fltp[3]: {=bool:?}, fltsrc[0]: {=bool:?}, fltsrc[1]: {=bool:?}, fltsrc[2]: {=bool:?}, fltsrc[3]: {=bool:?}, fltf[0]: {:?}, fltf[1]: {:?}, fltf[2]: {:?}, fltf[3]: {:?}, fltlck[0]: {=bool:?}, fltlck[1]: {=bool:?}, fltlck[2]: {=bool:?}, fltlck[3]: {=bool:?} }}",
                 self.flte(0usize),
                 self.flte(1usize),
                 self.flte(2usize),
@@ -3021,8 +3019,8 @@ pub mod regs {
     #[doc = "High Resolution Timer: Fault Input Register 2"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct HrtimFltinr2(pub u32);
-    impl HrtimFltinr2 {
+    pub struct Fltinr2(pub u32);
+    impl Fltinr2 {
         #[doc = "Fault X enable"]
         #[must_use]
         #[inline(always)]
@@ -3116,16 +3114,16 @@ pub mod regs {
             self.0 = (self.0 & !(0x03 << 24usize)) | (((val.to_bits() as u32) & 0x03) << 24usize);
         }
     }
-    impl Default for HrtimFltinr2 {
+    impl Default for Fltinr2 {
         #[inline(always)]
-        fn default() -> HrtimFltinr2 {
-            HrtimFltinr2(0)
+        fn default() -> Fltinr2 {
+            Fltinr2(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for HrtimFltinr2 {
+    impl core::fmt::Debug for Fltinr2 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("HrtimFltinr2")
+            f.debug_struct("Fltinr2")
                 .field("flte[0]", &self.flte(0usize))
                 .field("fltp[0]", &self.fltp(0usize))
                 .field("fltsrc[0]", &self.fltsrc(0usize))
@@ -3136,11 +3134,11 @@ pub mod regs {
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for HrtimFltinr2 {
+    impl defmt::Format for Fltinr2 {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimFltinr2 {{ flte[0]: {=bool:?}, fltp[0]: {=bool:?}, fltsrc[0]: {=bool:?}, fltf[0]: {:?}, fltlck[0]: {=bool:?}, fltsd: {:?} }}",
+                "Fltinr2 {{ flte[0]: {=bool:?}, fltp[0]: {=bool:?}, fltsrc[0]: {=bool:?}, fltf[0]: {:?}, fltlck[0]: {=bool:?}, fltsd: {:?} }}",
                 self.flte(0usize),
                 self.fltp(0usize),
                 self.fltsrc(0usize),
@@ -3153,8 +3151,8 @@ pub mod regs {
     #[doc = "High Resolution Timer: Interrupt Clear Register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct HrtimIcr(pub u32);
-    impl HrtimIcr {
+    pub struct Icr(pub u32);
+    impl Icr {
         #[doc = "Fault X Interrupt Flag Clear"]
         #[must_use]
         #[inline(always)]
@@ -3208,16 +3206,16 @@ pub mod regs {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
     }
-    impl Default for HrtimIcr {
+    impl Default for Icr {
         #[inline(always)]
-        fn default() -> HrtimIcr {
-            HrtimIcr(0)
+        fn default() -> Icr {
+            Icr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for HrtimIcr {
+    impl core::fmt::Debug for Icr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("HrtimIcr")
+            f.debug_struct("Icr")
                 .field("flt[0]", &self.flt(0usize))
                 .field("flt[1]", &self.flt(1usize))
                 .field("flt[2]", &self.flt(2usize))
@@ -3230,11 +3228,11 @@ pub mod regs {
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for HrtimIcr {
+    impl defmt::Format for Icr {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimIcr {{ flt[0]: {=bool:?}, flt[1]: {=bool:?}, flt[2]: {=bool:?}, flt[3]: {=bool:?}, flt[4]: {=bool:?}, sysflt: {=bool:?}, dllrdy: {=bool:?}, bmper: {=bool:?} }}",
+                "Icr {{ flt[0]: {=bool:?}, flt[1]: {=bool:?}, flt[2]: {=bool:?}, flt[3]: {=bool:?}, flt[4]: {=bool:?}, sysflt: {=bool:?}, dllrdy: {=bool:?}, bmper: {=bool:?} }}",
                 self.flt(0usize),
                 self.flt(1usize),
                 self.flt(2usize),
@@ -3249,8 +3247,8 @@ pub mod regs {
     #[doc = "High Resolution Timer: Interrupt Enable Register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct HrtimIer(pub u32);
-    impl HrtimIer {
+    pub struct Ier(pub u32);
+    impl Ier {
         #[doc = "Fault X Interrupt Flag Enable"]
         #[must_use]
         #[inline(always)]
@@ -3304,16 +3302,16 @@ pub mod regs {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
     }
-    impl Default for HrtimIer {
+    impl Default for Ier {
         #[inline(always)]
-        fn default() -> HrtimIer {
-            HrtimIer(0)
+        fn default() -> Ier {
+            Ier(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for HrtimIer {
+    impl core::fmt::Debug for Ier {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("HrtimIer")
+            f.debug_struct("Ier")
                 .field("flt[0]", &self.flt(0usize))
                 .field("flt[1]", &self.flt(1usize))
                 .field("flt[2]", &self.flt(2usize))
@@ -3326,11 +3324,11 @@ pub mod regs {
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for HrtimIer {
+    impl defmt::Format for Ier {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimIer {{ flt[0]: {=bool:?}, flt[1]: {=bool:?}, flt[2]: {=bool:?}, flt[3]: {=bool:?}, flt[4]: {=bool:?}, sysflt: {=bool:?}, dllrdy: {=bool:?}, bmper: {=bool:?} }}",
+                "Ier {{ flt[0]: {=bool:?}, flt[1]: {=bool:?}, flt[2]: {=bool:?}, flt[3]: {=bool:?}, flt[4]: {=bool:?}, sysflt: {=bool:?}, dllrdy: {=bool:?}, bmper: {=bool:?} }}",
                 self.flt(0usize),
                 self.flt(1usize),
                 self.flt(2usize),
@@ -3345,8 +3343,8 @@ pub mod regs {
     #[doc = "High Resolution Timer: Interrupt Status Register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct HrtimIsr(pub u32);
-    impl HrtimIsr {
+    pub struct Isr(pub u32);
+    impl Isr {
         #[doc = "Fault X Interrupt Flag"]
         #[must_use]
         #[inline(always)]
@@ -3400,16 +3398,16 @@ pub mod regs {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
     }
-    impl Default for HrtimIsr {
+    impl Default for Isr {
         #[inline(always)]
-        fn default() -> HrtimIsr {
-            HrtimIsr(0)
+        fn default() -> Isr {
+            Isr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for HrtimIsr {
+    impl core::fmt::Debug for Isr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("HrtimIsr")
+            f.debug_struct("Isr")
                 .field("flt[0]", &self.flt(0usize))
                 .field("flt[1]", &self.flt(1usize))
                 .field("flt[2]", &self.flt(2usize))
@@ -3422,11 +3420,11 @@ pub mod regs {
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for HrtimIsr {
+    impl defmt::Format for Isr {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimIsr {{ flt[0]: {=bool:?}, flt[1]: {=bool:?}, flt[2]: {=bool:?}, flt[3]: {=bool:?}, flt[4]: {=bool:?}, sysflt: {=bool:?}, dllrdy: {=bool:?}, bmper: {=bool:?} }}",
+                "Isr {{ flt[0]: {=bool:?}, flt[1]: {=bool:?}, flt[2]: {=bool:?}, flt[3]: {=bool:?}, flt[4]: {=bool:?}, sysflt: {=bool:?}, dllrdy: {=bool:?}, bmper: {=bool:?} }}",
                 self.flt(0usize),
                 self.flt(1usize),
                 self.flt(2usize),
@@ -3435,246 +3433,6 @@ pub mod regs {
                 self.sysflt(),
                 self.dllrdy(),
                 self.bmper()
-            )
-        }
-    }
-    #[doc = "High Resolution Timer: Output Disable Register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct HrtimOdisr(pub u32);
-    impl HrtimOdisr {
-        #[doc = "Timer X Output Disable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn t1odis(&self, n: usize) -> bool {
-            assert!(n < 5usize);
-            let offs = 0usize + ([0usize, 2usize, 4usize, 6usize, 8usize][n] as usize);
-            let val = (self.0 >> offs) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer X Output Disable"]
-        #[inline(always)]
-        pub const fn set_t1odis(&mut self, n: usize, val: bool) {
-            assert!(n < 5usize);
-            let offs = 0usize + ([0usize, 2usize, 4usize, 6usize, 8usize][n] as usize);
-            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
-        }
-        #[doc = "Timer X Complementary Output Disable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn t2odis(&self, n: usize) -> bool {
-            assert!(n < 5usize);
-            let offs = 1usize + ([0usize, 2usize, 4usize, 6usize, 8usize][n] as usize);
-            let val = (self.0 >> offs) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer X Complementary Output Disable"]
-        #[inline(always)]
-        pub const fn set_t2odis(&mut self, n: usize, val: bool) {
-            assert!(n < 5usize);
-            let offs = 1usize + ([0usize, 2usize, 4usize, 6usize, 8usize][n] as usize);
-            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
-        }
-    }
-    impl Default for HrtimOdisr {
-        #[inline(always)]
-        fn default() -> HrtimOdisr {
-            HrtimOdisr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for HrtimOdisr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("HrtimOdisr")
-                .field("t1odis[0]", &self.t1odis(0usize))
-                .field("t1odis[1]", &self.t1odis(1usize))
-                .field("t1odis[2]", &self.t1odis(2usize))
-                .field("t1odis[3]", &self.t1odis(3usize))
-                .field("t1odis[4]", &self.t1odis(4usize))
-                .field("t2odis[0]", &self.t2odis(0usize))
-                .field("t2odis[1]", &self.t2odis(1usize))
-                .field("t2odis[2]", &self.t2odis(2usize))
-                .field("t2odis[3]", &self.t2odis(3usize))
-                .field("t2odis[4]", &self.t2odis(4usize))
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for HrtimOdisr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "HrtimOdisr {{ t1odis[0]: {=bool:?}, t1odis[1]: {=bool:?}, t1odis[2]: {=bool:?}, t1odis[3]: {=bool:?}, t1odis[4]: {=bool:?}, t2odis[0]: {=bool:?}, t2odis[1]: {=bool:?}, t2odis[2]: {=bool:?}, t2odis[3]: {=bool:?}, t2odis[4]: {=bool:?} }}",
-                self.t1odis(0usize),
-                self.t1odis(1usize),
-                self.t1odis(2usize),
-                self.t1odis(3usize),
-                self.t1odis(4usize),
-                self.t2odis(0usize),
-                self.t2odis(1usize),
-                self.t2odis(2usize),
-                self.t2odis(3usize),
-                self.t2odis(4usize)
-            )
-        }
-    }
-    #[doc = "High Resolution Timer: Output Disable Status Register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct HrtimOdsr(pub u32);
-    impl HrtimOdsr {
-        #[doc = "Timer X Output Disable Status"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn t1odis(&self, n: usize) -> bool {
-            assert!(n < 5usize);
-            let offs = 0usize + ([0usize, 2usize, 4usize, 6usize, 8usize][n] as usize);
-            let val = (self.0 >> offs) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer X Output Disable Status"]
-        #[inline(always)]
-        pub const fn set_t1odis(&mut self, n: usize, val: bool) {
-            assert!(n < 5usize);
-            let offs = 0usize + ([0usize, 2usize, 4usize, 6usize, 8usize][n] as usize);
-            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
-        }
-        #[doc = "Timer X Complementary Output Disable Status"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn t2odis(&self, n: usize) -> bool {
-            assert!(n < 5usize);
-            let offs = 1usize + ([0usize, 2usize, 4usize, 6usize, 8usize][n] as usize);
-            let val = (self.0 >> offs) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer X Complementary Output Disable Status"]
-        #[inline(always)]
-        pub const fn set_t2odis(&mut self, n: usize, val: bool) {
-            assert!(n < 5usize);
-            let offs = 1usize + ([0usize, 2usize, 4usize, 6usize, 8usize][n] as usize);
-            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
-        }
-    }
-    impl Default for HrtimOdsr {
-        #[inline(always)]
-        fn default() -> HrtimOdsr {
-            HrtimOdsr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for HrtimOdsr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("HrtimOdsr")
-                .field("t1odis[0]", &self.t1odis(0usize))
-                .field("t1odis[1]", &self.t1odis(1usize))
-                .field("t1odis[2]", &self.t1odis(2usize))
-                .field("t1odis[3]", &self.t1odis(3usize))
-                .field("t1odis[4]", &self.t1odis(4usize))
-                .field("t2odis[0]", &self.t2odis(0usize))
-                .field("t2odis[1]", &self.t2odis(1usize))
-                .field("t2odis[2]", &self.t2odis(2usize))
-                .field("t2odis[3]", &self.t2odis(3usize))
-                .field("t2odis[4]", &self.t2odis(4usize))
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for HrtimOdsr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "HrtimOdsr {{ t1odis[0]: {=bool:?}, t1odis[1]: {=bool:?}, t1odis[2]: {=bool:?}, t1odis[3]: {=bool:?}, t1odis[4]: {=bool:?}, t2odis[0]: {=bool:?}, t2odis[1]: {=bool:?}, t2odis[2]: {=bool:?}, t2odis[3]: {=bool:?}, t2odis[4]: {=bool:?} }}",
-                self.t1odis(0usize),
-                self.t1odis(1usize),
-                self.t1odis(2usize),
-                self.t1odis(3usize),
-                self.t1odis(4usize),
-                self.t2odis(0usize),
-                self.t2odis(1usize),
-                self.t2odis(2usize),
-                self.t2odis(3usize),
-                self.t2odis(4usize)
-            )
-        }
-    }
-    #[doc = "High Resolution Timer: Output Enable Register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct HrtimOenr(pub u32);
-    impl HrtimOenr {
-        #[doc = "Timer X Output Enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn t1oen(&self, n: usize) -> bool {
-            assert!(n < 5usize);
-            let offs = 0usize + ([0usize, 2usize, 4usize, 6usize, 8usize][n] as usize);
-            let val = (self.0 >> offs) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer X Output Enable"]
-        #[inline(always)]
-        pub const fn set_t1oen(&mut self, n: usize, val: bool) {
-            assert!(n < 5usize);
-            let offs = 0usize + ([0usize, 2usize, 4usize, 6usize, 8usize][n] as usize);
-            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
-        }
-        #[doc = "Timer X Complementary Output Enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn t2oen(&self, n: usize) -> bool {
-            assert!(n < 5usize);
-            let offs = 1usize + ([0usize, 2usize, 4usize, 6usize, 8usize][n] as usize);
-            let val = (self.0 >> offs) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer X Complementary Output Enable"]
-        #[inline(always)]
-        pub const fn set_t2oen(&mut self, n: usize, val: bool) {
-            assert!(n < 5usize);
-            let offs = 1usize + ([0usize, 2usize, 4usize, 6usize, 8usize][n] as usize);
-            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
-        }
-    }
-    impl Default for HrtimOenr {
-        #[inline(always)]
-        fn default() -> HrtimOenr {
-            HrtimOenr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for HrtimOenr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("HrtimOenr")
-                .field("t1oen[0]", &self.t1oen(0usize))
-                .field("t1oen[1]", &self.t1oen(1usize))
-                .field("t1oen[2]", &self.t1oen(2usize))
-                .field("t1oen[3]", &self.t1oen(3usize))
-                .field("t1oen[4]", &self.t1oen(4usize))
-                .field("t2oen[0]", &self.t2oen(0usize))
-                .field("t2oen[1]", &self.t2oen(1usize))
-                .field("t2oen[2]", &self.t2oen(2usize))
-                .field("t2oen[3]", &self.t2oen(3usize))
-                .field("t2oen[4]", &self.t2oen(4usize))
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for HrtimOenr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "HrtimOenr {{ t1oen[0]: {=bool:?}, t1oen[1]: {=bool:?}, t1oen[2]: {=bool:?}, t1oen[3]: {=bool:?}, t1oen[4]: {=bool:?}, t2oen[0]: {=bool:?}, t2oen[1]: {=bool:?}, t2oen[2]: {=bool:?}, t2oen[3]: {=bool:?}, t2oen[4]: {=bool:?} }}",
-                self.t1oen(0usize),
-                self.t1oen(1usize),
-                self.t1oen(2usize),
-                self.t1oen(3usize),
-                self.t1oen(4usize),
-                self.t2oen(0usize),
-                self.t2oen(1usize),
-                self.t2oen(2usize),
-                self.t2oen(3usize),
-                self.t2oen(4usize)
             )
         }
     }
@@ -4273,6 +4031,246 @@ pub mod regs {
                 self.mrep(),
                 self.sync(),
                 self.mupd()
+            )
+        }
+    }
+    #[doc = "High Resolution Timer: Output Disable Register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Odisr(pub u32);
+    impl Odisr {
+        #[doc = "Timer X Output Disable"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn t1odis(&self, n: usize) -> bool {
+            assert!(n < 5usize);
+            let offs = 0usize + ([0usize, 2usize, 4usize, 6usize, 8usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
+        }
+        #[doc = "Timer X Output Disable"]
+        #[inline(always)]
+        pub const fn set_t1odis(&mut self, n: usize, val: bool) {
+            assert!(n < 5usize);
+            let offs = 0usize + ([0usize, 2usize, 4usize, 6usize, 8usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        }
+        #[doc = "Timer X Complementary Output Disable"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn t2odis(&self, n: usize) -> bool {
+            assert!(n < 5usize);
+            let offs = 1usize + ([0usize, 2usize, 4usize, 6usize, 8usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
+        }
+        #[doc = "Timer X Complementary Output Disable"]
+        #[inline(always)]
+        pub const fn set_t2odis(&mut self, n: usize, val: bool) {
+            assert!(n < 5usize);
+            let offs = 1usize + ([0usize, 2usize, 4usize, 6usize, 8usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        }
+    }
+    impl Default for Odisr {
+        #[inline(always)]
+        fn default() -> Odisr {
+            Odisr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Odisr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Odisr")
+                .field("t1odis[0]", &self.t1odis(0usize))
+                .field("t1odis[1]", &self.t1odis(1usize))
+                .field("t1odis[2]", &self.t1odis(2usize))
+                .field("t1odis[3]", &self.t1odis(3usize))
+                .field("t1odis[4]", &self.t1odis(4usize))
+                .field("t2odis[0]", &self.t2odis(0usize))
+                .field("t2odis[1]", &self.t2odis(1usize))
+                .field("t2odis[2]", &self.t2odis(2usize))
+                .field("t2odis[3]", &self.t2odis(3usize))
+                .field("t2odis[4]", &self.t2odis(4usize))
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Odisr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Odisr {{ t1odis[0]: {=bool:?}, t1odis[1]: {=bool:?}, t1odis[2]: {=bool:?}, t1odis[3]: {=bool:?}, t1odis[4]: {=bool:?}, t2odis[0]: {=bool:?}, t2odis[1]: {=bool:?}, t2odis[2]: {=bool:?}, t2odis[3]: {=bool:?}, t2odis[4]: {=bool:?} }}",
+                self.t1odis(0usize),
+                self.t1odis(1usize),
+                self.t1odis(2usize),
+                self.t1odis(3usize),
+                self.t1odis(4usize),
+                self.t2odis(0usize),
+                self.t2odis(1usize),
+                self.t2odis(2usize),
+                self.t2odis(3usize),
+                self.t2odis(4usize)
+            )
+        }
+    }
+    #[doc = "High Resolution Timer: Output Disable Status Register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Odsr(pub u32);
+    impl Odsr {
+        #[doc = "Timer X Output Disable Status"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn t1odis(&self, n: usize) -> bool {
+            assert!(n < 5usize);
+            let offs = 0usize + ([0usize, 2usize, 4usize, 6usize, 8usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
+        }
+        #[doc = "Timer X Output Disable Status"]
+        #[inline(always)]
+        pub const fn set_t1odis(&mut self, n: usize, val: bool) {
+            assert!(n < 5usize);
+            let offs = 0usize + ([0usize, 2usize, 4usize, 6usize, 8usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        }
+        #[doc = "Timer X Complementary Output Disable Status"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn t2odis(&self, n: usize) -> bool {
+            assert!(n < 5usize);
+            let offs = 1usize + ([0usize, 2usize, 4usize, 6usize, 8usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
+        }
+        #[doc = "Timer X Complementary Output Disable Status"]
+        #[inline(always)]
+        pub const fn set_t2odis(&mut self, n: usize, val: bool) {
+            assert!(n < 5usize);
+            let offs = 1usize + ([0usize, 2usize, 4usize, 6usize, 8usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        }
+    }
+    impl Default for Odsr {
+        #[inline(always)]
+        fn default() -> Odsr {
+            Odsr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Odsr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Odsr")
+                .field("t1odis[0]", &self.t1odis(0usize))
+                .field("t1odis[1]", &self.t1odis(1usize))
+                .field("t1odis[2]", &self.t1odis(2usize))
+                .field("t1odis[3]", &self.t1odis(3usize))
+                .field("t1odis[4]", &self.t1odis(4usize))
+                .field("t2odis[0]", &self.t2odis(0usize))
+                .field("t2odis[1]", &self.t2odis(1usize))
+                .field("t2odis[2]", &self.t2odis(2usize))
+                .field("t2odis[3]", &self.t2odis(3usize))
+                .field("t2odis[4]", &self.t2odis(4usize))
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Odsr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Odsr {{ t1odis[0]: {=bool:?}, t1odis[1]: {=bool:?}, t1odis[2]: {=bool:?}, t1odis[3]: {=bool:?}, t1odis[4]: {=bool:?}, t2odis[0]: {=bool:?}, t2odis[1]: {=bool:?}, t2odis[2]: {=bool:?}, t2odis[3]: {=bool:?}, t2odis[4]: {=bool:?} }}",
+                self.t1odis(0usize),
+                self.t1odis(1usize),
+                self.t1odis(2usize),
+                self.t1odis(3usize),
+                self.t1odis(4usize),
+                self.t2odis(0usize),
+                self.t2odis(1usize),
+                self.t2odis(2usize),
+                self.t2odis(3usize),
+                self.t2odis(4usize)
+            )
+        }
+    }
+    #[doc = "High Resolution Timer: Output Enable Register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Oenr(pub u32);
+    impl Oenr {
+        #[doc = "Timer X Output Enable"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn t1oen(&self, n: usize) -> bool {
+            assert!(n < 5usize);
+            let offs = 0usize + ([0usize, 2usize, 4usize, 6usize, 8usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
+        }
+        #[doc = "Timer X Output Enable"]
+        #[inline(always)]
+        pub const fn set_t1oen(&mut self, n: usize, val: bool) {
+            assert!(n < 5usize);
+            let offs = 0usize + ([0usize, 2usize, 4usize, 6usize, 8usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        }
+        #[doc = "Timer X Complementary Output Enable"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn t2oen(&self, n: usize) -> bool {
+            assert!(n < 5usize);
+            let offs = 1usize + ([0usize, 2usize, 4usize, 6usize, 8usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
+        }
+        #[doc = "Timer X Complementary Output Enable"]
+        #[inline(always)]
+        pub const fn set_t2oen(&mut self, n: usize, val: bool) {
+            assert!(n < 5usize);
+            let offs = 1usize + ([0usize, 2usize, 4usize, 6usize, 8usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        }
+    }
+    impl Default for Oenr {
+        #[inline(always)]
+        fn default() -> Oenr {
+            Oenr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Oenr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Oenr")
+                .field("t1oen[0]", &self.t1oen(0usize))
+                .field("t1oen[1]", &self.t1oen(1usize))
+                .field("t1oen[2]", &self.t1oen(2usize))
+                .field("t1oen[3]", &self.t1oen(3usize))
+                .field("t1oen[4]", &self.t1oen(4usize))
+                .field("t2oen[0]", &self.t2oen(0usize))
+                .field("t2oen[1]", &self.t2oen(1usize))
+                .field("t2oen[2]", &self.t2oen(2usize))
+                .field("t2oen[3]", &self.t2oen(3usize))
+                .field("t2oen[4]", &self.t2oen(4usize))
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Oenr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Oenr {{ t1oen[0]: {=bool:?}, t1oen[1]: {=bool:?}, t1oen[2]: {=bool:?}, t1oen[3]: {=bool:?}, t1oen[4]: {=bool:?}, t2oen[0]: {=bool:?}, t2oen[1]: {=bool:?}, t2oen[2]: {=bool:?}, t2oen[3]: {=bool:?}, t2oen[4]: {=bool:?} }}",
+                self.t1oen(0usize),
+                self.t1oen(1usize),
+                self.t1oen(2usize),
+                self.t1oen(3usize),
+                self.t1oen(4usize),
+                self.t2oen(0usize),
+                self.t2oen(1usize),
+                self.t2oen(2usize),
+                self.t2oen(3usize),
+                self.t2oen(4usize)
             )
         }
     }

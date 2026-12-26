@@ -1,33 +1,12 @@
 {
   "block/HRTIM": {
-    "extends": "HRTIM_CORE",
     "description": "High Resolution Timer",
     "items": [
       {
-        "name": "MCR",
-        "description": "Master Timer Control Register",
+        "name": "MASTER",
+        "description": "High Resolution Timer: Master Timer",
         "byte_offset": 0,
-        "fieldset": "MCR"
-      },
-      {
-        "name": "MISR",
-        "description": "Master Timer Interrupt Status Register",
-        "byte_offset": 4,
-        "access": "Read",
-        "fieldset": "MISR"
-      },
-      {
-        "name": "MICR",
-        "description": "Master Timer Interrupt Clear Register",
-        "byte_offset": 8,
-        "access": "Write",
-        "fieldset": "MICR"
-      },
-      {
-        "name": "MDIER",
-        "description": "Master Timer DMA / Interrupt Enable Register",
-        "byte_offset": 12,
-        "fieldset": "MDIER"
+        "block": "HRTIM_MASTER"
       },
       {
         "name": "TIM",
@@ -43,95 +22,95 @@
         "name": "CR1",
         "description": "High Resolution Timer: Control Register 1",
         "byte_offset": 1792,
-        "fieldset": "HRTIM_CR1"
+        "fieldset": "CR1"
       },
       {
         "name": "CR2",
         "description": "High Resolution Timer: Control Register 2",
         "byte_offset": 1796,
-        "fieldset": "HRTIM_CR2"
+        "fieldset": "CR2"
       },
       {
         "name": "ISR",
         "description": "High Resolution Timer: Interrupt Status Register",
         "byte_offset": 1800,
         "access": "Read",
-        "fieldset": "HRTIM_ISR"
+        "fieldset": "ISR"
       },
       {
         "name": "ICR",
         "description": "High Resolution Timer: Interrupt Clear Register",
         "byte_offset": 1804,
         "access": "Write",
-        "fieldset": "HRTIM_ICR"
+        "fieldset": "ICR"
       },
       {
         "name": "IER",
         "description": "High Resolution Timer: Interrupt Enable Register",
         "byte_offset": 1808,
-        "fieldset": "HRTIM_IER"
+        "fieldset": "IER"
       },
       {
         "name": "OENR",
         "description": "High Resolution Timer: Output Enable Register",
         "byte_offset": 1812,
-        "fieldset": "HRTIM_OENR"
+        "fieldset": "OENR"
       },
       {
         "name": "ODISR",
         "description": "High Resolution Timer: Output Disable Register",
         "byte_offset": 1816,
         "access": "Write",
-        "fieldset": "HRTIM_ODISR"
+        "fieldset": "ODISR"
       },
       {
         "name": "ODSR",
         "description": "High Resolution Timer: Output Disable Status Register",
         "byte_offset": 1820,
         "access": "Read",
-        "fieldset": "HRTIM_ODSR"
+        "fieldset": "ODSR"
       },
       {
         "name": "BMCR",
         "description": "High Resolution Timer: Burst Mode Control Register",
         "byte_offset": 1824,
-        "fieldset": "HRTIM_BMCR"
+        "fieldset": "BMCR"
       },
       {
         "name": "BMTRGR",
         "description": "High Resolution Timer: Burst Mode Trigger Register",
         "byte_offset": 1828,
-        "fieldset": "HRTIM_BMTRGR"
+        "fieldset": "BMTRGR"
       },
       {
         "name": "BMCMPR",
         "description": "High Resolution Timer: Burst Mode Compare Register",
         "byte_offset": 1832,
-        "fieldset": "HRTIM_BMCMPR"
+        "fieldset": "BMCMPR"
       },
       {
         "name": "BMPER",
         "description": "High Resolution Timer: Burst Mode Period Register",
         "byte_offset": 1836,
-        "fieldset": "HRTIM_BMPER"
+        "fieldset": "BMPER"
       },
       {
         "name": "EECR1",
         "description": "High Resolution Timer: Timer External Event Control Register 1",
         "byte_offset": 1840,
-        "fieldset": "HRTIM_EECR1"
+        "fieldset": "EECR1"
       },
       {
         "name": "EECR2",
         "description": "High Resolution Timer: Timer External Event Control Register 2",
         "byte_offset": 1844,
-        "fieldset": "HRTIM_EECR2"
+        "fieldset": "EECR2"
       },
       {
         "name": "EECR3",
         "description": "High Resolution Timer: Timer External Event Control Register 3",
         "byte_offset": 1848,
-        "fieldset": "HRTIM_EECR3"
+        "fieldset": "EECR3"
       },
       {
         "name": "ADC1R",
@@ -143,7 +122,7 @@
           ]
         },
         "byte_offset": 1852,
-        "fieldset": "HRTIM_ADC1R"
+        "fieldset": "ADC1R"
       },
       {
         "name": "ADC2R",
@@ -155,31 +134,31 @@
           ]
         },
         "byte_offset": 1856,
-        "fieldset": "HRTIM_ADC2R"
+        "fieldset": "ADC2R"
       },
       {
         "name": "DLLCR",
         "description": "High Resolution Timer: DLL Control Register (not available on STM32H7P)",
         "byte_offset": 1868,
-        "fieldset": "HRTIM_DLLCR"
+        "fieldset": "DLLCR"
       },
       {
         "name": "FLTINR1",
         "description": "High Resolution Timer: Fault Input Register 1",
         "byte_offset": 1872,
-        "fieldset": "HRTIM_FLTINR1"
+        "fieldset": "FLTINR1"
       },
       {
         "name": "FLTINR2",
         "description": "High Resolution Timer: Fault Input Register 2",
         "byte_offset": 1876,
-        "fieldset": "HRTIM_FLTINR2"
+        "fieldset": "FLTINR2"
       },
       {
         "name": "BDMUPR",
         "description": "High Resolution Timer: Burst DMA Master timer update Register",
         "byte_offset": 1880,
-        "fieldset": "HRTIM_BDMUPR"
+        "fieldset": "BDMUPR"
       },
       {
         "name": "BDTUPR",
@@ -195,92 +174,92 @@
           ]
         },
         "byte_offset": 1884,
-        "fieldset": "HRTIM_BDTUPR"
+        "fieldset": "BDTUPR"
       },
       {
         "name": "BDMADR",
         "description": "High Resolution Timer: Burst DMA Data Register",
         "byte_offset": 1904,
         "access": "Write",
-        "fieldset": "HRTIM_BDMADR"
+        "fieldset": "BDMADR"
       },
       {
         "name": "ADCER",
         "description": "High Resolution Timer: ADC Extended Trigger Register",
         "byte_offset": 1912,
-        "fieldset": "HRTIM_ADCER"
+        "fieldset": "ADCER"
       },
       {
         "name": "ADCUR",
         "description": "High Resolution Timer: ADC Trigger Update Register",
         "byte_offset": 1916,
-        "fieldset": "HRTIM_ADCUR"
+        "fieldset": "ADCUR"
       },
       {
         "name": "ADCPS1",
         "description": "High Resolution Timer: ADC Post Scaler Register 1",
         "byte_offset": 1920,
-        "fieldset": "HRTIM_ADCPS1"
+        "fieldset": "ADCPS1"
       },
       {
         "name": "ADCPS2",
         "description": "High Resolution Timer: ADC Post Scaler Register 2",
         "byte_offset": 1924,
-        "fieldset": "HRTIM_ADCPS2"
+        "fieldset": "ADCPS2"
       },
       {
         "name": "FLTINR3",
         "description": "High Resolution Timer: Fault Input Register 3",
         "byte_offset": 1928,
-        "fieldset": "HRTIM_FLTINR3"
+        "fieldset": "FLTINR3"
       },
       {
         "name": "FLTINR4",
         "description": "High Resolution Timer: Fault Input Register 4",
         "byte_offset": 1932,
-        "fieldset": "HRTIM_FLTINR4"
+        "fieldset": "FLTINR4"
       },
       {
         "name": "FLTINR5",
         "description": "High Resolution Timer: Fault Input Register 5",
         "byte_offset": 1936,
-        "fieldset": "HRTIM_FLTINR5"
+        "fieldset": "FLTINR5"
       },
       {
         "name": "EECR4",
         "description": "High Resolution Timer: Timer External Event Control Register 4",
         "byte_offset": 1952,
-        "fieldset": "HRTIM_EECR4"
+        "fieldset": "EECR4"
       },
       {
         "name": "EECR5",
         "description": "High Resolution Timer: Timer External Event Control Register 5",
         "byte_offset": 1956,
-        "fieldset": "HRTIM_EECR5"
+        "fieldset": "EECR5"
       },
       {
         "name": "EECR6",
         "description": "High Resolution Timer: Timer External Event Control Register 6",
         "byte_offset": 1960,
-        "fieldset": "HRTIM_EECR6"
+        "fieldset": "EECR6"
       },
       {
         "name": "EECR7",
         "description": "High Resolution Timer: Timer External Event Control Register 7",
         "byte_offset": 1964,
-        "fieldset": "HRTIM_EECR7"
+        "fieldset": "EECR7"
       },
       {
         "name": "CR3",
         "description": "High Resolution Timer: Control Register 3",
         "byte_offset": 1984,
-        "fieldset": "HRTIM_CR3"
+        "fieldset": "CR3"
       },
       {
         "name": "OR",
         "description": "High Resolution Timer: Option Register",
         "byte_offset": 2044,
-        "fieldset": "HRTIM_OR"
+        "fieldset": "OR"
       }
     ]
   },
@@ -318,6 +297,38 @@
         },
         "byte_offset": 28,
         "fieldset": "TIMXCMP"
+      }
+    ]
+  },
+  "block/HRTIM_MASTER": {
+    "extends": "HRTIM_CORE",
+    "description": "High Resolution Timer: Master Timer",
+    "items": [
+      {
+        "name": "CR",
+        "description": "Master Timer Control Register",
+        "byte_offset": 0,
+        "fieldset": "MCR"
+      },
+      {
+        "name": "ISR",
+        "description": "Master Timer Interrupt Status Register",
+        "byte_offset": 4,
+        "access": "Read",
+        "fieldset": "MISR"
+      },
+      {
+        "name": "ICR",
+        "description": "Master Timer Interrupt Clear Register",
+        "byte_offset": 8,
+        "access": "Write",
+        "fieldset": "MICR"
+      },
+      {
+        "name": "DIER",
+        "description": "Master Timer DMA / Interrupt Enable Register",
+        "byte_offset": 12,
+        "fieldset": "MDIER"
       }
     ]
   },
@@ -489,7 +500,7 @@
       }
     ]
   },
-  "fieldset/HRTIM_ADC1R": {
+  "fieldset/ADC1R": {
     "description": "High Resolution Timer: ADC Trigger 1 and 3 Register",
     "fields": [
       {
@@ -652,7 +663,7 @@
       }
     ]
   },
-  "fieldset/HRTIM_ADC2R": {
+  "fieldset/ADC2R": {
     "description": "High Resolution Timer: ADC Trigger 2 and 4 Register",
     "fields": [
       {
@@ -815,7 +826,7 @@
       }
     ]
   },
-  "fieldset/HRTIM_ADCER": {
+  "fieldset/ADCER": {
     "description": "HRTIM ADC Extended Trigger Register",
     "fields": [
       {
@@ -856,7 +867,7 @@
       }
     ]
   },
-  "fieldset/HRTIM_ADCPS1": {
+  "fieldset/ADCPS1": {
     "description": "HRTIM ADC Post Scaler Register 1",
     "fields": [
       {
@@ -891,7 +902,7 @@
       }
     ]
   },
-  "fieldset/HRTIM_ADCPS2": {
+  "fieldset/ADCPS2": {
     "description": "HRTIM ADC Post Scaler Register 2",
     "fields": [
       {
@@ -926,7 +937,7 @@
       }
     ]
   },
-  "fieldset/HRTIM_ADCUR": {
+  "fieldset/ADCUR": {
     "description": "HRTIM ADC Trigger Update Register",
     "fields": [
       {
@@ -973,7 +984,7 @@
       }
     ]
   },
-  "fieldset/HRTIM_BDMADR": {
+  "fieldset/BDMADR": {
     "description": "High Resolution Timer:  Burst DMA Data Register",
     "fields": [
       {
@@ -984,59 +995,8 @@
       }
     ]
   },
-  "fieldset/HRTIM_BDMUPR": {
+  "fieldset/BDMUPR": {
     "description": "High Resolution Timer: Burst DMA Master timer update Register",
-    "fields": [
-      {
-        "name": "MCR",
-        "description": "MCR register update enable",
-        "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "MICR",
-        "description": "MICR register update enable",
-        "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "MDIER",
-        "description": "MDIER register update enable",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "MCNT",
-        "description": "MCNT register update enable",
-        "bit_offset": 3,
-        "bit_size": 1
-      },
-      {
-        "name": "MPER",
-        "description": "MPER register update enable",
-        "bit_offset": 4,
-        "bit_size": 1
-      },
-      {
-        "name": "MREP",
-        "description": "MREP register update enable",
-        "bit_offset": 5,
-        "bit_size": 1
-      },
-      {
-        "name": "MCMP",
-        "description": "MCMP register X update enable",
-        "bit_offset": 6,
-        "bit_size": 1,
-        "array": {
-          "len": 4,
-          "stride": 1
-        }
-      }
-    ]
-  },
-  "fieldset/HRTIM_BDTUPR": {
-    "description": "High Resolution Timer: Burst DMA Timer X update Register",
     "fields": [
       {
         "name": "CR",
@@ -1083,112 +1043,112 @@
           "len": 4,
           "stride": 1
         }
-      },
+      }
+    ]
+  },
+  "fieldset/BDTUPR": {
+    "extends": "BDMUPR",
+    "description": "High Resolution Timer: Burst DMA Timer X update Register",
+    "fields": [
       {
-        "name": "TIMDTR",
-        "description": "DTxR register update enable",
+        "name": "DT",
+        "description": "DT register update enable",
         "bit_offset": 10,
         "bit_size": 1
       },
       {
-        "name": "TIMSET1R",
-        "description": "SET1xR register update enable",
+        "name": "SETR",
+        "description": "SETR register X update enable",
         "bit_offset": 11,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 2,
+          "stride": 2
+        }
       },
       {
-        "name": "TIMRST1R",
-        "description": "RST1xR register update enable",
+        "name": "RSTR",
+        "description": "RSTR register X update enable",
         "bit_offset": 12,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 2,
+          "stride": 2
+        }
       },
       {
-        "name": "TIMSET2R",
-        "description": "SET2xR register update enable",
-        "bit_offset": 13,
-        "bit_size": 1
-      },
-      {
-        "name": "TIMRST2R",
-        "description": "RST2xR register update enable",
-        "bit_offset": 14,
-        "bit_size": 1
-      },
-      {
-        "name": "TIMEEFR1",
-        "description": "EEFxR1 register update enable",
+        "name": "EEF",
+        "description": "EEF register X update enable",
         "bit_offset": 15,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 2,
+          "stride": 1
+        }
       },
       {
-        "name": "TIMEEFR2",
-        "description": "EEFxR2 register update enable",
-        "bit_offset": 16,
-        "bit_size": 1
-      },
-      {
-        "name": "TIMRSTR",
-        "description": "RSTxR register update enable",
+        "name": "RST",
+        "description": "RST register update enable",
         "bit_offset": 17,
         "bit_size": 1
       },
       {
-        "name": "TIMCHPR",
-        "description": "CHPxR register update enable",
+        "name": "CHP",
+        "description": "CHP register update enable",
         "bit_offset": 18,
         "bit_size": 1
       },
       {
-        "name": "TIMOUTR",
-        "description": "OUTxR register update enable",
+        "name": "OUTR",
+        "description": "OUTR register update enable",
         "bit_offset": 19,
         "bit_size": 1
       },
       {
-        "name": "TIMFLTR",
-        "description": "FLTxR register update enable",
+        "name": "FLT",
+        "description": "FLT register update enable",
         "bit_offset": 20,
         "bit_size": 1
       },
       {
-        "name": "TIMCR2",
+        "name": "CR2",
         "description": "CR2 register update enable",
         "bit_offset": 21,
         "bit_size": 1
       },
       {
-        "name": "TIMEEFR3",
-        "description": "EEFxR3 register update enable",
+        "name": "EEFR3",
+        "description": "EEFR3 register update enable",
         "bit_offset": 22,
         "bit_size": 1
       },
       {
-        "name": "TIMEESELR",
-        "description": "EESELxR register update enable",
+        "name": "EESEL",
+        "description": "EESEL register update enable",
         "bit_offset": 23,
         "bit_size": 1
       },
       {
-        "name": "TIMCOTRGR",
-        "description": "COTRGxR register update enable",
+        "name": "COTRG",
+        "description": "COTRG register update enable",
         "bit_offset": 24,
         "bit_size": 1
       },
       {
-        "name": "TIMCOFER",
-        "description": "COFExR register update enable",
+        "name": "COFE",
+        "description": "COFE register update enable",
         "bit_offset": 25,
         "bit_size": 1
       },
       {
-        "name": "TIMCODER",
-        "description": "CODExR register update enable",
+        "name": "CODE",
+        "description": "CODE register update enable",
         "bit_offset": 26,
         "bit_size": 1
       }
     ]
   },
-  "fieldset/HRTIM_BMCMPR": {
+  "fieldset/BMCMPR": {
     "description": "High Resolution Timer: Burst Mode Compare Register",
     "fields": [
       {
@@ -1199,7 +1159,7 @@
       }
     ]
   },
-  "fieldset/HRTIM_BMCR": {
+  "fieldset/BMCR": {
     "description": "High Resolution Timer: Burst Mode Control Register",
     "fields": [
       {
@@ -1258,7 +1218,7 @@
       }
     ]
   },
-  "fieldset/HRTIM_BMPER": {
+  "fieldset/BMPER": {
     "description": "High Resolution Timer: Burst Mode Period Register",
     "fields": [
       {
@@ -1269,7 +1229,7 @@
       }
     ]
   },
-  "fieldset/HRTIM_BMTRGR": {
+  "fieldset/BMTRGR": {
     "description": "High Resolution Timer: Burst Mode Trigger Register",
     "fields": [
       {
@@ -1452,7 +1412,7 @@
       }
     ]
   },
-  "fieldset/HRTIM_CR1": {
+  "fieldset/CR1": {
     "description": "High Resolution Timer: Control Register 1",
     "fields": [
       {
@@ -1500,7 +1460,7 @@
       }
     ]
   },
-  "fieldset/HRTIM_CR2": {
+  "fieldset/CR2": {
     "description": "High Resolution Timer: Control Register 2",
     "fields": [
       {
@@ -1554,7 +1514,7 @@
       }
     ]
   },
-  "fieldset/HRTIM_CR3": {
+  "fieldset/CR3": {
     "description": "HRTIM control register 3.",
     "fields": [
       {
@@ -1575,7 +1535,7 @@
       }
     ]
   },
-  "fieldset/HRTIM_DLLCR": {
+  "fieldset/DLLCR": {
     "description": "High Resolution Timer: DLL Control Register",
     "fields": [
       {
@@ -1599,7 +1559,7 @@
       }
     ]
   },
-  "fieldset/HRTIM_EECR1": {
+  "fieldset/EECR1": {
     "description": "High Resolution Timer: External Events Control Register 1",
     "fields": [
       {
@@ -1665,7 +1625,7 @@
       }
     ]
   },
-  "fieldset/HRTIM_EECR2": {
+  "fieldset/EECR2": {
     "description": "High Resolution Timer: External Events Control Register 2",
     "fields": [
       {
@@ -1716,7 +1676,7 @@
       }
     ]
   },
-  "fieldset/HRTIM_EECR3": {
+  "fieldset/EECR3": {
     "description": "High Resolution Timer: External Events Control Register 3",
     "fields": [
       {
@@ -1744,7 +1704,7 @@
       }
     ]
   },
-  "fieldset/HRTIM_EECR4": {
+  "fieldset/EECR4": {
     "description": "HRTIM timer external event control register 4.",
     "fields": [
       {
@@ -1802,7 +1762,7 @@
       }
     ]
   },
-  "fieldset/HRTIM_EECR5": {
+  "fieldset/EECR5": {
     "description": "HRTIM timer external event control register 5.",
     "fields": [
       {
@@ -1847,7 +1807,7 @@
       }
     ]
   },
-  "fieldset/HRTIM_EECR6": {
+  "fieldset/EECR6": {
     "description": "HRTIM timer external event control register 6.",
     "fields": [
       {
@@ -1866,7 +1826,7 @@
       }
     ]
   },
-  "fieldset/HRTIM_EECR7": {
+  "fieldset/EECR7": {
     "description": "HRTIM timer external event control register 7.",
     "fields": [
       {
@@ -1881,7 +1841,7 @@
       }
     ]
   },
-  "fieldset/HRTIM_FLTINR1": {
+  "fieldset/FLTINR1": {
     "description": "High Resolution Timer: Fault Input Register 1",
     "fields": [
       {
@@ -1957,7 +1917,7 @@
       }
     ]
   },
-  "fieldset/HRTIM_FLTINR2": {
+  "fieldset/FLTINR2": {
     "description": "High Resolution Timer: Fault Input Register 2",
     "fields": [
       {
@@ -2040,7 +2000,7 @@
       }
     ]
   },
-  "fieldset/HRTIM_FLTINR3": {
+  "fieldset/FLTINR3": {
     "description": "HRTIM fault input register 3.",
     "fields": [
       {
@@ -2115,7 +2075,7 @@
       }
     ]
   },
-  "fieldset/HRTIM_FLTINR4": {
+  "fieldset/FLTINR4": {
     "description": "HRTIM fault input register 4.",
     "fields": [
       {
@@ -2190,7 +2150,7 @@
       }
     ]
   },
-  "fieldset/HRTIM_FLTINR5": {
+  "fieldset/FLTINR5": {
     "description": "HRTIM fault input register 5.",
     "fields": [
       {
@@ -2256,7 +2216,7 @@
       }
     ]
   },
-  "fieldset/HRTIM_ICR": {
+  "fieldset/ICR": {
     "description": "High Resolution Timer: Interrupt Clear Register",
     "fields": [
       {
@@ -2297,7 +2257,7 @@
       }
     ]
   },
-  "fieldset/HRTIM_IER": {
+  "fieldset/IER": {
     "description": "High Resolution Timer: Interrupt Enable Register",
     "fields": [
       {
@@ -2338,7 +2298,7 @@
       }
     ]
   },
-  "fieldset/HRTIM_ISR": {
+  "fieldset/ISR": {
     "description": "High Resolution Timer: Interrupt Status Register",
     "fields": [
       {
@@ -2375,104 +2335,6 @@
         "name": "BMPER",
         "description": "Burst Mode Period Interrupt Flag",
         "bit_offset": 17,
-        "bit_size": 1
-      }
-    ]
-  },
-  "fieldset/HRTIM_ODISR": {
-    "description": "High Resolution Timer: Output Disable Register",
-    "fields": [
-      {
-        "name": "T1ODIS",
-        "description": "Timer X output 1 disable.",
-        "bit_offset": 0,
-        "bit_size": 1,
-        "array": {
-          "len": 6,
-          "stride": 2
-        }
-      },
-      {
-        "name": "T2ODIS",
-        "description": "Timer X output 2 disable.",
-        "bit_offset": 1,
-        "bit_size": 1,
-        "array": {
-          "len": 6,
-          "stride": 2
-        }
-      }
-    ]
-  },
-  "fieldset/HRTIM_ODSR": {
-    "description": "High Resolution Timer: Output Disable Status Register",
-    "fields": [
-      {
-        "name": "T1ODIS",
-        "description": "Timer X output 1 disable status.",
-        "bit_offset": 0,
-        "bit_size": 1,
-        "array": {
-          "len": 6,
-          "stride": 2
-        }
-      },
-      {
-        "name": "T2ODIS",
-        "description": "Timer X output 2 disable status.",
-        "bit_offset": 1,
-        "bit_size": 1,
-        "array": {
-          "len": 6,
-          "stride": 2
-        }
-      }
-    ]
-  },
-  "fieldset/HRTIM_OENR": {
-    "description": "High Resolution Timer: Output Enable Register",
-    "fields": [
-      {
-        "name": "T1OEN",
-        "description": "Timer X output 1 enable.",
-        "bit_offset": 0,
-        "bit_size": 1,
-        "array": {
-          "len": 6,
-          "stride": 2
-        }
-      },
-      {
-        "name": "T2OEN",
-        "description": "Timer X output 2 enable.",
-        "bit_offset": 1,
-        "bit_size": 1,
-        "array": {
-          "len": 6,
-          "stride": 2
-        }
-      }
-    ]
-  },
-  "fieldset/HRTIM_OR": {
-    "description": "HRTIM option register.",
-    "fields": [
-      {
-        "name": "BMTRGSEL",
-        "description": "Burst mode trigger selection (STM32G5). On STM32H7P this bit is HSPBKSEL (HSP break selection)",
-        "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "UPDENSEL",
-        "description": "Update enable selection (STM32G5 only)",
-        "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "INSYNCSEL",
-        "description": "Synchronization input selection (STM32G5 only)",
-        "bit_offset": 2,
         "bit_size": 1
       }
     ]
@@ -2711,6 +2573,104 @@
         "name": "MUPD",
         "description": "Master update interrupt flag.",
         "bit_offset": 6,
+        "bit_size": 1
+      }
+    ]
+  },
+  "fieldset/ODISR": {
+    "description": "High Resolution Timer: Output Disable Register",
+    "fields": [
+      {
+        "name": "T1ODIS",
+        "description": "Timer X output 1 disable.",
+        "bit_offset": 0,
+        "bit_size": 1,
+        "array": {
+          "len": 6,
+          "stride": 2
+        }
+      },
+      {
+        "name": "T2ODIS",
+        "description": "Timer X output 2 disable.",
+        "bit_offset": 1,
+        "bit_size": 1,
+        "array": {
+          "len": 6,
+          "stride": 2
+        }
+      }
+    ]
+  },
+  "fieldset/ODSR": {
+    "description": "High Resolution Timer: Output Disable Status Register",
+    "fields": [
+      {
+        "name": "T1ODIS",
+        "description": "Timer X output 1 disable status.",
+        "bit_offset": 0,
+        "bit_size": 1,
+        "array": {
+          "len": 6,
+          "stride": 2
+        }
+      },
+      {
+        "name": "T2ODIS",
+        "description": "Timer X output 2 disable status.",
+        "bit_offset": 1,
+        "bit_size": 1,
+        "array": {
+          "len": 6,
+          "stride": 2
+        }
+      }
+    ]
+  },
+  "fieldset/OENR": {
+    "description": "High Resolution Timer: Output Enable Register",
+    "fields": [
+      {
+        "name": "T1OEN",
+        "description": "Timer X output 1 enable.",
+        "bit_offset": 0,
+        "bit_size": 1,
+        "array": {
+          "len": 6,
+          "stride": 2
+        }
+      },
+      {
+        "name": "T2OEN",
+        "description": "Timer X output 2 enable.",
+        "bit_offset": 1,
+        "bit_size": 1,
+        "array": {
+          "len": 6,
+          "stride": 2
+        }
+      }
+    ]
+  },
+  "fieldset/OR": {
+    "description": "HRTIM option register.",
+    "fields": [
+      {
+        "name": "BMTRGSEL",
+        "description": "Burst mode trigger selection (STM32G5). On STM32H7P this bit is HSPBKSEL (HSP break selection)",
+        "bit_offset": 0,
+        "bit_size": 1
+      },
+      {
+        "name": "UPDENSEL",
+        "description": "Update enable selection (STM32G5 only)",
+        "bit_offset": 1,
+        "bit_size": 1
+      },
+      {
+        "name": "INSYNCSEL",
+        "description": "Synchronization input selection (STM32G5 only)",
+        "bit_offset": 2,
         "bit_size": 1
       }
     ]

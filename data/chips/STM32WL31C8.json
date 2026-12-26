@@ -1,0 +1,2090 @@
+{
+  "name": "STM32WL31C8",
+  "family": "STM32WL3",
+  "line": "STM32WLx1",
+  "die": "DIE027",
+  "device_id": 39,
+  "packages": [
+    {
+      "name": "STM32WL31C8Vx",
+      "package": "VFQFPN48",
+      "pins": [
+        {
+          "position": "1",
+          "signals": [
+            "PA2"
+          ]
+        },
+        {
+          "position": "2",
+          "signals": [
+            "PA3"
+          ]
+        },
+        {
+          "position": "3",
+          "signals": [
+            "VDD_1"
+          ]
+        },
+        {
+          "position": "4",
+          "signals": [
+            "PB3"
+          ]
+        },
+        {
+          "position": "5",
+          "signals": [
+            "PB4"
+          ]
+        },
+        {
+          "position": "6",
+          "signals": [
+            "PB5"
+          ]
+        },
+        {
+          "position": "7",
+          "signals": [
+            "PA0"
+          ]
+        },
+        {
+          "position": "8",
+          "signals": [
+            "PA4"
+          ]
+        },
+        {
+          "position": "9",
+          "signals": [
+            "PA11"
+          ]
+        },
+        {
+          "position": "10",
+          "signals": [
+            "PA10"
+          ]
+        },
+        {
+          "position": "11",
+          "signals": [
+            "PA9"
+          ]
+        },
+        {
+          "position": "12",
+          "signals": [
+            "PA8"
+          ]
+        },
+        {
+          "position": "13",
+          "signals": [
+            "PB6"
+          ]
+        },
+        {
+          "position": "14",
+          "signals": [
+            "PA5"
+          ]
+        },
+        {
+          "position": "15",
+          "signals": [
+            "PA6"
+          ]
+        },
+        {
+          "position": "16",
+          "signals": [
+            "PA7"
+          ]
+        },
+        {
+          "position": "17",
+          "signals": [
+            "PB12"
+          ]
+        },
+        {
+          "position": "18",
+          "signals": [
+            "PB13"
+          ]
+        },
+        {
+          "position": "19",
+          "signals": [
+            "PB14"
+          ]
+        },
+        {
+          "position": "20",
+          "signals": [
+            "PB15"
+          ]
+        },
+        {
+          "position": "21",
+          "signals": [
+            "VDD2"
+          ]
+        },
+        {
+          "position": "22",
+          "signals": [
+            "RX_LPAWUR"
+          ]
+        },
+        {
+          "position": "23",
+          "signals": [
+            "RX"
+          ]
+        },
+        {
+          "position": "24",
+          "signals": [
+            "EXTGND"
+          ]
+        },
+        {
+          "position": "25",
+          "signals": [
+            "TX_HP"
+          ]
+        },
+        {
+          "position": "26",
+          "signals": [
+            "TX"
+          ]
+        },
+        {
+          "position": "27",
+          "signals": [
+            "VDDRF"
+          ]
+        },
+        {
+          "position": "28",
+          "signals": [
+            "OSCOUT"
+          ]
+        },
+        {
+          "position": "29",
+          "signals": [
+            "OSCIN"
+          ]
+        },
+        {
+          "position": "30",
+          "signals": [
+            "PA1"
+          ]
+        },
+        {
+          "position": "31",
+          "signals": [
+            "PB7"
+          ]
+        },
+        {
+          "position": "32",
+          "signals": [
+            "PB11"
+          ]
+        },
+        {
+          "position": "33",
+          "signals": [
+            "PB10"
+          ]
+        },
+        {
+          "position": "34",
+          "signals": [
+            "PB9"
+          ]
+        },
+        {
+          "position": "35",
+          "signals": [
+            "PB8"
+          ]
+        },
+        {
+          "position": "36",
+          "signals": [
+            "NRST"
+          ]
+        },
+        {
+          "position": "37",
+          "signals": [
+            "VDDSD"
+          ]
+        },
+        {
+          "position": "38",
+          "signals": [
+            "VLXSD"
+          ]
+        },
+        {
+          "position": "39",
+          "signals": [
+            "VSSSD"
+          ]
+        },
+        {
+          "position": "40",
+          "signals": [
+            "VFBSD"
+          ]
+        },
+        {
+          "position": "41",
+          "signals": [
+            "VCAP"
+          ]
+        },
+        {
+          "position": "42",
+          "signals": [
+            "PA12"
+          ]
+        },
+        {
+          "position": "43",
+          "signals": [
+            "PA13"
+          ]
+        },
+        {
+          "position": "44",
+          "signals": [
+            "PA14"
+          ]
+        },
+        {
+          "position": "45",
+          "signals": [
+            "PA15"
+          ]
+        },
+        {
+          "position": "46",
+          "signals": [
+            "PB0"
+          ]
+        },
+        {
+          "position": "47",
+          "signals": [
+            "PB1"
+          ]
+        },
+        {
+          "position": "48",
+          "signals": [
+            "PB2"
+          ]
+        }
+      ]
+    }
+  ],
+  "memory": [
+    [
+      {
+        "name": "OTP",
+        "kind": "flash",
+        "address": 268441600,
+        "size": 1024,
+        "settings": {
+          "erase_size": 0,
+          "write_size": 4,
+          "erase_value": 255
+        }
+      },
+      {
+        "name": "BANK_1",
+        "kind": "flash",
+        "address": 268697600,
+        "size": 65536,
+        "settings": {
+          "erase_size": 2048,
+          "write_size": 4,
+          "erase_value": 255
+        }
+      },
+      {
+        "name": "SRAM0",
+        "kind": "ram",
+        "address": 536870960,
+        "size": 8144
+      }
+    ]
+  ],
+  "docs": [],
+  "cores": [
+    {
+      "name": "cm0p",
+      "peripherals": [
+        {
+          "name": "ADC1",
+          "address": 1090543616,
+          "pins": [
+            {
+              "pin": "PA2",
+              "signal": "VINM2"
+            },
+            {
+              "pin": "PA3",
+              "signal": "VINP2"
+            },
+            {
+              "pin": "PB0",
+              "signal": "VINM1"
+            },
+            {
+              "pin": "PB1",
+              "signal": "VINP1"
+            },
+            {
+              "pin": "PB2",
+              "signal": "VINM0"
+            },
+            {
+              "pin": "PB3",
+              "signal": "VINP0"
+            },
+            {
+              "pin": "PB4",
+              "signal": "VINM3"
+            },
+            {
+              "pin": "PB5",
+              "signal": "VINP3"
+            }
+          ],
+          "interrupts": [
+            {
+              "signal": "GLOBAL",
+              "interrupt": "ADC"
+            }
+          ],
+          "dma_channels": [
+            {
+              "signal": "ADC",
+              "dmamux": "DMAMUX1",
+              "request": 5
+            }
+          ],
+          "triggers": [
+            {
+              "signal": "ADC_EXT_TRG2",
+              "source": "TIM2_TRGO"
+            },
+            {
+              "signal": "ADC_EXT_TRG3",
+              "source": "TIM2_CC4"
+            },
+            {
+              "signal": "ADC_EXT_TRG5",
+              "source": "TIM2_CC3"
+            }
+          ]
+        },
+        {
+          "name": "AES",
+          "address": 1217396736,
+          "rcc": {
+            "bus_clock": "HCLK1",
+            "kernel_clock": "HCLK1",
+            "enable": {
+              "register": "AHBENR",
+              "field": "AESEN"
+            },
+            "reset": {
+              "register": "AHBRSTR",
+              "field": "AESRST"
+            },
+            "sleep_enable": {
+              "register": "AHBSMENR",
+              "field": "AESSMEN"
+            }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "Sleep"
+          },
+          "interrupts": [
+            {
+              "signal": "GLOBAL",
+              "interrupt": "AES"
+            }
+          ],
+          "dma_channels": [
+            {
+              "signal": "IN",
+              "dmamux": "DMAMUX1",
+              "request": 39
+            },
+            {
+              "signal": "OUT",
+              "dmamux": "DMAMUX1",
+              "request": 40
+            }
+          ]
+        },
+        {
+          "name": "CRC",
+          "address": 1210056704,
+          "registers": {
+            "kind": "crc",
+            "version": "v3",
+            "block": "CRC"
+          },
+          "rcc": {
+            "bus_clock": "HCLK1",
+            "kernel_clock": "HCLK1",
+            "enable": {
+              "register": "AHBENR",
+              "field": "CRCEN"
+            },
+            "reset": {
+              "register": "AHBRSTR",
+              "field": "CRCRST"
+            },
+            "sleep_enable": {
+              "register": "AHBSMENR",
+              "field": "CRCSMEN"
+            }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "Sleep"
+          }
+        },
+        {
+          "name": "DBGMCU",
+          "address": 1073774592,
+          "registers": {
+            "kind": "dbgmcu",
+            "version": "wl3",
+            "block": "DBGMCU"
+          },
+          "rcc": {
+            "bus_clock": "PCLK0",
+            "kernel_clock": "PCLK0",
+            "enable": {
+              "register": "APB0ENR",
+              "field": "DBGMCUEN"
+            },
+            "reset": {
+              "register": "APB0RSTR",
+              "field": "DBGMCURST"
+            },
+            "sleep_enable": {
+              "register": "APB0SMENR",
+              "field": "DBGMCUSMEN"
+            }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "Sleep"
+          }
+        },
+        {
+          "name": "DMA1",
+          "address": 1215299584,
+          "registers": {
+            "kind": "bdma",
+            "version": "v1",
+            "block": "DMA"
+          },
+          "rcc": {
+            "bus_clock": "HCLK1",
+            "kernel_clock": "HCLK1",
+            "enable": {
+              "register": "AHBENR",
+              "field": "DMAEN"
+            },
+            "reset": {
+              "register": "AHBRSTR",
+              "field": "DMARST"
+            },
+            "sleep_enable": {
+              "register": "AHBSMENR",
+              "field": "DMASMEN"
+            }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "Sleep"
+          },
+          "interrupts": [
+            {
+              "signal": "CH1",
+              "interrupt": "DMA"
+            },
+            {
+              "signal": "CH2",
+              "interrupt": "DMA"
+            },
+            {
+              "signal": "CH3",
+              "interrupt": "DMA"
+            },
+            {
+              "signal": "CH4",
+              "interrupt": "DMA"
+            },
+            {
+              "signal": "CH5",
+              "interrupt": "DMA"
+            },
+            {
+              "signal": "CH6",
+              "interrupt": "DMA"
+            },
+            {
+              "signal": "CH7",
+              "interrupt": "DMA"
+            },
+            {
+              "signal": "CH8",
+              "interrupt": "DMA"
+            }
+          ]
+        },
+        {
+          "name": "DMAMUX1",
+          "address": 1216348160,
+          "registers": {
+            "kind": "dmamux",
+            "version": "v1",
+            "block": "DMAMUX"
+          }
+        },
+        {
+          "name": "FLASH",
+          "address": 1073745920,
+          "registers": {
+            "kind": "flash",
+            "version": "wl3",
+            "block": "FLASH"
+          },
+          "interrupts": [
+            {
+              "signal": "GLOBAL",
+              "interrupt": "FLASH"
+            }
+          ]
+        },
+        {
+          "name": "GPIOA",
+          "address": 1207959552,
+          "registers": {
+            "kind": "gpio",
+            "version": "v2",
+            "block": "GPIO"
+          },
+          "rcc": {
+            "bus_clock": "HCLK1",
+            "kernel_clock": "HCLK1",
+            "enable": {
+              "register": "AHBENR",
+              "field": "GPIOAEN"
+            },
+            "reset": {
+              "register": "AHBRSTR",
+              "field": "GPIOARST"
+            },
+            "sleep_enable": {
+              "register": "AHBSMENR",
+              "field": "GPIOASMEN"
+            }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "Sleep"
+          }
+        },
+        {
+          "name": "GPIOB",
+          "address": 1209008128,
+          "registers": {
+            "kind": "gpio",
+            "version": "v2",
+            "block": "GPIO"
+          },
+          "rcc": {
+            "bus_clock": "HCLK1",
+            "kernel_clock": "HCLK1",
+            "enable": {
+              "register": "AHBENR",
+              "field": "GPIOBEN"
+            },
+            "reset": {
+              "register": "AHBRSTR",
+              "field": "GPIOBRST"
+            },
+            "sleep_enable": {
+              "register": "AHBSMENR",
+              "field": "GPIOBSMEN"
+            }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "Sleep"
+          }
+        },
+        {
+          "name": "I2C1",
+          "address": 1090519040,
+          "registers": {
+            "kind": "i2c",
+            "version": "v2",
+            "block": "I2C"
+          },
+          "rcc": {
+            "bus_clock": "PCLK1",
+            "kernel_clock": "PCLK1",
+            "enable": {
+              "register": "APB1ENR",
+              "field": "I2C1EN"
+            },
+            "reset": {
+              "register": "APB1RSTR",
+              "field": "I2C1RST"
+            },
+            "sleep_enable": {
+              "register": "APB1SMENR",
+              "field": "I2C1SMEN"
+            }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "Sleep"
+          },
+          "pins": [
+            {
+              "pin": "PA0",
+              "signal": "SCL",
+              "af": 0
+            },
+            {
+              "pin": "PA1",
+              "signal": "SDA",
+              "af": 0
+            },
+            {
+              "pin": "PA12",
+              "signal": "SMBA",
+              "af": 0
+            },
+            {
+              "pin": "PB10",
+              "signal": "SDA",
+              "af": 0
+            },
+            {
+              "pin": "PB11",
+              "signal": "SCL",
+              "af": 0
+            },
+            {
+              "pin": "PB14",
+              "signal": "SMBA",
+              "af": 0
+            },
+            {
+              "pin": "PB6",
+              "signal": "SCL",
+              "af": 0
+            },
+            {
+              "pin": "PB7",
+              "signal": "SDA",
+              "af": 0
+            }
+          ],
+          "interrupts": [
+            {
+              "signal": "ER",
+              "interrupt": "I2C1"
+            },
+            {
+              "signal": "EV",
+              "interrupt": "I2C1"
+            }
+          ],
+          "dma_channels": [
+            {
+              "signal": "RX",
+              "dmamux": "DMAMUX1",
+              "request": 11
+            },
+            {
+              "signal": "TX",
+              "dmamux": "DMAMUX1",
+              "request": 12
+            }
+          ]
+        },
+        {
+          "name": "IWDG",
+          "address": 1073754112,
+          "registers": {
+            "kind": "iwdg",
+            "version": "v2",
+            "block": "IWDG"
+          },
+          "rcc": {
+            "bus_clock": "PCLK0",
+            "kernel_clock": "PCLK0",
+            "enable": {
+              "register": "APB0ENR",
+              "field": "WDGEN"
+            },
+            "reset": {
+              "register": "APB0RSTR",
+              "field": "WDGRST"
+            },
+            "sleep_enable": {
+              "register": "APB0SMENR",
+              "field": "WDGSMEN"
+            }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "Sleep"
+          }
+        },
+        {
+          "name": "LPUART1",
+          "address": 1090539520,
+          "registers": {
+            "kind": "usart",
+            "version": "v4",
+            "block": "LPUART"
+          },
+          "rcc": {
+            "bus_clock": "PCLK1",
+            "kernel_clock": "PCLK1",
+            "enable": {
+              "register": "APB1ENR",
+              "field": "LPUARTEN"
+            },
+            "reset": {
+              "register": "APB1RSTR",
+              "field": "LPUARTRST"
+            },
+            "sleep_enable": {
+              "register": "APB1SMENR",
+              "field": "LPUARTSMEN"
+            }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "Sleep"
+          },
+          "pins": [
+            {
+              "pin": "PA10",
+              "signal": "CTS",
+              "af": 1
+            },
+            {
+              "pin": "PA4",
+              "signal": "TX",
+              "af": 1
+            },
+            {
+              "pin": "PA5",
+              "signal": "RX",
+              "af": 1
+            },
+            {
+              "pin": "PA7",
+              "signal": "DE",
+              "af": 1
+            },
+            {
+              "pin": "PA7",
+              "signal": "RTS",
+              "af": 1
+            },
+            {
+              "pin": "PB0",
+              "signal": "DE",
+              "af": 1
+            },
+            {
+              "pin": "PB0",
+              "signal": "RTS",
+              "af": 1
+            },
+            {
+              "pin": "PB12",
+              "signal": "CTS",
+              "af": 1
+            },
+            {
+              "pin": "PB3",
+              "signal": "TX",
+              "af": 1
+            },
+            {
+              "pin": "PB4",
+              "signal": "TX",
+              "af": 1
+            },
+            {
+              "pin": "PB5",
+              "signal": "RX",
+              "af": 1
+            },
+            {
+              "pin": "PB6",
+              "signal": "TX",
+              "af": 1
+            },
+            {
+              "pin": "PB7",
+              "signal": "RX",
+              "af": 1
+            },
+            {
+              "pin": "PB8",
+              "signal": "RX",
+              "af": 1
+            },
+            {
+              "pin": "PB9",
+              "signal": "CTS",
+              "af": 1
+            }
+          ],
+          "interrupts": [
+            {
+              "signal": "GLOBAL",
+              "interrupt": "LPUART1"
+            }
+          ],
+          "dma_channels": [
+            {
+              "signal": "RX",
+              "dmamux": "DMAMUX1",
+              "request": 21
+            },
+            {
+              "signal": "TX",
+              "dmamux": "DMAMUX1",
+              "request": 22
+            }
+          ]
+        },
+        {
+          "name": "PWR",
+          "address": 1213202432,
+          "pins": [
+            {
+              "pin": "PA0",
+              "signal": "WKUP12"
+            },
+            {
+              "pin": "PA1",
+              "signal": "WKUP13"
+            },
+            {
+              "pin": "PA10",
+              "signal": "WKUP10"
+            },
+            {
+              "pin": "PA11",
+              "signal": "WKUP11"
+            },
+            {
+              "pin": "PA2",
+              "signal": "WKUP14"
+            },
+            {
+              "pin": "PA3",
+              "signal": "WKUP15"
+            },
+            {
+              "pin": "PA7",
+              "signal": "WKUP7"
+            },
+            {
+              "pin": "PA8",
+              "signal": "WKUP8"
+            },
+            {
+              "pin": "PA9",
+              "signal": "WKUP9"
+            },
+            {
+              "pin": "PB0",
+              "signal": "WKUP0"
+            },
+            {
+              "pin": "PB1",
+              "signal": "WKUP1"
+            },
+            {
+              "pin": "PB14",
+              "signal": "PVD_IN"
+            },
+            {
+              "pin": "PB2",
+              "signal": "WKUP2"
+            },
+            {
+              "pin": "PB3",
+              "signal": "WKUP3"
+            },
+            {
+              "pin": "PB4",
+              "signal": "WKUP4"
+            },
+            {
+              "pin": "PB5",
+              "signal": "WKUP5"
+            },
+            {
+              "pin": "PB6",
+              "signal": "WKUP6"
+            },
+            {
+              "pin": "PB7",
+              "signal": "WKUP7"
+            }
+          ]
+        },
+        {
+          "name": "RCC",
+          "address": 1212153856,
+          "registers": {
+            "kind": "rcc",
+            "version": "wl3",
+            "block": "RCC"
+          },
+          "pins": [
+            {
+              "pin": "PA11",
+              "signal": "MCO",
+              "af": 0
+            },
+            {
+              "pin": "PA4",
+              "signal": "LCO",
+              "af": 0
+            },
+            {
+              "pin": "PA5",
+              "signal": "MCO",
+              "af": 0
+            },
+            {
+              "pin": "PB12",
+              "signal": "LCO",
+              "af": 2
+            },
+            {
+              "pin": "PB12",
+              "signal": "OSC32_OUT"
+            },
+            {
+              "pin": "PB13",
+              "signal": "OSC32_IN"
+            },
+            {
+              "pin": "PB14",
+              "signal": "MCO",
+              "af": 3
+            }
+          ],
+          "interrupts": [
+            {
+              "signal": "GLOBAL",
+              "interrupt": "RCC"
+            }
+          ]
+        },
+        {
+          "name": "RNG",
+          "address": 1214251008,
+          "registers": {
+            "kind": "rng",
+            "version": "wb0",
+            "block": "RNG"
+          },
+          "rcc": {
+            "bus_clock": "HCLK1",
+            "kernel_clock": "HCLK1",
+            "enable": {
+              "register": "AHBENR",
+              "field": "RNGEN"
+            },
+            "reset": {
+              "register": "AHBRSTR",
+              "field": "RNGRST"
+            },
+            "sleep_enable": {
+              "register": "AHBSMENR",
+              "field": "RNGSMEN"
+            }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "Sleep"
+          }
+        },
+        {
+          "name": "RTC",
+          "address": 1073758208,
+          "rcc": {
+            "bus_clock": "PCLK0",
+            "kernel_clock": "PCLK0",
+            "enable": {
+              "register": "APB0ENR",
+              "field": "RTCEN"
+            },
+            "reset": {
+              "register": "APB0RSTR",
+              "field": "RTCRST"
+            },
+            "sleep_enable": {
+              "register": "APB0SMENR",
+              "field": "RTCSMEN"
+            }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "Sleep"
+          },
+          "pins": [
+            {
+              "pin": "PA8",
+              "signal": "OUT"
+            },
+            {
+              "pin": "PA8",
+              "signal": "TAMP1",
+              "af": 0
+            },
+            {
+              "pin": "PA8",
+              "signal": "TS",
+              "af": 0
+            },
+            {
+              "pin": "PA9",
+              "signal": "OUT"
+            }
+          ],
+          "interrupts": [
+            {
+              "signal": "ALARM",
+              "interrupt": "RTC"
+            },
+            {
+              "signal": "SSRU",
+              "interrupt": "RTC"
+            },
+            {
+              "signal": "STAMP",
+              "interrupt": "RTC"
+            },
+            {
+              "signal": "TAMP",
+              "interrupt": "RTC"
+            },
+            {
+              "signal": "TIMESTAMP",
+              "interrupt": "RTC"
+            },
+            {
+              "signal": "WKUP",
+              "interrupt": "RTC"
+            }
+          ]
+        },
+        {
+          "name": "SPI1",
+          "address": 1090527232,
+          "registers": {
+            "kind": "spi",
+            "version": "v3_i2s",
+            "block": "SPI"
+          },
+          "rcc": {
+            "bus_clock": "PCLK1",
+            "kernel_clock": "PCLK1",
+            "enable": {
+              "register": "APB1ENR",
+              "field": "SPI1EN"
+            },
+            "reset": {
+              "register": "APB1RSTR",
+              "field": "SPI1RST"
+            },
+            "sleep_enable": {
+              "register": "APB1SMENR",
+              "field": "SPI1SMEN"
+            }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "Sleep"
+          },
+          "pins": [
+            {
+              "pin": "PA12",
+              "signal": "NSS",
+              "af": 3
+            },
+            {
+              "pin": "PA13",
+              "signal": "SCK",
+              "af": 3
+            },
+            {
+              "pin": "PA14",
+              "signal": "MISO",
+              "af": 3
+            },
+            {
+              "pin": "PA15",
+              "signal": "MOSI",
+              "af": 3
+            },
+            {
+              "pin": "PB0",
+              "signal": "NSS",
+              "af": 3
+            },
+            {
+              "pin": "PB1",
+              "signal": "SCK",
+              "af": 3
+            },
+            {
+              "pin": "PB10",
+              "signal": "NSS",
+              "af": 3
+            },
+            {
+              "pin": "PB11",
+              "signal": "SCK",
+              "af": 3
+            },
+            {
+              "pin": "PB2",
+              "signal": "MISO",
+              "af": 3
+            },
+            {
+              "pin": "PB3",
+              "signal": "MOSI",
+              "af": 3
+            },
+            {
+              "pin": "PB8",
+              "signal": "MISO",
+              "af": 3
+            },
+            {
+              "pin": "PB9",
+              "signal": "MOSI",
+              "af": 3
+            }
+          ],
+          "interrupts": [
+            {
+              "signal": "GLOBAL",
+              "interrupt": "SPI1"
+            }
+          ],
+          "dma_channels": [
+            {
+              "signal": "RX",
+              "dmamux": "DMAMUX1",
+              "request": 7
+            },
+            {
+              "signal": "TX",
+              "dmamux": "DMAMUX1",
+              "request": 8
+            }
+          ]
+        },
+        {
+          "name": "SPI3",
+          "address": 1090547712,
+          "registers": {
+            "kind": "spi",
+            "version": "v3_i2s",
+            "block": "SPI"
+          },
+          "rcc": {
+            "bus_clock": "PCLK1",
+            "kernel_clock": "PCLK1",
+            "enable": {
+              "register": "APB1ENR",
+              "field": "SPI3EN"
+            },
+            "reset": {
+              "register": "APB1RSTR",
+              "field": "SPI3RST"
+            },
+            "sleep_enable": {
+              "register": "APB1SMENR",
+              "field": "SPI3SMEN"
+            }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "Sleep"
+          },
+          "pins": [
+            {
+              "pin": "PA11",
+              "signal": "MOSI",
+              "af": 3
+            },
+            {
+              "pin": "PA3",
+              "signal": "SCK",
+              "af": 3
+            },
+            {
+              "pin": "PA8",
+              "signal": "MISO",
+              "af": 3
+            },
+            {
+              "pin": "PA9",
+              "signal": "NSS",
+              "af": 3
+            },
+            {
+              "pin": "PB4",
+              "signal": "MISO",
+              "af": 3
+            },
+            {
+              "pin": "PB5",
+              "signal": "NSS",
+              "af": 3
+            },
+            {
+              "pin": "PB6",
+              "signal": "SCK",
+              "af": 3
+            },
+            {
+              "pin": "PB7",
+              "signal": "MOSI",
+              "af": 3
+            }
+          ],
+          "interrupts": [
+            {
+              "signal": "GLOBAL",
+              "interrupt": "SPI3"
+            }
+          ]
+        },
+        {
+          "name": "SYSCFG",
+          "address": 1073741824,
+          "rcc": {
+            "bus_clock": "PCLK0",
+            "kernel_clock": "PCLK0",
+            "enable": {
+              "register": "APB0ENR",
+              "field": "SYSCFGEN"
+            },
+            "reset": {
+              "register": "APB0RSTR",
+              "field": "SYSCFGRST"
+            },
+            "sleep_enable": {
+              "register": "APB0SMENR",
+              "field": "SYSCFGSMEN"
+            }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "Sleep"
+          }
+        },
+        {
+          "name": "TIM16",
+          "address": 1073762304,
+          "registers": {
+            "kind": "timer",
+            "version": "v3",
+            "block": "TIM_1CH_CMP"
+          },
+          "rcc": {
+            "bus_clock": "PCLK0",
+            "kernel_clock": "PCLK0_TIM",
+            "enable": {
+              "register": "APB0ENR",
+              "field": "TIM16EN"
+            },
+            "reset": {
+              "register": "APB0RSTR",
+              "field": "TIM16RST"
+            },
+            "sleep_enable": {
+              "register": "APB0SMENR",
+              "field": "TIM16SMEN"
+            }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "Sleep"
+          },
+          "pins": [
+            {
+              "pin": "PA1",
+              "signal": "BRK",
+              "af": 2
+            },
+            {
+              "pin": "PA2",
+              "signal": "CH1",
+              "af": 2
+            },
+            {
+              "pin": "PA3",
+              "signal": "CH1N",
+              "af": 2
+            },
+            {
+              "pin": "PB0",
+              "signal": "CH1",
+              "af": 2
+            },
+            {
+              "pin": "PB1",
+              "signal": "CH1N",
+              "af": 2
+            },
+            {
+              "pin": "PB2",
+              "signal": "BRK",
+              "af": 2
+            }
+          ],
+          "interrupts": [
+            {
+              "signal": "BRK",
+              "interrupt": "TIM16"
+            },
+            {
+              "signal": "CC",
+              "interrupt": "TIM16"
+            },
+            {
+              "signal": "COM",
+              "interrupt": "TIM16"
+            },
+            {
+              "signal": "DIR",
+              "interrupt": "TIM16"
+            },
+            {
+              "signal": "ER",
+              "interrupt": "TIM16"
+            },
+            {
+              "signal": "IDX",
+              "interrupt": "TIM16"
+            },
+            {
+              "signal": "TRG",
+              "interrupt": "TIM16"
+            },
+            {
+              "signal": "UP",
+              "interrupt": "TIM16"
+            }
+          ],
+          "dma_channels": [
+            {
+              "signal": "CH1",
+              "dmamux": "DMAMUX1",
+              "request": 35
+            },
+            {
+              "signal": "UP",
+              "dmamux": "DMAMUX1",
+              "request": 36
+            }
+          ],
+          "triggers": [
+            {
+              "signal": "TIMX_TI1_IN1",
+              "source": "LSI"
+            },
+            {
+              "signal": "TIMX_TI1_IN2",
+              "source": "LSE"
+            },
+            {
+              "signal": "TIMX_TI1_IN3",
+              "source": "RTC_WAKEUP"
+            }
+          ]
+        },
+        {
+          "name": "TIM2",
+          "address": 1073750016,
+          "registers": {
+            "kind": "timer",
+            "version": "v3",
+            "block": "TIM_GP16"
+          },
+          "rcc": {
+            "bus_clock": "PCLK0",
+            "kernel_clock": "PCLK0_TIM",
+            "enable": {
+              "register": "APB0ENR",
+              "field": "TIM2EN"
+            },
+            "reset": {
+              "register": "APB0RSTR",
+              "field": "TIM2RST"
+            },
+            "sleep_enable": {
+              "register": "APB0SMENR",
+              "field": "TIM2SMEN"
+            }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "Sleep"
+          },
+          "pins": [
+            {
+              "pin": "PA0",
+              "signal": "CH3",
+              "af": 4
+            },
+            {
+              "pin": "PA1",
+              "signal": "CH4",
+              "af": 4
+            },
+            {
+              "pin": "PA12",
+              "signal": "CH1",
+              "af": 4
+            },
+            {
+              "pin": "PA13",
+              "signal": "ETR",
+              "af": 4
+            },
+            {
+              "pin": "PA2",
+              "signal": "CH1",
+              "af": 4
+            },
+            {
+              "pin": "PA3",
+              "signal": "CH2",
+              "af": 4
+            },
+            {
+              "pin": "PA4",
+              "signal": "CH1",
+              "af": 4
+            },
+            {
+              "pin": "PA5",
+              "signal": "CH2",
+              "af": 4
+            },
+            {
+              "pin": "PA6",
+              "signal": "CH1",
+              "af": 4
+            },
+            {
+              "pin": "PA7",
+              "signal": "CH2",
+              "af": 4
+            },
+            {
+              "pin": "PA8",
+              "signal": "CH3",
+              "af": 4
+            },
+            {
+              "pin": "PA9",
+              "signal": "CH4",
+              "af": 4
+            },
+            {
+              "pin": "PB10",
+              "signal": "CH2",
+              "af": 4
+            },
+            {
+              "pin": "PB11",
+              "signal": "CH1",
+              "af": 4
+            },
+            {
+              "pin": "PB12",
+              "signal": "CH3",
+              "af": 4
+            },
+            {
+              "pin": "PB13",
+              "signal": "CH4",
+              "af": 4
+            },
+            {
+              "pin": "PB14",
+              "signal": "ETR",
+              "af": 4
+            },
+            {
+              "pin": "PB3",
+              "signal": "CH4",
+              "af": 4
+            },
+            {
+              "pin": "PB6",
+              "signal": "CH3",
+              "af": 4
+            },
+            {
+              "pin": "PB7",
+              "signal": "ETR",
+              "af": 4
+            },
+            {
+              "pin": "PB8",
+              "signal": "CH4",
+              "af": 4
+            }
+          ],
+          "interrupts": [
+            {
+              "signal": "BRK",
+              "interrupt": "TIM2"
+            },
+            {
+              "signal": "CC",
+              "interrupt": "TIM2"
+            },
+            {
+              "signal": "COM",
+              "interrupt": "TIM2"
+            },
+            {
+              "signal": "DIR",
+              "interrupt": "TIM2"
+            },
+            {
+              "signal": "ER",
+              "interrupt": "TIM2"
+            },
+            {
+              "signal": "IDX",
+              "interrupt": "TIM2"
+            },
+            {
+              "signal": "TRG",
+              "interrupt": "TIM2"
+            },
+            {
+              "signal": "UP",
+              "interrupt": "TIM2"
+            }
+          ],
+          "dma_channels": [
+            {
+              "signal": "CH1",
+              "dmamux": "DMAMUX1",
+              "request": 30
+            },
+            {
+              "signal": "CH2",
+              "dmamux": "DMAMUX1",
+              "request": 31
+            },
+            {
+              "signal": "CH3",
+              "dmamux": "DMAMUX1",
+              "request": 32
+            },
+            {
+              "signal": "CH4",
+              "dmamux": "DMAMUX1",
+              "request": 33
+            },
+            {
+              "signal": "UP",
+              "dmamux": "DMAMUX1",
+              "request": 34
+            }
+          ]
+        },
+        {
+          "name": "USART1",
+          "address": 1090535424,
+          "registers": {
+            "kind": "usart",
+            "version": "v4",
+            "block": "USART"
+          },
+          "rcc": {
+            "bus_clock": "PCLK1",
+            "kernel_clock": "PCLK1",
+            "enable": {
+              "register": "APB1ENR",
+              "field": "USARTEN"
+            },
+            "reset": {
+              "register": "APB1RSTR",
+              "field": "USARTRST"
+            },
+            "sleep_enable": {
+              "register": "APB1SMENR",
+              "field": "USARTSMEN"
+            }
+          },
+          "power": {
+            "active_deepest_mode": "Sleep",
+            "idle_deepest_mode": "Sleep"
+          },
+          "pins": [
+            {
+              "pin": "PA0",
+              "signal": "CTS",
+              "af": 1
+            },
+            {
+              "pin": "PA1",
+              "signal": "TX",
+              "af": 1
+            },
+            {
+              "pin": "PA15",
+              "signal": "RX",
+              "af": 1
+            },
+            {
+              "pin": "PA2",
+              "signal": "CK",
+              "af": 1
+            },
+            {
+              "pin": "PA3",
+              "signal": "DE",
+              "af": 1
+            },
+            {
+              "pin": "PA3",
+              "signal": "RTS",
+              "af": 1
+            },
+            {
+              "pin": "PA6",
+              "signal": "CTS",
+              "af": 1
+            },
+            {
+              "pin": "PA8",
+              "signal": "RX",
+              "af": 1
+            },
+            {
+              "pin": "PA9",
+              "signal": "TX",
+              "af": 1
+            },
+            {
+              "pin": "PB0",
+              "signal": "RX",
+              "af": 0
+            },
+            {
+              "pin": "PB1",
+              "signal": "CK",
+              "af": 0
+            },
+            {
+              "pin": "PB11",
+              "signal": "DE",
+              "af": 1
+            },
+            {
+              "pin": "PB11",
+              "signal": "RTS",
+              "af": 1
+            },
+            {
+              "pin": "PB12",
+              "signal": "DE",
+              "af": 0
+            },
+            {
+              "pin": "PB12",
+              "signal": "RTS",
+              "af": 0
+            },
+            {
+              "pin": "PB14",
+              "signal": "RX",
+              "af": 1
+            },
+            {
+              "pin": "PB15",
+              "signal": "TX",
+              "af": 1
+            },
+            {
+              "pin": "PB2",
+              "signal": "DE",
+              "af": 0
+            },
+            {
+              "pin": "PB2",
+              "signal": "RTS",
+              "af": 0
+            },
+            {
+              "pin": "PB3",
+              "signal": "CTS",
+              "af": 0
+            },
+            {
+              "pin": "PB8",
+              "signal": "CK",
+              "af": 0
+            },
+            {
+              "pin": "PB9",
+              "signal": "TX",
+              "af": 0
+            }
+          ],
+          "interrupts": [
+            {
+              "signal": "GLOBAL",
+              "interrupt": "USART1"
+            }
+          ],
+          "dma_channels": [
+            {
+              "signal": "RX",
+              "dmamux": "DMAMUX1",
+              "request": 17
+            },
+            {
+              "signal": "TX",
+              "dmamux": "DMAMUX1",
+              "request": 18
+            }
+          ]
+        }
+      ],
+      "nvic_priority_bits": 2,
+      "interrupts": [
+        {
+          "name": "FLASH",
+          "number": 0
+        },
+        {
+          "name": "RCC",
+          "number": 1
+        },
+        {
+          "name": "PVD",
+          "number": 2
+        },
+        {
+          "name": "I2C1",
+          "number": 3
+        },
+        {
+          "name": "I2C2",
+          "number": 4
+        },
+        {
+          "name": "SPI1",
+          "number": 5
+        },
+        {
+          "name": "SPI3",
+          "number": 7
+        },
+        {
+          "name": "USART1",
+          "number": 8
+        },
+        {
+          "name": "LPUART1",
+          "number": 9
+        },
+        {
+          "name": "TIM2",
+          "number": 10
+        },
+        {
+          "name": "RTC",
+          "number": 11
+        },
+        {
+          "name": "ADC",
+          "number": 12
+        },
+        {
+          "name": "AES",
+          "number": 13
+        },
+        {
+          "name": "GPIOA",
+          "number": 15
+        },
+        {
+          "name": "GPIOB",
+          "number": 16
+        },
+        {
+          "name": "DMA",
+          "number": 17
+        },
+        {
+          "name": "LPAWUR",
+          "number": 18
+        },
+        {
+          "name": "COMP1",
+          "number": 19
+        },
+        {
+          "name": "MRSUBG_BUSY",
+          "number": 20
+        },
+        {
+          "name": "MRSUBG",
+          "number": 21
+        },
+        {
+          "name": "MRSUBG_TX_RX_SEQUENCE",
+          "number": 22
+        },
+        {
+          "name": "MRSUBG_TIMER_CPU_WKUP",
+          "number": 23
+        },
+        {
+          "name": "MRSUBG_WKUP",
+          "number": 24
+        },
+        {
+          "name": "DAC",
+          "number": 25
+        },
+        {
+          "name": "TIM16",
+          "number": 26
+        },
+        {
+          "name": "LCD",
+          "number": 27
+        },
+        {
+          "name": "LCSC",
+          "number": 28
+        },
+        {
+          "name": "LCSC_LC_ACTIVITY",
+          "number": 29
+        }
+      ],
+      "dma_channels": [
+        {
+          "name": "DMA1_CH1",
+          "dma": "DMA1",
+          "channel": 0,
+          "dmamux": "DMAMUX1",
+          "dmamux_channel": 0
+        },
+        {
+          "name": "DMA1_CH2",
+          "dma": "DMA1",
+          "channel": 1,
+          "dmamux": "DMAMUX1",
+          "dmamux_channel": 1
+        },
+        {
+          "name": "DMA1_CH3",
+          "dma": "DMA1",
+          "channel": 2,
+          "dmamux": "DMAMUX1",
+          "dmamux_channel": 2
+        },
+        {
+          "name": "DMA1_CH4",
+          "dma": "DMA1",
+          "channel": 3,
+          "dmamux": "DMAMUX1",
+          "dmamux_channel": 3
+        },
+        {
+          "name": "DMA1_CH5",
+          "dma": "DMA1",
+          "channel": 4,
+          "dmamux": "DMAMUX1",
+          "dmamux_channel": 4
+        },
+        {
+          "name": "DMA1_CH6",
+          "dma": "DMA1",
+          "channel": 5,
+          "dmamux": "DMAMUX1",
+          "dmamux_channel": 5
+        },
+        {
+          "name": "DMA1_CH7",
+          "dma": "DMA1",
+          "channel": 6,
+          "dmamux": "DMAMUX1",
+          "dmamux_channel": 6
+        },
+        {
+          "name": "DMA1_CH8",
+          "dma": "DMA1",
+          "channel": 7,
+          "dmamux": "DMAMUX1",
+          "dmamux_channel": 7
+        }
+      ],
+      "pins": [
+        {
+          "name": "PA0"
+        },
+        {
+          "name": "PA1"
+        },
+        {
+          "name": "PA2"
+        },
+        {
+          "name": "PA3"
+        },
+        {
+          "name": "PA4"
+        },
+        {
+          "name": "PA5"
+        },
+        {
+          "name": "PA6"
+        },
+        {
+          "name": "PA7"
+        },
+        {
+          "name": "PA8"
+        },
+        {
+          "name": "PA9"
+        },
+        {
+          "name": "PA10"
+        },
+        {
+          "name": "PA11"
+        },
+        {
+          "name": "PA12"
+        },
+        {
+          "name": "PA13"
+        },
+        {
+          "name": "PA14"
+        },
+        {
+          "name": "PA15"
+        },
+        {
+          "name": "PB0"
+        },
+        {
+          "name": "PB1"
+        },
+        {
+          "name": "PB2"
+        },
+        {
+          "name": "PB3"
+        },
+        {
+          "name": "PB4"
+        },
+        {
+          "name": "PB5"
+        },
+        {
+          "name": "PB6"
+        },
+        {
+          "name": "PB7"
+        },
+        {
+          "name": "PB8"
+        },
+        {
+          "name": "PB9"
+        },
+        {
+          "name": "PB10"
+        },
+        {
+          "name": "PB11"
+        },
+        {
+          "name": "PB12"
+        },
+        {
+          "name": "PB13"
+        },
+        {
+          "name": "PB14"
+        },
+        {
+          "name": "PB15"
+        }
+      ]
+    }
+  ],
+  "power": {
+    "modes": [
+      "Sleep",
+      "Deepstop"
+    ]
+  }
+}

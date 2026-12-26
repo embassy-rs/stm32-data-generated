@@ -1438,188 +1438,192 @@
               "request": 5
             }
           ],
-          "triggers": [
-            {
-              "signal": "ADC_EXT_TRG0",
-              "source": "TIM1_CC1"
-            },
-            {
-              "signal": "ADC_EXT_TRG1",
-              "source": "TIM1_CC2"
-            },
-            {
-              "signal": "ADC_EXT_TRG2",
-              "source": "TIM1_CC3"
-            },
-            {
-              "signal": "ADC_EXT_TRG3",
-              "source": "TIM2_CC2"
-            },
-            {
-              "signal": "ADC_EXT_TRG4",
-              "source": "TIM3_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG5",
-              "source": "TIM4_CC4"
-            },
-            {
-              "signal": "ADC_EXT_TRG6",
-              "source": "EXTI11_TRG"
-            },
-            {
-              "signal": "ADC_EXT_TRG7",
-              "source": "TIM8_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG8",
-              "source": "TIM8_TRGO2"
-            },
-            {
-              "signal": "ADC_EXT_TRG9",
-              "source": "TIM1_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG10",
-              "source": "TIM1_TRGO2"
-            },
-            {
-              "signal": "ADC_EXT_TRG11",
-              "source": "TIM2_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG12",
-              "source": "TIM4_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG13",
-              "source": "TIM6_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG14",
-              "source": "TIM15_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG15",
-              "source": "TIM3_CC4"
-            },
-            {
-              "signal": "ADC_EXT_TRG16",
-              "source": "TIM20_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG17",
-              "source": "TIM20_TRGO2"
-            },
-            {
-              "signal": "ADC_EXT_TRG18",
-              "source": "TIM20_CC1"
-            },
-            {
-              "signal": "ADC_EXT_TRG19",
-              "source": "TIM20_CC2"
-            },
-            {
-              "signal": "ADC_EXT_TRG20",
-              "source": "TIM20_CC3"
-            },
-            {
-              "signal": "ADC_EXT_TRG29",
-              "source": "LPTIMOUT"
-            },
-            {
-              "signal": "ADC_EXT_TRG30",
-              "source": "TIM7_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG0",
-              "source": "TIM1_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG1",
-              "source": "TIM1_CC4"
-            },
-            {
-              "signal": "ADC_JEXT_TRG2",
-              "source": "TIM2_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG3",
-              "source": "TIM2_CC1"
-            },
-            {
-              "signal": "ADC_JEXT_TRG4",
-              "source": "TIM3_CC4"
-            },
-            {
-              "signal": "ADC_JEXT_TRG5",
-              "source": "TIM4_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG6",
-              "source": "EXTI15_TRG"
-            },
-            {
-              "signal": "ADC_JEXT_TRG7",
-              "source": "TIM8_CC4"
-            },
-            {
-              "signal": "ADC_JEXT_TRG8",
-              "source": "TIM1_TRGO2"
-            },
-            {
-              "signal": "ADC_JEXT_TRG9",
-              "source": "TIM8_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG10",
-              "source": "TIM8_TRGO2"
-            },
-            {
-              "signal": "ADC_JEXT_TRG11",
-              "source": "TIM3_CC3"
-            },
-            {
-              "signal": "ADC_JEXT_TRG12",
-              "source": "TIM3_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG13",
-              "source": "TIM3_CC1"
-            },
-            {
-              "signal": "ADC_JEXT_TRG14",
-              "source": "TIM6_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG15",
-              "source": "TIM15_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG16",
-              "source": "TIM20_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG17",
-              "source": "TIM20_TRGO2"
-            },
-            {
-              "signal": "ADC_JEXT_TRG18",
-              "source": "TIM20_CC4"
-            },
-            {
-              "signal": "ADC_JEXT_TRG27",
-              "source": "TIM16_CC1"
-            },
-            {
-              "signal": "ADC_JEXT_TRG29",
-              "source": "LPTIMOUT"
-            },
-            {
-              "signal": "ADC_JEXT_TRG30",
-              "source": "TIM7_TRGO"
-            }
-          ]
+          "triggers": {
+            "EXT_TRG": [
+              {
+                "value": 0,
+                "source": "TIM1_CC1"
+              },
+              {
+                "value": 1,
+                "source": "TIM1_CC2"
+              },
+              {
+                "value": 2,
+                "source": "TIM1_CC3"
+              },
+              {
+                "value": 3,
+                "source": "TIM2_CC2"
+              },
+              {
+                "value": 4,
+                "source": "TIM3_TRGO"
+              },
+              {
+                "value": 5,
+                "source": "TIM4_CC4"
+              },
+              {
+                "value": 6,
+                "source": "EXTI11_TRG"
+              },
+              {
+                "value": 7,
+                "source": "TIM8_TRGO"
+              },
+              {
+                "value": 8,
+                "source": "TIM8_TRGO2"
+              },
+              {
+                "value": 9,
+                "source": "TIM1_TRGO"
+              },
+              {
+                "value": 10,
+                "source": "TIM1_TRGO2"
+              },
+              {
+                "value": 11,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 12,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 13,
+                "source": "TIM6_TRGO"
+              },
+              {
+                "value": 14,
+                "source": "TIM15_TRGO"
+              },
+              {
+                "value": 15,
+                "source": "TIM3_CC4"
+              },
+              {
+                "value": 16,
+                "source": "TIM20_TRGO"
+              },
+              {
+                "value": 17,
+                "source": "TIM20_TRGO2"
+              },
+              {
+                "value": 18,
+                "source": "TIM20_CC1"
+              },
+              {
+                "value": 19,
+                "source": "TIM20_CC2"
+              },
+              {
+                "value": 20,
+                "source": "TIM20_CC3"
+              },
+              {
+                "value": 29,
+                "source": "LPTIMOUT"
+              },
+              {
+                "value": 30,
+                "source": "TIM7_TRGO"
+              }
+            ],
+            "JEXT_TRG": [
+              {
+                "value": 0,
+                "source": "TIM1_TRGO"
+              },
+              {
+                "value": 1,
+                "source": "TIM1_CC4"
+              },
+              {
+                "value": 2,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 3,
+                "source": "TIM2_CC1"
+              },
+              {
+                "value": 4,
+                "source": "TIM3_CC4"
+              },
+              {
+                "value": 5,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 6,
+                "source": "EXTI15_TRG"
+              },
+              {
+                "value": 7,
+                "source": "TIM8_CC4"
+              },
+              {
+                "value": 8,
+                "source": "TIM1_TRGO2"
+              },
+              {
+                "value": 9,
+                "source": "TIM8_TRGO"
+              },
+              {
+                "value": 10,
+                "source": "TIM8_TRGO2"
+              },
+              {
+                "value": 11,
+                "source": "TIM3_CC3"
+              },
+              {
+                "value": 12,
+                "source": "TIM3_TRGO"
+              },
+              {
+                "value": 13,
+                "source": "TIM3_CC1"
+              },
+              {
+                "value": 14,
+                "source": "TIM6_TRGO"
+              },
+              {
+                "value": 15,
+                "source": "TIM15_TRGO"
+              },
+              {
+                "value": 16,
+                "source": "TIM20_TRGO"
+              },
+              {
+                "value": 17,
+                "source": "TIM20_TRGO2"
+              },
+              {
+                "value": 18,
+                "source": "TIM20_CC4"
+              },
+              {
+                "value": 27,
+                "source": "TIM16_CC1"
+              },
+              {
+                "value": 29,
+                "source": "LPTIMOUT"
+              },
+              {
+                "value": 30,
+                "source": "TIM7_TRGO"
+              }
+            ]
+          }
         },
         {
           "name": "ADC12_COMMON",
@@ -1796,188 +1800,192 @@
               "request": 36
             }
           ],
-          "triggers": [
-            {
-              "signal": "ADC_EXT_TRG0",
-              "source": "TIM1_CC1"
-            },
-            {
-              "signal": "ADC_EXT_TRG1",
-              "source": "TIM1_CC2"
-            },
-            {
-              "signal": "ADC_EXT_TRG2",
-              "source": "TIM1_CC3"
-            },
-            {
-              "signal": "ADC_EXT_TRG3",
-              "source": "TIM2_CC2"
-            },
-            {
-              "signal": "ADC_EXT_TRG4",
-              "source": "TIM3_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG5",
-              "source": "TIM4_CC4"
-            },
-            {
-              "signal": "ADC_EXT_TRG6",
-              "source": "EXTI11_TRG"
-            },
-            {
-              "signal": "ADC_EXT_TRG7",
-              "source": "TIM8_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG8",
-              "source": "TIM8_TRGO2"
-            },
-            {
-              "signal": "ADC_EXT_TRG9",
-              "source": "TIM1_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG10",
-              "source": "TIM1_TRGO2"
-            },
-            {
-              "signal": "ADC_EXT_TRG11",
-              "source": "TIM2_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG12",
-              "source": "TIM4_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG13",
-              "source": "TIM6_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG14",
-              "source": "TIM15_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG15",
-              "source": "TIM3_CC4"
-            },
-            {
-              "signal": "ADC_EXT_TRG16",
-              "source": "TIM20_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG17",
-              "source": "TIM20_TRGO2"
-            },
-            {
-              "signal": "ADC_EXT_TRG18",
-              "source": "TIM20_CC1"
-            },
-            {
-              "signal": "ADC_EXT_TRG19",
-              "source": "TIM20_CC2"
-            },
-            {
-              "signal": "ADC_EXT_TRG20",
-              "source": "TIM20_CC3"
-            },
-            {
-              "signal": "ADC_EXT_TRG29",
-              "source": "LPTIMOUT"
-            },
-            {
-              "signal": "ADC_EXT_TRG30",
-              "source": "TIM7_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG0",
-              "source": "TIM1_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG1",
-              "source": "TIM1_CC4"
-            },
-            {
-              "signal": "ADC_JEXT_TRG2",
-              "source": "TIM2_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG3",
-              "source": "TIM2_CC1"
-            },
-            {
-              "signal": "ADC_JEXT_TRG4",
-              "source": "TIM3_CC4"
-            },
-            {
-              "signal": "ADC_JEXT_TRG5",
-              "source": "TIM4_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG6",
-              "source": "EXTI15_TRG"
-            },
-            {
-              "signal": "ADC_JEXT_TRG7",
-              "source": "TIM8_CC4"
-            },
-            {
-              "signal": "ADC_JEXT_TRG8",
-              "source": "TIM1_TRGO2"
-            },
-            {
-              "signal": "ADC_JEXT_TRG9",
-              "source": "TIM8_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG10",
-              "source": "TIM8_TRGO2"
-            },
-            {
-              "signal": "ADC_JEXT_TRG11",
-              "source": "TIM3_CC3"
-            },
-            {
-              "signal": "ADC_JEXT_TRG12",
-              "source": "TIM3_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG13",
-              "source": "TIM3_CC1"
-            },
-            {
-              "signal": "ADC_JEXT_TRG14",
-              "source": "TIM6_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG15",
-              "source": "TIM15_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG16",
-              "source": "TIM20_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG17",
-              "source": "TIM20_TRGO2"
-            },
-            {
-              "signal": "ADC_JEXT_TRG18",
-              "source": "TIM20_CC4"
-            },
-            {
-              "signal": "ADC_JEXT_TRG27",
-              "source": "TIM16_CC1"
-            },
-            {
-              "signal": "ADC_JEXT_TRG29",
-              "source": "LPTIMOUT"
-            },
-            {
-              "signal": "ADC_JEXT_TRG30",
-              "source": "TIM7_TRGO"
-            }
-          ]
+          "triggers": {
+            "EXT_TRG": [
+              {
+                "value": 0,
+                "source": "TIM1_CC1"
+              },
+              {
+                "value": 1,
+                "source": "TIM1_CC2"
+              },
+              {
+                "value": 2,
+                "source": "TIM1_CC3"
+              },
+              {
+                "value": 3,
+                "source": "TIM2_CC2"
+              },
+              {
+                "value": 4,
+                "source": "TIM3_TRGO"
+              },
+              {
+                "value": 5,
+                "source": "TIM4_CC4"
+              },
+              {
+                "value": 6,
+                "source": "EXTI11_TRG"
+              },
+              {
+                "value": 7,
+                "source": "TIM8_TRGO"
+              },
+              {
+                "value": 8,
+                "source": "TIM8_TRGO2"
+              },
+              {
+                "value": 9,
+                "source": "TIM1_TRGO"
+              },
+              {
+                "value": 10,
+                "source": "TIM1_TRGO2"
+              },
+              {
+                "value": 11,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 12,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 13,
+                "source": "TIM6_TRGO"
+              },
+              {
+                "value": 14,
+                "source": "TIM15_TRGO"
+              },
+              {
+                "value": 15,
+                "source": "TIM3_CC4"
+              },
+              {
+                "value": 16,
+                "source": "TIM20_TRGO"
+              },
+              {
+                "value": 17,
+                "source": "TIM20_TRGO2"
+              },
+              {
+                "value": 18,
+                "source": "TIM20_CC1"
+              },
+              {
+                "value": 19,
+                "source": "TIM20_CC2"
+              },
+              {
+                "value": 20,
+                "source": "TIM20_CC3"
+              },
+              {
+                "value": 29,
+                "source": "LPTIMOUT"
+              },
+              {
+                "value": 30,
+                "source": "TIM7_TRGO"
+              }
+            ],
+            "JEXT_TRG": [
+              {
+                "value": 0,
+                "source": "TIM1_TRGO"
+              },
+              {
+                "value": 1,
+                "source": "TIM1_CC4"
+              },
+              {
+                "value": 2,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 3,
+                "source": "TIM2_CC1"
+              },
+              {
+                "value": 4,
+                "source": "TIM3_CC4"
+              },
+              {
+                "value": 5,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 6,
+                "source": "EXTI15_TRG"
+              },
+              {
+                "value": 7,
+                "source": "TIM8_CC4"
+              },
+              {
+                "value": 8,
+                "source": "TIM1_TRGO2"
+              },
+              {
+                "value": 9,
+                "source": "TIM8_TRGO"
+              },
+              {
+                "value": 10,
+                "source": "TIM8_TRGO2"
+              },
+              {
+                "value": 11,
+                "source": "TIM3_CC3"
+              },
+              {
+                "value": 12,
+                "source": "TIM3_TRGO"
+              },
+              {
+                "value": 13,
+                "source": "TIM3_CC1"
+              },
+              {
+                "value": 14,
+                "source": "TIM6_TRGO"
+              },
+              {
+                "value": 15,
+                "source": "TIM15_TRGO"
+              },
+              {
+                "value": 16,
+                "source": "TIM20_TRGO"
+              },
+              {
+                "value": 17,
+                "source": "TIM20_TRGO2"
+              },
+              {
+                "value": 18,
+                "source": "TIM20_CC4"
+              },
+              {
+                "value": 27,
+                "source": "TIM16_CC1"
+              },
+              {
+                "value": 29,
+                "source": "LPTIMOUT"
+              },
+              {
+                "value": 30,
+                "source": "TIM7_TRGO"
+              }
+            ]
+          }
         },
         {
           "name": "ADC3",
@@ -2105,176 +2113,180 @@
               "request": 37
             }
           ],
-          "triggers": [
-            {
-              "signal": "ADC_EXT_TRG0",
-              "source": "TIM3_CC1"
-            },
-            {
-              "signal": "ADC_EXT_TRG1",
-              "source": "TIM2_CC3"
-            },
-            {
-              "signal": "ADC_EXT_TRG2",
-              "source": "TIM1_CC3"
-            },
-            {
-              "signal": "ADC_EXT_TRG3",
-              "source": "TIM8_CC1"
-            },
-            {
-              "signal": "ADC_EXT_TRG4",
-              "source": "TIM3_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG5",
-              "source": "EXTI2_TRG"
-            },
-            {
-              "signal": "ADC_EXT_TRG6",
-              "source": "TIM4_CC1"
-            },
-            {
-              "signal": "ADC_EXT_TRG7",
-              "source": "TIM8_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG8",
-              "source": "TIM8_TRGO2"
-            },
-            {
-              "signal": "ADC_EXT_TRG9",
-              "source": "TIM1_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG10",
-              "source": "TIM1_TRGO2"
-            },
-            {
-              "signal": "ADC_EXT_TRG11",
-              "source": "TIM2_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG12",
-              "source": "TIM4_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG13",
-              "source": "TIM6_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG14",
-              "source": "TIM15_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG15",
-              "source": "TIM2_CC1"
-            },
-            {
-              "signal": "ADC_EXT_TRG16",
-              "source": "TIM20_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG17",
-              "source": "TIM20_TRGO2"
-            },
-            {
-              "signal": "ADC_EXT_TRG18",
-              "source": "TIM20_CC1"
-            },
-            {
-              "signal": "ADC_EXT_TRG29",
-              "source": "LPTIMOUT"
-            },
-            {
-              "signal": "ADC_EXT_TRG30",
-              "source": "TIM7_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG0",
-              "source": "TIM1_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG1",
-              "source": "TIM1_CC4"
-            },
-            {
-              "signal": "ADC_JEXT_TRG2",
-              "source": "TIM2_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG3",
-              "source": "TIM8_CC2"
-            },
-            {
-              "signal": "ADC_JEXT_TRG4",
-              "source": "TIM4_CC3"
-            },
-            {
-              "signal": "ADC_JEXT_TRG5",
-              "source": "TIM4_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG6",
-              "source": "TIM4_CC4"
-            },
-            {
-              "signal": "ADC_JEXT_TRG7",
-              "source": "TIM8_CC4"
-            },
-            {
-              "signal": "ADC_JEXT_TRG8",
-              "source": "TIM1_TRGO2"
-            },
-            {
-              "signal": "ADC_JEXT_TRG9",
-              "source": "TIM8_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG10",
-              "source": "TIM8_TRGO2"
-            },
-            {
-              "signal": "ADC_JEXT_TRG11",
-              "source": "TIM1_CC3"
-            },
-            {
-              "signal": "ADC_JEXT_TRG12",
-              "source": "TIM3_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG13",
-              "source": "EXTI3_TRG"
-            },
-            {
-              "signal": "ADC_JEXT_TRG14",
-              "source": "TIM6_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG15",
-              "source": "TIM15_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG16",
-              "source": "TIM20_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG17",
-              "source": "TIM20_TRGO2"
-            },
-            {
-              "signal": "ADC_JEXT_TRG18",
-              "source": "TIM20_CC2"
-            },
-            {
-              "signal": "ADC_JEXT_TRG29",
-              "source": "LPTIMOUT"
-            },
-            {
-              "signal": "ADC_JEXT_TRG30",
-              "source": "TIM7_TRGO"
-            }
-          ]
+          "triggers": {
+            "EXT_TRG": [
+              {
+                "value": 0,
+                "source": "TIM3_CC1"
+              },
+              {
+                "value": 1,
+                "source": "TIM2_CC3"
+              },
+              {
+                "value": 2,
+                "source": "TIM1_CC3"
+              },
+              {
+                "value": 3,
+                "source": "TIM8_CC1"
+              },
+              {
+                "value": 4,
+                "source": "TIM3_TRGO"
+              },
+              {
+                "value": 5,
+                "source": "EXTI2_TRG"
+              },
+              {
+                "value": 6,
+                "source": "TIM4_CC1"
+              },
+              {
+                "value": 7,
+                "source": "TIM8_TRGO"
+              },
+              {
+                "value": 8,
+                "source": "TIM8_TRGO2"
+              },
+              {
+                "value": 9,
+                "source": "TIM1_TRGO"
+              },
+              {
+                "value": 10,
+                "source": "TIM1_TRGO2"
+              },
+              {
+                "value": 11,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 12,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 13,
+                "source": "TIM6_TRGO"
+              },
+              {
+                "value": 14,
+                "source": "TIM15_TRGO"
+              },
+              {
+                "value": 15,
+                "source": "TIM2_CC1"
+              },
+              {
+                "value": 16,
+                "source": "TIM20_TRGO"
+              },
+              {
+                "value": 17,
+                "source": "TIM20_TRGO2"
+              },
+              {
+                "value": 18,
+                "source": "TIM20_CC1"
+              },
+              {
+                "value": 29,
+                "source": "LPTIMOUT"
+              },
+              {
+                "value": 30,
+                "source": "TIM7_TRGO"
+              }
+            ],
+            "JEXT_TRG": [
+              {
+                "value": 0,
+                "source": "TIM1_TRGO"
+              },
+              {
+                "value": 1,
+                "source": "TIM1_CC4"
+              },
+              {
+                "value": 2,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 3,
+                "source": "TIM8_CC2"
+              },
+              {
+                "value": 4,
+                "source": "TIM4_CC3"
+              },
+              {
+                "value": 5,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 6,
+                "source": "TIM4_CC4"
+              },
+              {
+                "value": 7,
+                "source": "TIM8_CC4"
+              },
+              {
+                "value": 8,
+                "source": "TIM1_TRGO2"
+              },
+              {
+                "value": 9,
+                "source": "TIM8_TRGO"
+              },
+              {
+                "value": 10,
+                "source": "TIM8_TRGO2"
+              },
+              {
+                "value": 11,
+                "source": "TIM1_CC3"
+              },
+              {
+                "value": 12,
+                "source": "TIM3_TRGO"
+              },
+              {
+                "value": 13,
+                "source": "EXTI3_TRG"
+              },
+              {
+                "value": 14,
+                "source": "TIM6_TRGO"
+              },
+              {
+                "value": 15,
+                "source": "TIM15_TRGO"
+              },
+              {
+                "value": 16,
+                "source": "TIM20_TRGO"
+              },
+              {
+                "value": 17,
+                "source": "TIM20_TRGO2"
+              },
+              {
+                "value": 18,
+                "source": "TIM20_CC2"
+              },
+              {
+                "value": 29,
+                "source": "LPTIMOUT"
+              },
+              {
+                "value": 30,
+                "source": "TIM7_TRGO"
+              }
+            ]
+          }
         },
         {
           "name": "ADC345_COMMON",
@@ -2431,176 +2443,180 @@
               "request": 38
             }
           ],
-          "triggers": [
-            {
-              "signal": "ADC_EXT_TRG0",
-              "source": "TIM3_CC1"
-            },
-            {
-              "signal": "ADC_EXT_TRG1",
-              "source": "TIM2_CC3"
-            },
-            {
-              "signal": "ADC_EXT_TRG2",
-              "source": "TIM1_CC3"
-            },
-            {
-              "signal": "ADC_EXT_TRG3",
-              "source": "TIM8_CC1"
-            },
-            {
-              "signal": "ADC_EXT_TRG4",
-              "source": "TIM3_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG5",
-              "source": "EXTI2_TRG"
-            },
-            {
-              "signal": "ADC_EXT_TRG6",
-              "source": "TIM4_CC1"
-            },
-            {
-              "signal": "ADC_EXT_TRG7",
-              "source": "TIM8_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG8",
-              "source": "TIM8_TRGO2"
-            },
-            {
-              "signal": "ADC_EXT_TRG9",
-              "source": "TIM1_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG10",
-              "source": "TIM1_TRGO2"
-            },
-            {
-              "signal": "ADC_EXT_TRG11",
-              "source": "TIM2_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG12",
-              "source": "TIM4_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG13",
-              "source": "TIM6_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG14",
-              "source": "TIM15_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG15",
-              "source": "TIM2_CC1"
-            },
-            {
-              "signal": "ADC_EXT_TRG16",
-              "source": "TIM20_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG17",
-              "source": "TIM20_TRGO2"
-            },
-            {
-              "signal": "ADC_EXT_TRG18",
-              "source": "TIM20_CC1"
-            },
-            {
-              "signal": "ADC_EXT_TRG29",
-              "source": "LPTIMOUT"
-            },
-            {
-              "signal": "ADC_EXT_TRG30",
-              "source": "TIM7_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG0",
-              "source": "TIM1_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG1",
-              "source": "TIM1_CC4"
-            },
-            {
-              "signal": "ADC_JEXT_TRG2",
-              "source": "TIM2_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG3",
-              "source": "TIM8_CC2"
-            },
-            {
-              "signal": "ADC_JEXT_TRG4",
-              "source": "TIM4_CC3"
-            },
-            {
-              "signal": "ADC_JEXT_TRG5",
-              "source": "TIM4_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG6",
-              "source": "TIM4_CC4"
-            },
-            {
-              "signal": "ADC_JEXT_TRG7",
-              "source": "TIM8_CC4"
-            },
-            {
-              "signal": "ADC_JEXT_TRG8",
-              "source": "TIM1_TRGO2"
-            },
-            {
-              "signal": "ADC_JEXT_TRG9",
-              "source": "TIM8_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG10",
-              "source": "TIM8_TRGO2"
-            },
-            {
-              "signal": "ADC_JEXT_TRG11",
-              "source": "TIM1_CC3"
-            },
-            {
-              "signal": "ADC_JEXT_TRG12",
-              "source": "TIM3_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG13",
-              "source": "EXTI3_TRG"
-            },
-            {
-              "signal": "ADC_JEXT_TRG14",
-              "source": "TIM6_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG15",
-              "source": "TIM15_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG16",
-              "source": "TIM20_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG17",
-              "source": "TIM20_TRGO2"
-            },
-            {
-              "signal": "ADC_JEXT_TRG18",
-              "source": "TIM20_CC2"
-            },
-            {
-              "signal": "ADC_JEXT_TRG29",
-              "source": "LPTIMOUT"
-            },
-            {
-              "signal": "ADC_JEXT_TRG30",
-              "source": "TIM7_TRGO"
-            }
-          ]
+          "triggers": {
+            "EXT_TRG": [
+              {
+                "value": 0,
+                "source": "TIM3_CC1"
+              },
+              {
+                "value": 1,
+                "source": "TIM2_CC3"
+              },
+              {
+                "value": 2,
+                "source": "TIM1_CC3"
+              },
+              {
+                "value": 3,
+                "source": "TIM8_CC1"
+              },
+              {
+                "value": 4,
+                "source": "TIM3_TRGO"
+              },
+              {
+                "value": 5,
+                "source": "EXTI2_TRG"
+              },
+              {
+                "value": 6,
+                "source": "TIM4_CC1"
+              },
+              {
+                "value": 7,
+                "source": "TIM8_TRGO"
+              },
+              {
+                "value": 8,
+                "source": "TIM8_TRGO2"
+              },
+              {
+                "value": 9,
+                "source": "TIM1_TRGO"
+              },
+              {
+                "value": 10,
+                "source": "TIM1_TRGO2"
+              },
+              {
+                "value": 11,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 12,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 13,
+                "source": "TIM6_TRGO"
+              },
+              {
+                "value": 14,
+                "source": "TIM15_TRGO"
+              },
+              {
+                "value": 15,
+                "source": "TIM2_CC1"
+              },
+              {
+                "value": 16,
+                "source": "TIM20_TRGO"
+              },
+              {
+                "value": 17,
+                "source": "TIM20_TRGO2"
+              },
+              {
+                "value": 18,
+                "source": "TIM20_CC1"
+              },
+              {
+                "value": 29,
+                "source": "LPTIMOUT"
+              },
+              {
+                "value": 30,
+                "source": "TIM7_TRGO"
+              }
+            ],
+            "JEXT_TRG": [
+              {
+                "value": 0,
+                "source": "TIM1_TRGO"
+              },
+              {
+                "value": 1,
+                "source": "TIM1_CC4"
+              },
+              {
+                "value": 2,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 3,
+                "source": "TIM8_CC2"
+              },
+              {
+                "value": 4,
+                "source": "TIM4_CC3"
+              },
+              {
+                "value": 5,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 6,
+                "source": "TIM4_CC4"
+              },
+              {
+                "value": 7,
+                "source": "TIM8_CC4"
+              },
+              {
+                "value": 8,
+                "source": "TIM1_TRGO2"
+              },
+              {
+                "value": 9,
+                "source": "TIM8_TRGO"
+              },
+              {
+                "value": 10,
+                "source": "TIM8_TRGO2"
+              },
+              {
+                "value": 11,
+                "source": "TIM1_CC3"
+              },
+              {
+                "value": 12,
+                "source": "TIM3_TRGO"
+              },
+              {
+                "value": 13,
+                "source": "EXTI3_TRG"
+              },
+              {
+                "value": 14,
+                "source": "TIM6_TRGO"
+              },
+              {
+                "value": 15,
+                "source": "TIM15_TRGO"
+              },
+              {
+                "value": 16,
+                "source": "TIM20_TRGO"
+              },
+              {
+                "value": 17,
+                "source": "TIM20_TRGO2"
+              },
+              {
+                "value": 18,
+                "source": "TIM20_CC2"
+              },
+              {
+                "value": 29,
+                "source": "LPTIMOUT"
+              },
+              {
+                "value": 30,
+                "source": "TIM7_TRGO"
+              }
+            ]
+          }
         },
         {
           "name": "ADC5",
@@ -2720,176 +2736,180 @@
               "request": 39
             }
           ],
-          "triggers": [
-            {
-              "signal": "ADC_EXT_TRG0",
-              "source": "TIM3_CC1"
-            },
-            {
-              "signal": "ADC_EXT_TRG1",
-              "source": "TIM2_CC3"
-            },
-            {
-              "signal": "ADC_EXT_TRG2",
-              "source": "TIM1_CC3"
-            },
-            {
-              "signal": "ADC_EXT_TRG3",
-              "source": "TIM8_CC1"
-            },
-            {
-              "signal": "ADC_EXT_TRG4",
-              "source": "TIM3_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG5",
-              "source": "EXTI2_TRG"
-            },
-            {
-              "signal": "ADC_EXT_TRG6",
-              "source": "TIM4_CC1"
-            },
-            {
-              "signal": "ADC_EXT_TRG7",
-              "source": "TIM8_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG8",
-              "source": "TIM8_TRGO2"
-            },
-            {
-              "signal": "ADC_EXT_TRG9",
-              "source": "TIM1_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG10",
-              "source": "TIM1_TRGO2"
-            },
-            {
-              "signal": "ADC_EXT_TRG11",
-              "source": "TIM2_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG12",
-              "source": "TIM4_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG13",
-              "source": "TIM6_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG14",
-              "source": "TIM15_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG15",
-              "source": "TIM2_CC1"
-            },
-            {
-              "signal": "ADC_EXT_TRG16",
-              "source": "TIM20_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG17",
-              "source": "TIM20_TRGO2"
-            },
-            {
-              "signal": "ADC_EXT_TRG18",
-              "source": "TIM20_CC1"
-            },
-            {
-              "signal": "ADC_EXT_TRG29",
-              "source": "LPTIMOUT"
-            },
-            {
-              "signal": "ADC_EXT_TRG30",
-              "source": "TIM7_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG0",
-              "source": "TIM1_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG1",
-              "source": "TIM1_CC4"
-            },
-            {
-              "signal": "ADC_JEXT_TRG2",
-              "source": "TIM2_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG3",
-              "source": "TIM8_CC2"
-            },
-            {
-              "signal": "ADC_JEXT_TRG4",
-              "source": "TIM4_CC3"
-            },
-            {
-              "signal": "ADC_JEXT_TRG5",
-              "source": "TIM4_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG6",
-              "source": "TIM4_CC4"
-            },
-            {
-              "signal": "ADC_JEXT_TRG7",
-              "source": "TIM8_CC4"
-            },
-            {
-              "signal": "ADC_JEXT_TRG8",
-              "source": "TIM1_TRGO2"
-            },
-            {
-              "signal": "ADC_JEXT_TRG9",
-              "source": "TIM8_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG10",
-              "source": "TIM8_TRGO2"
-            },
-            {
-              "signal": "ADC_JEXT_TRG11",
-              "source": "TIM1_CC3"
-            },
-            {
-              "signal": "ADC_JEXT_TRG12",
-              "source": "TIM3_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG13",
-              "source": "EXTI3_TRG"
-            },
-            {
-              "signal": "ADC_JEXT_TRG14",
-              "source": "TIM6_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG15",
-              "source": "TIM15_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG16",
-              "source": "TIM20_TRGO"
-            },
-            {
-              "signal": "ADC_JEXT_TRG17",
-              "source": "TIM20_TRGO2"
-            },
-            {
-              "signal": "ADC_JEXT_TRG18",
-              "source": "TIM20_CC2"
-            },
-            {
-              "signal": "ADC_JEXT_TRG29",
-              "source": "LPTIMOUT"
-            },
-            {
-              "signal": "ADC_JEXT_TRG30",
-              "source": "TIM7_TRGO"
-            }
-          ]
+          "triggers": {
+            "EXT_TRG": [
+              {
+                "value": 0,
+                "source": "TIM3_CC1"
+              },
+              {
+                "value": 1,
+                "source": "TIM2_CC3"
+              },
+              {
+                "value": 2,
+                "source": "TIM1_CC3"
+              },
+              {
+                "value": 3,
+                "source": "TIM8_CC1"
+              },
+              {
+                "value": 4,
+                "source": "TIM3_TRGO"
+              },
+              {
+                "value": 5,
+                "source": "EXTI2_TRG"
+              },
+              {
+                "value": 6,
+                "source": "TIM4_CC1"
+              },
+              {
+                "value": 7,
+                "source": "TIM8_TRGO"
+              },
+              {
+                "value": 8,
+                "source": "TIM8_TRGO2"
+              },
+              {
+                "value": 9,
+                "source": "TIM1_TRGO"
+              },
+              {
+                "value": 10,
+                "source": "TIM1_TRGO2"
+              },
+              {
+                "value": 11,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 12,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 13,
+                "source": "TIM6_TRGO"
+              },
+              {
+                "value": 14,
+                "source": "TIM15_TRGO"
+              },
+              {
+                "value": 15,
+                "source": "TIM2_CC1"
+              },
+              {
+                "value": 16,
+                "source": "TIM20_TRGO"
+              },
+              {
+                "value": 17,
+                "source": "TIM20_TRGO2"
+              },
+              {
+                "value": 18,
+                "source": "TIM20_CC1"
+              },
+              {
+                "value": 29,
+                "source": "LPTIMOUT"
+              },
+              {
+                "value": 30,
+                "source": "TIM7_TRGO"
+              }
+            ],
+            "JEXT_TRG": [
+              {
+                "value": 0,
+                "source": "TIM1_TRGO"
+              },
+              {
+                "value": 1,
+                "source": "TIM1_CC4"
+              },
+              {
+                "value": 2,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 3,
+                "source": "TIM8_CC2"
+              },
+              {
+                "value": 4,
+                "source": "TIM4_CC3"
+              },
+              {
+                "value": 5,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 6,
+                "source": "TIM4_CC4"
+              },
+              {
+                "value": 7,
+                "source": "TIM8_CC4"
+              },
+              {
+                "value": 8,
+                "source": "TIM1_TRGO2"
+              },
+              {
+                "value": 9,
+                "source": "TIM8_TRGO"
+              },
+              {
+                "value": 10,
+                "source": "TIM8_TRGO2"
+              },
+              {
+                "value": 11,
+                "source": "TIM1_CC3"
+              },
+              {
+                "value": 12,
+                "source": "TIM3_TRGO"
+              },
+              {
+                "value": 13,
+                "source": "EXTI3_TRG"
+              },
+              {
+                "value": 14,
+                "source": "TIM6_TRGO"
+              },
+              {
+                "value": 15,
+                "source": "TIM15_TRGO"
+              },
+              {
+                "value": 16,
+                "source": "TIM20_TRGO"
+              },
+              {
+                "value": 17,
+                "source": "TIM20_TRGO2"
+              },
+              {
+                "value": 18,
+                "source": "TIM20_CC2"
+              },
+              {
+                "value": 29,
+                "source": "LPTIMOUT"
+              },
+              {
+                "value": 30,
+                "source": "TIM7_TRGO"
+              }
+            ]
+          }
         },
         {
           "name": "COMP1",
@@ -3587,72 +3607,84 @@
               "request": 7
             }
           ],
-          "triggers": [
-            {
-              "signal": "DAC_CHX_TRG1",
-              "source": "TIM8_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG2",
-              "source": "TIM7_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG3",
-              "source": "TIM15_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG4",
-              "source": "TIM2_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG5",
-              "source": "TIM4_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG6",
-              "source": "EXTI9_TRG"
-            },
-            {
-              "signal": "DAC_CHX_TRG7",
-              "source": "TIM6_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG8",
-              "source": "TIM3_TRGO"
-            },
-            {
-              "signal": "DAC_INC_CHX_TRG1",
-              "source": "TIM8_TRGO"
-            },
-            {
-              "signal": "DAC_INC_CHX_TRG2",
-              "source": "TIM7_TRGO"
-            },
-            {
-              "signal": "DAC_INC_CHX_TRG3",
-              "source": "TIM15_TRGO"
-            },
-            {
-              "signal": "DAC_INC_CHX_TRG4",
-              "source": "TIM2_TRGO"
-            },
-            {
-              "signal": "DAC_INC_CHX_TRG5",
-              "source": "TIM4_TRGO"
-            },
-            {
-              "signal": "DAC_INC_CHX_TRG6",
-              "source": "EXTI10_TRG"
-            },
-            {
-              "signal": "DAC_INC_CHX_TRG7",
-              "source": "TIM6_TRGO"
-            },
-            {
-              "signal": "DAC_INC_CHX_TRG8",
-              "source": "TIM3_TRGO"
-            }
-          ]
+          "triggers": {
+            "CHX_TRG": [
+              {
+                "value": 0,
+                "source": "SOFTWARE"
+              },
+              {
+                "value": 1,
+                "source": "TIM8_TRGO"
+              },
+              {
+                "value": 2,
+                "source": "TIM7_TRGO"
+              },
+              {
+                "value": 3,
+                "source": "TIM15_TRGO"
+              },
+              {
+                "value": 4,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 5,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 6,
+                "source": "EXTI9_TRG"
+              },
+              {
+                "value": 7,
+                "source": "TIM6_TRGO"
+              },
+              {
+                "value": 8,
+                "source": "TIM3_TRGO"
+              }
+            ],
+            "INC_CHX_TRG": [
+              {
+                "value": 0,
+                "source": "SOFTWARE"
+              },
+              {
+                "value": 1,
+                "source": "TIM8_TRGO"
+              },
+              {
+                "value": 2,
+                "source": "TIM7_TRGO"
+              },
+              {
+                "value": 3,
+                "source": "TIM15_TRGO"
+              },
+              {
+                "value": 4,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 5,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 6,
+                "source": "EXTI10_TRG"
+              },
+              {
+                "value": 7,
+                "source": "TIM6_TRGO"
+              },
+              {
+                "value": 8,
+                "source": "TIM3_TRGO"
+              }
+            ]
+          }
         },
         {
           "name": "DAC2",
@@ -3701,72 +3733,84 @@
               "request": 41
             }
           ],
-          "triggers": [
-            {
-              "signal": "DAC_CHX_TRG1",
-              "source": "TIM8_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG2",
-              "source": "TIM7_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG3",
-              "source": "TIM15_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG4",
-              "source": "TIM2_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG5",
-              "source": "TIM4_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG6",
-              "source": "EXTI9_TRG"
-            },
-            {
-              "signal": "DAC_CHX_TRG7",
-              "source": "TIM6_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG8",
-              "source": "TIM3_TRGO"
-            },
-            {
-              "signal": "DAC_INC_CHX_TRG1",
-              "source": "TIM8_TRGO"
-            },
-            {
-              "signal": "DAC_INC_CHX_TRG2",
-              "source": "TIM7_TRGO"
-            },
-            {
-              "signal": "DAC_INC_CHX_TRG3",
-              "source": "TIM15_TRGO"
-            },
-            {
-              "signal": "DAC_INC_CHX_TRG4",
-              "source": "TIM2_TRGO"
-            },
-            {
-              "signal": "DAC_INC_CHX_TRG5",
-              "source": "TIM4_TRGO"
-            },
-            {
-              "signal": "DAC_INC_CHX_TRG6",
-              "source": "EXTI10_TRG"
-            },
-            {
-              "signal": "DAC_INC_CHX_TRG7",
-              "source": "TIM6_TRGO"
-            },
-            {
-              "signal": "DAC_INC_CHX_TRG8",
-              "source": "TIM3_TRGO"
-            }
-          ]
+          "triggers": {
+            "CHX_TRG": [
+              {
+                "value": 0,
+                "source": "SOFTWARE"
+              },
+              {
+                "value": 1,
+                "source": "TIM8_TRGO"
+              },
+              {
+                "value": 2,
+                "source": "TIM7_TRGO"
+              },
+              {
+                "value": 3,
+                "source": "TIM15_TRGO"
+              },
+              {
+                "value": 4,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 5,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 6,
+                "source": "EXTI9_TRG"
+              },
+              {
+                "value": 7,
+                "source": "TIM6_TRGO"
+              },
+              {
+                "value": 8,
+                "source": "TIM3_TRGO"
+              }
+            ],
+            "INC_CHX_TRG": [
+              {
+                "value": 0,
+                "source": "SOFTWARE"
+              },
+              {
+                "value": 1,
+                "source": "TIM8_TRGO"
+              },
+              {
+                "value": 2,
+                "source": "TIM7_TRGO"
+              },
+              {
+                "value": 3,
+                "source": "TIM15_TRGO"
+              },
+              {
+                "value": 4,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 5,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 6,
+                "source": "EXTI10_TRG"
+              },
+              {
+                "value": 7,
+                "source": "TIM6_TRGO"
+              },
+              {
+                "value": 8,
+                "source": "TIM3_TRGO"
+              }
+            ]
+          }
         },
         {
           "name": "DAC3",
@@ -3814,72 +3858,84 @@
               "request": 103
             }
           ],
-          "triggers": [
-            {
-              "signal": "DAC_CHX_TRG1",
-              "source": "TIM1_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG2",
-              "source": "TIM7_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG3",
-              "source": "TIM15_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG4",
-              "source": "TIM2_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG5",
-              "source": "TIM4_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG6",
-              "source": "EXTI9_TRG"
-            },
-            {
-              "signal": "DAC_CHX_TRG7",
-              "source": "TIM6_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG8",
-              "source": "TIM3_TRGO"
-            },
-            {
-              "signal": "DAC_INC_CHX_TRG1",
-              "source": "TIM1_TRGO"
-            },
-            {
-              "signal": "DAC_INC_CHX_TRG2",
-              "source": "TIM7_TRGO"
-            },
-            {
-              "signal": "DAC_INC_CHX_TRG3",
-              "source": "TIM15_TRGO"
-            },
-            {
-              "signal": "DAC_INC_CHX_TRG4",
-              "source": "TIM2_TRGO"
-            },
-            {
-              "signal": "DAC_INC_CHX_TRG5",
-              "source": "TIM4_TRGO"
-            },
-            {
-              "signal": "DAC_INC_CHX_TRG6",
-              "source": "EXTI10_TRG"
-            },
-            {
-              "signal": "DAC_INC_CHX_TRG7",
-              "source": "TIM6_TRGO"
-            },
-            {
-              "signal": "DAC_INC_CHX_TRG8",
-              "source": "TIM3_TRGO"
-            }
-          ]
+          "triggers": {
+            "CHX_TRG": [
+              {
+                "value": 0,
+                "source": "SOFTWARE"
+              },
+              {
+                "value": 1,
+                "source": "TIM1_TRGO"
+              },
+              {
+                "value": 2,
+                "source": "TIM7_TRGO"
+              },
+              {
+                "value": 3,
+                "source": "TIM15_TRGO"
+              },
+              {
+                "value": 4,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 5,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 6,
+                "source": "EXTI9_TRG"
+              },
+              {
+                "value": 7,
+                "source": "TIM6_TRGO"
+              },
+              {
+                "value": 8,
+                "source": "TIM3_TRGO"
+              }
+            ],
+            "INC_CHX_TRG": [
+              {
+                "value": 0,
+                "source": "SOFTWARE"
+              },
+              {
+                "value": 1,
+                "source": "TIM1_TRGO"
+              },
+              {
+                "value": 2,
+                "source": "TIM7_TRGO"
+              },
+              {
+                "value": 3,
+                "source": "TIM15_TRGO"
+              },
+              {
+                "value": 4,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 5,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 6,
+                "source": "EXTI10_TRG"
+              },
+              {
+                "value": 7,
+                "source": "TIM6_TRGO"
+              },
+              {
+                "value": 8,
+                "source": "TIM3_TRGO"
+              }
+            ]
+          }
         },
         {
           "name": "DAC4",
@@ -3927,72 +3983,84 @@
               "request": 105
             }
           ],
-          "triggers": [
-            {
-              "signal": "DAC_CHX_TRG1",
-              "source": "TIM8_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG2",
-              "source": "TIM7_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG3",
-              "source": "TIM15_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG4",
-              "source": "TIM2_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG5",
-              "source": "TIM4_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG6",
-              "source": "EXTI9_TRG"
-            },
-            {
-              "signal": "DAC_CHX_TRG7",
-              "source": "TIM6_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG8",
-              "source": "TIM3_TRGO"
-            },
-            {
-              "signal": "DAC_INC_CHX_TRG1",
-              "source": "TIM8_TRGO"
-            },
-            {
-              "signal": "DAC_INC_CHX_TRG2",
-              "source": "TIM7_TRGO"
-            },
-            {
-              "signal": "DAC_INC_CHX_TRG3",
-              "source": "TIM15_TRGO"
-            },
-            {
-              "signal": "DAC_INC_CHX_TRG4",
-              "source": "TIM2_TRGO"
-            },
-            {
-              "signal": "DAC_INC_CHX_TRG5",
-              "source": "TIM4_TRGO"
-            },
-            {
-              "signal": "DAC_INC_CHX_TRG6",
-              "source": "EXTI10_TRG"
-            },
-            {
-              "signal": "DAC_INC_CHX_TRG7",
-              "source": "TIM6_TRGO"
-            },
-            {
-              "signal": "DAC_INC_CHX_TRG8",
-              "source": "TIM3_TRGO"
-            }
-          ]
+          "triggers": {
+            "CHX_TRG": [
+              {
+                "value": 0,
+                "source": "SOFTWARE"
+              },
+              {
+                "value": 1,
+                "source": "TIM8_TRGO"
+              },
+              {
+                "value": 2,
+                "source": "TIM7_TRGO"
+              },
+              {
+                "value": 3,
+                "source": "TIM15_TRGO"
+              },
+              {
+                "value": 4,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 5,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 6,
+                "source": "EXTI9_TRG"
+              },
+              {
+                "value": 7,
+                "source": "TIM6_TRGO"
+              },
+              {
+                "value": 8,
+                "source": "TIM3_TRGO"
+              }
+            ],
+            "INC_CHX_TRG": [
+              {
+                "value": 0,
+                "source": "SOFTWARE"
+              },
+              {
+                "value": 1,
+                "source": "TIM8_TRGO"
+              },
+              {
+                "value": 2,
+                "source": "TIM7_TRGO"
+              },
+              {
+                "value": 3,
+                "source": "TIM15_TRGO"
+              },
+              {
+                "value": 4,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 5,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 6,
+                "source": "EXTI10_TRG"
+              },
+              {
+                "value": 7,
+                "source": "TIM6_TRGO"
+              },
+              {
+                "value": 8,
+                "source": "TIM3_TRGO"
+              }
+            ]
+          }
         },
         {
           "name": "DBGMCU",
@@ -7052,216 +7120,230 @@
               "request": 48
             }
           ],
-          "triggers": [
-            {
-              "signal": "TIMX_TI1_IN1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN2",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN3",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN4",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_ITR_IN1",
-              "source": "TIM2_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN2",
-              "source": "TIM3_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN3",
-              "source": "TIM4_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN4",
-              "source": "TIM5_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN5",
-              "source": "TIM8_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN6",
-              "source": "TIM15_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN7",
-              "source": "TIM16_OC1"
-            },
-            {
-              "signal": "TIMX_ITR_IN8",
-              "source": "TIM17_OC1"
-            },
-            {
-              "signal": "TIMX_ITR_IN9",
-              "source": "TIM20_TRGO"
-            },
-            {
-              "signal": "TIMX_ETR_IN1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN2",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN3",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN4",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN5",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN6",
-              "source": "COMP6_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN7",
-              "source": "COMP7_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN8",
-              "source": "ADC1_AWD1"
-            },
-            {
-              "signal": "TIMX_ETR_IN9",
-              "source": "ADC1_AWD2"
-            },
-            {
-              "signal": "TIMX_ETR_IN10",
-              "source": "ADC1_AWD3"
-            },
-            {
-              "signal": "TIMX_ETR_IN11",
-              "source": "ADC4_AWD1"
-            },
-            {
-              "signal": "TIMX_ETR_IN12",
-              "source": "ADC4_AWD2"
-            },
-            {
-              "signal": "TIMX_ETR_IN13",
-              "source": "ADC4_AWD3"
-            },
-            {
-              "signal": "TIMX_BRK_IN1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN2",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN3",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN4",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN5",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN6",
-              "source": "COMP6_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN7",
-              "source": "COMP7_OUT"
-            },
-            {
-              "signal": "TIMX_BRK2_IN1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_BRK2_IN2",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_BRK2_IN3",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_BRK2_IN4",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_BRK2_IN5",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_BRK2_IN6",
-              "source": "COMP6_OUT"
-            },
-            {
-              "signal": "TIMX_BRK2_IN7",
-              "source": "COMP7_OUT"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN0",
-              "source": "CORTEX_M4_LOCKUP"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN1",
-              "source": "PVD"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN2",
-              "source": "SRAM_PARITY_ERROR"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN3",
-              "source": "FLASH_ECC_ERROR"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN4",
-              "source": "CSS"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN0",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN1",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN2",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN3",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN4",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN5",
-              "source": "COMP6_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN6",
-              "source": "COMP7_OUT"
-            }
-          ]
+          "triggers": {
+            "BRK": [
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP4_OUT"
+              },
+              {
+                "value": 5,
+                "source": "COMP5_OUT"
+              },
+              {
+                "value": 6,
+                "source": "COMP6_OUT"
+              },
+              {
+                "value": 7,
+                "source": "COMP7_OUT"
+              }
+            ],
+            "BRK2": [
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP4_OUT"
+              },
+              {
+                "value": 5,
+                "source": "COMP5_OUT"
+              },
+              {
+                "value": 6,
+                "source": "COMP6_OUT"
+              },
+              {
+                "value": 7,
+                "source": "COMP7_OUT"
+              }
+            ],
+            "ETR": [
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP4_OUT"
+              },
+              {
+                "value": 5,
+                "source": "COMP5_OUT"
+              },
+              {
+                "value": 6,
+                "source": "COMP6_OUT"
+              },
+              {
+                "value": 7,
+                "source": "COMP7_OUT"
+              },
+              {
+                "value": 8,
+                "source": "ADC1_AWD1"
+              },
+              {
+                "value": 9,
+                "source": "ADC1_AWD2"
+              },
+              {
+                "value": 10,
+                "source": "ADC1_AWD3"
+              },
+              {
+                "value": 11,
+                "source": "ADC4_AWD1"
+              },
+              {
+                "value": 12,
+                "source": "ADC4_AWD2"
+              },
+              {
+                "value": 13,
+                "source": "ADC4_AWD3"
+              }
+            ],
+            "ITR": [
+              {
+                "value": 1,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 2,
+                "source": "TIM3_TRGO"
+              },
+              {
+                "value": 3,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 4,
+                "source": "TIM5_TRGO"
+              },
+              {
+                "value": 5,
+                "source": "TIM8_TRGO"
+              },
+              {
+                "value": 6,
+                "source": "TIM15_TRGO"
+              },
+              {
+                "value": 7,
+                "source": "TIM16_OC1"
+              },
+              {
+                "value": 8,
+                "source": "TIM17_OC1"
+              },
+              {
+                "value": 9,
+                "source": "TIM20_TRGO"
+              }
+            ],
+            "OCREF_CLR": [
+              {
+                "value": 0,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 1,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP4_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP5_OUT"
+              },
+              {
+                "value": 5,
+                "source": "COMP6_OUT"
+              },
+              {
+                "value": 6,
+                "source": "COMP7_OUT"
+              }
+            ],
+            "SYS_BRK": [
+              {
+                "value": 0,
+                "source": "CORTEX_M4_LOCKUP"
+              },
+              {
+                "value": 1,
+                "source": "PVD"
+              },
+              {
+                "value": 2,
+                "source": "SRAM_PARITY_ERROR"
+              },
+              {
+                "value": 3,
+                "source": "FLASH_ECC_ERROR"
+              },
+              {
+                "value": 4,
+                "source": "CSS"
+              }
+            ],
+            "TI1": [
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP4_OUT"
+              }
+            ]
+          }
         },
         {
           "name": "TIM15",
@@ -7389,156 +7471,168 @@
               "request": 81
             }
           ],
-          "triggers": [
-            {
-              "signal": "TIMX_TI1_IN1",
-              "source": "LSE"
-            },
-            {
-              "signal": "TIMX_TI1_IN2",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN3",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN4",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN5",
-              "source": "COMP7_OUT"
-            },
-            {
-              "signal": "TIMX_TI2_IN1",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_TI2_IN2",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_TI2_IN3",
-              "source": "COMP6_OUT"
-            },
-            {
-              "signal": "TIMX_TI2_IN4",
-              "source": "COMP7_OUT"
-            },
-            {
-              "signal": "TIMX_ITR_IN0",
-              "source": "TIM1_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN1",
-              "source": "TIM2_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN2",
-              "source": "TIM3_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN3",
-              "source": "TIM4_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN4",
-              "source": "TIM5_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN5",
-              "source": "TIM8_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN7",
-              "source": "TIM16_OC1"
-            },
-            {
-              "signal": "TIMX_ITR_IN8",
-              "source": "TIM17_OC1"
-            },
-            {
-              "signal": "TIMX_ITR_IN9",
-              "source": "TIM20_TRGO"
-            },
-            {
-              "signal": "TIMX_BRK_IN1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN2",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN3",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN4",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN5",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN6",
-              "source": "COMP6_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN7",
-              "source": "COMP7_OUT"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN0",
-              "source": "CORTEX_M4_LOCKUP"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN1",
-              "source": "PVD"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN2",
-              "source": "SRAM_PARITY_ERROR"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN3",
-              "source": "FLASH_ECC_ERROR"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN4",
-              "source": "CSS"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN0",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN1",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN2",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN3",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN4",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN5",
-              "source": "COMP6_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN6",
-              "source": "COMP7_OUT"
-            }
-          ]
+          "triggers": {
+            "BRK": [
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP4_OUT"
+              },
+              {
+                "value": 5,
+                "source": "COMP5_OUT"
+              },
+              {
+                "value": 6,
+                "source": "COMP6_OUT"
+              },
+              {
+                "value": 7,
+                "source": "COMP7_OUT"
+              }
+            ],
+            "ITR": [
+              {
+                "value": 0,
+                "source": "TIM1_TRGO"
+              },
+              {
+                "value": 1,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 2,
+                "source": "TIM3_TRGO"
+              },
+              {
+                "value": 3,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 4,
+                "source": "TIM5_TRGO"
+              },
+              {
+                "value": 5,
+                "source": "TIM8_TRGO"
+              },
+              {
+                "value": 7,
+                "source": "TIM16_OC1"
+              },
+              {
+                "value": 8,
+                "source": "TIM17_OC1"
+              },
+              {
+                "value": 9,
+                "source": "TIM20_TRGO"
+              }
+            ],
+            "OCREF_CLR": [
+              {
+                "value": 0,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 1,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP4_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP5_OUT"
+              },
+              {
+                "value": 5,
+                "source": "COMP6_OUT"
+              },
+              {
+                "value": 6,
+                "source": "COMP7_OUT"
+              }
+            ],
+            "SYS_BRK": [
+              {
+                "value": 0,
+                "source": "CORTEX_M4_LOCKUP"
+              },
+              {
+                "value": 1,
+                "source": "PVD"
+              },
+              {
+                "value": 2,
+                "source": "SRAM_PARITY_ERROR"
+              },
+              {
+                "value": 3,
+                "source": "FLASH_ECC_ERROR"
+              },
+              {
+                "value": 4,
+                "source": "CSS"
+              }
+            ],
+            "TI1": [
+              {
+                "value": 1,
+                "source": "LSE"
+              },
+              {
+                "value": 2,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP5_OUT"
+              },
+              {
+                "value": 5,
+                "source": "COMP7_OUT"
+              }
+            ],
+            "TI2": [
+              {
+                "value": 1,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP6_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP7_OUT"
+              }
+            ]
+          }
         },
         {
           "name": "TIM16",
@@ -7651,144 +7745,154 @@
               "request": 83
             }
           ],
-          "triggers": [
-            {
-              "signal": "TIMX_TI1_IN1",
-              "source": "COMP6_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN2",
-              "source": "MCO"
-            },
-            {
-              "signal": "TIMX_TI1_IN3",
-              "source": "HSE_DIV32"
-            },
-            {
-              "signal": "TIMX_TI1_IN4",
-              "source": "RTC_WAKEUP"
-            },
-            {
-              "signal": "TIMX_TI1_IN5",
-              "source": "LSE"
-            },
-            {
-              "signal": "TIMX_TI1_IN6",
-              "source": "LSI"
-            },
-            {
-              "signal": "TIMX_ITR_IN0",
-              "source": "TIM1_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN1",
-              "source": "TIM2_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN2",
-              "source": "TIM3_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN3",
-              "source": "TIM4_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN4",
-              "source": "TIM5_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN5",
-              "source": "TIM8_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN7",
-              "source": "TIM16_OC1"
-            },
-            {
-              "signal": "TIMX_ITR_IN8",
-              "source": "TIM17_OC1"
-            },
-            {
-              "signal": "TIMX_ITR_IN9",
-              "source": "TIM20_TRGO"
-            },
-            {
-              "signal": "TIMX_BRK_IN1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN2",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN3",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN4",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN5",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN6",
-              "source": "COMP6_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN7",
-              "source": "COMP7_OUT"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN0",
-              "source": "CORTEX_M4_LOCKUP"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN1",
-              "source": "PVD"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN2",
-              "source": "SRAM_PARITY_ERROR"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN3",
-              "source": "FLASH_ECC_ERROR"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN4",
-              "source": "CSS"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN0",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN1",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN2",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN3",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN4",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN5",
-              "source": "COMP6_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN6",
-              "source": "COMP7_OUT"
-            }
-          ]
+          "triggers": {
+            "BRK": [
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP4_OUT"
+              },
+              {
+                "value": 5,
+                "source": "COMP5_OUT"
+              },
+              {
+                "value": 6,
+                "source": "COMP6_OUT"
+              },
+              {
+                "value": 7,
+                "source": "COMP7_OUT"
+              }
+            ],
+            "ITR": [
+              {
+                "value": 0,
+                "source": "TIM1_TRGO"
+              },
+              {
+                "value": 1,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 2,
+                "source": "TIM3_TRGO"
+              },
+              {
+                "value": 3,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 4,
+                "source": "TIM5_TRGO"
+              },
+              {
+                "value": 5,
+                "source": "TIM8_TRGO"
+              },
+              {
+                "value": 7,
+                "source": "TIM16_OC1"
+              },
+              {
+                "value": 8,
+                "source": "TIM17_OC1"
+              },
+              {
+                "value": 9,
+                "source": "TIM20_TRGO"
+              }
+            ],
+            "OCREF_CLR": [
+              {
+                "value": 0,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 1,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP4_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP5_OUT"
+              },
+              {
+                "value": 5,
+                "source": "COMP6_OUT"
+              },
+              {
+                "value": 6,
+                "source": "COMP7_OUT"
+              }
+            ],
+            "SYS_BRK": [
+              {
+                "value": 0,
+                "source": "CORTEX_M4_LOCKUP"
+              },
+              {
+                "value": 1,
+                "source": "PVD"
+              },
+              {
+                "value": 2,
+                "source": "SRAM_PARITY_ERROR"
+              },
+              {
+                "value": 3,
+                "source": "FLASH_ECC_ERROR"
+              },
+              {
+                "value": 4,
+                "source": "CSS"
+              }
+            ],
+            "TI1": [
+              {
+                "value": 1,
+                "source": "COMP6_OUT"
+              },
+              {
+                "value": 2,
+                "source": "MCO"
+              },
+              {
+                "value": 3,
+                "source": "HSE_DIV32"
+              },
+              {
+                "value": 4,
+                "source": "RTC_WAKEUP"
+              },
+              {
+                "value": 5,
+                "source": "LSE"
+              },
+              {
+                "value": 6,
+                "source": "LSI"
+              }
+            ]
+          }
         },
         {
           "name": "TIM17",
@@ -7896,144 +8000,154 @@
               "request": 85
             }
           ],
-          "triggers": [
-            {
-              "signal": "TIMX_TI1_IN1",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN2",
-              "source": "MCO"
-            },
-            {
-              "signal": "TIMX_TI1_IN3",
-              "source": "HSE_DIV32"
-            },
-            {
-              "signal": "TIMX_TI1_IN4",
-              "source": "RTC_WAKEUP"
-            },
-            {
-              "signal": "TIMX_TI1_IN5",
-              "source": "LSE"
-            },
-            {
-              "signal": "TIMX_TI1_IN6",
-              "source": "LSI"
-            },
-            {
-              "signal": "TIMX_ITR_IN0",
-              "source": "TIM1_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN1",
-              "source": "TIM2_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN2",
-              "source": "TIM3_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN3",
-              "source": "TIM4_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN4",
-              "source": "TIM5_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN5",
-              "source": "TIM8_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN7",
-              "source": "TIM16_OC1"
-            },
-            {
-              "signal": "TIMX_ITR_IN8",
-              "source": "TIM17_OC1"
-            },
-            {
-              "signal": "TIMX_ITR_IN9",
-              "source": "TIM20_TRGO"
-            },
-            {
-              "signal": "TIMX_BRK_IN1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN2",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN3",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN4",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN5",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN6",
-              "source": "COMP6_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN7",
-              "source": "COMP7_OUT"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN0",
-              "source": "CORTEX_M4_LOCKUP"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN1",
-              "source": "PVD"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN2",
-              "source": "SRAM_PARITY_ERROR"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN3",
-              "source": "FLASH_ECC_ERROR"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN4",
-              "source": "CSS"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN0",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN1",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN2",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN3",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN4",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN5",
-              "source": "COMP6_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN6",
-              "source": "COMP7_OUT"
-            }
-          ]
+          "triggers": {
+            "BRK": [
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP4_OUT"
+              },
+              {
+                "value": 5,
+                "source": "COMP5_OUT"
+              },
+              {
+                "value": 6,
+                "source": "COMP6_OUT"
+              },
+              {
+                "value": 7,
+                "source": "COMP7_OUT"
+              }
+            ],
+            "ITR": [
+              {
+                "value": 0,
+                "source": "TIM1_TRGO"
+              },
+              {
+                "value": 1,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 2,
+                "source": "TIM3_TRGO"
+              },
+              {
+                "value": 3,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 4,
+                "source": "TIM5_TRGO"
+              },
+              {
+                "value": 5,
+                "source": "TIM8_TRGO"
+              },
+              {
+                "value": 7,
+                "source": "TIM16_OC1"
+              },
+              {
+                "value": 8,
+                "source": "TIM17_OC1"
+              },
+              {
+                "value": 9,
+                "source": "TIM20_TRGO"
+              }
+            ],
+            "OCREF_CLR": [
+              {
+                "value": 0,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 1,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP4_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP5_OUT"
+              },
+              {
+                "value": 5,
+                "source": "COMP6_OUT"
+              },
+              {
+                "value": 6,
+                "source": "COMP7_OUT"
+              }
+            ],
+            "SYS_BRK": [
+              {
+                "value": 0,
+                "source": "CORTEX_M4_LOCKUP"
+              },
+              {
+                "value": 1,
+                "source": "PVD"
+              },
+              {
+                "value": 2,
+                "source": "SRAM_PARITY_ERROR"
+              },
+              {
+                "value": 3,
+                "source": "FLASH_ECC_ERROR"
+              },
+              {
+                "value": 4,
+                "source": "CSS"
+              }
+            ],
+            "TI1": [
+              {
+                "value": 1,
+                "source": "COMP5_OUT"
+              },
+              {
+                "value": 2,
+                "source": "MCO"
+              },
+              {
+                "value": 3,
+                "source": "HSE_DIV32"
+              },
+              {
+                "value": 4,
+                "source": "RTC_WAKEUP"
+              },
+              {
+                "value": 5,
+                "source": "LSE"
+              },
+              {
+                "value": 6,
+                "source": "LSI"
+              }
+            ]
+          }
         },
         {
           "name": "TIM2",
@@ -8196,176 +8310,190 @@
               "request": 60
             }
           ],
-          "triggers": [
-            {
-              "signal": "TIMX_TI1_IN1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN2",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN3",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN4",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN5",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_TI2_IN1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_TI2_IN2",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_TI2_IN3",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_TI2_IN4",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_TI2_IN5",
-              "source": "COMP6_OUT"
-            },
-            {
-              "signal": "TIMX_TI3_IN1",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_TI4_IN1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_TI4_IN2",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_ITR_IN0",
-              "source": "TIM1_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN2",
-              "source": "TIM3_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN3",
-              "source": "TIM4_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN4",
-              "source": "TIM5_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN5",
-              "source": "TIM8_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN6",
-              "source": "TIM15_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN7",
-              "source": "TIM16_OC1"
-            },
-            {
-              "signal": "TIMX_ITR_IN8",
-              "source": "TIM17_OC1"
-            },
-            {
-              "signal": "TIMX_ITR_IN9",
-              "source": "TIM20_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN11",
-              "source": "USB_SOF_SYNC"
-            },
-            {
-              "signal": "TIMX_ETR_IN1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN2",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN3",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN4",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN5",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN6",
-              "source": "COMP6_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN7",
-              "source": "COMP7_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN8",
-              "source": "TIM3_ETR"
-            },
-            {
-              "signal": "TIMX_ETR_IN9",
-              "source": "TIM4_ETR"
-            },
-            {
-              "signal": "TIMX_ETR_IN10",
-              "source": "TIM5_ETR"
-            },
-            {
-              "signal": "TIMX_ETR_IN11",
-              "source": "LSE"
-            },
-            {
-              "signal": "TIMX_ETR_IN13",
-              "source": "ADC2_AWD3"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN0",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN1",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN2",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN3",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN4",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN5",
-              "source": "COMP6_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN6",
-              "source": "COMP7_OUT"
-            }
-          ]
+          "triggers": {
+            "ETR": [
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP4_OUT"
+              },
+              {
+                "value": 5,
+                "source": "COMP5_OUT"
+              },
+              {
+                "value": 6,
+                "source": "COMP6_OUT"
+              },
+              {
+                "value": 7,
+                "source": "COMP7_OUT"
+              },
+              {
+                "value": 8,
+                "source": "TIM3_ETR"
+              },
+              {
+                "value": 9,
+                "source": "TIM4_ETR"
+              },
+              {
+                "value": 10,
+                "source": "TIM5_ETR"
+              },
+              {
+                "value": 11,
+                "source": "LSE"
+              },
+              {
+                "value": 13,
+                "source": "ADC2_AWD3"
+              }
+            ],
+            "ITR": [
+              {
+                "value": 0,
+                "source": "TIM1_TRGO"
+              },
+              {
+                "value": 2,
+                "source": "TIM3_TRGO"
+              },
+              {
+                "value": 3,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 4,
+                "source": "TIM5_TRGO"
+              },
+              {
+                "value": 5,
+                "source": "TIM8_TRGO"
+              },
+              {
+                "value": 6,
+                "source": "TIM15_TRGO"
+              },
+              {
+                "value": 7,
+                "source": "TIM16_OC1"
+              },
+              {
+                "value": 8,
+                "source": "TIM17_OC1"
+              },
+              {
+                "value": 9,
+                "source": "TIM20_TRGO"
+              },
+              {
+                "value": 11,
+                "source": "USB_SOF_SYNC"
+              }
+            ],
+            "OCREF_CLR": [
+              {
+                "value": 0,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 1,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP4_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP5_OUT"
+              },
+              {
+                "value": 5,
+                "source": "COMP6_OUT"
+              },
+              {
+                "value": 6,
+                "source": "COMP7_OUT"
+              }
+            ],
+            "TI1": [
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP4_OUT"
+              },
+              {
+                "value": 5,
+                "source": "COMP5_OUT"
+              }
+            ],
+            "TI2": [
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP4_OUT"
+              },
+              {
+                "value": 5,
+                "source": "COMP6_OUT"
+              }
+            ],
+            "TI3": [
+              {
+                "value": 1,
+                "source": "COMP4_OUT"
+              }
+            ],
+            "TI4": [
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP2_OUT"
+              }
+            ]
+          }
         },
         {
           "name": "TIM20",
@@ -8471,216 +8599,230 @@
               "request": 94
             }
           ],
-          "triggers": [
-            {
-              "signal": "TIMX_TI1_IN1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN2",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN3",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN4",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_ITR_IN0",
-              "source": "TIM1_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN1",
-              "source": "TIM2_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN2",
-              "source": "TIM3_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN3",
-              "source": "TIM4_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN4",
-              "source": "TIM5_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN5",
-              "source": "TIM8_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN6",
-              "source": "TIM15_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN7",
-              "source": "TIM16_OC1"
-            },
-            {
-              "signal": "TIMX_ITR_IN8",
-              "source": "TIM17_OC1"
-            },
-            {
-              "signal": "TIMX_ETR_IN1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN2",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN3",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN4",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN5",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN6",
-              "source": "COMP6_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN7",
-              "source": "COMP7_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN8",
-              "source": "ADC3_AWD1"
-            },
-            {
-              "signal": "TIMX_ETR_IN9",
-              "source": "ADC3_AWD2"
-            },
-            {
-              "signal": "TIMX_ETR_IN10",
-              "source": "ADC3_AWD3"
-            },
-            {
-              "signal": "TIMX_ETR_IN11",
-              "source": "ADC5_AWD1"
-            },
-            {
-              "signal": "TIMX_ETR_IN12",
-              "source": "ADC5_AWD2"
-            },
-            {
-              "signal": "TIMX_ETR_IN13",
-              "source": "ADC5_AWD3"
-            },
-            {
-              "signal": "TIMX_BRK_IN1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN2",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN3",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN4",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN5",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN6",
-              "source": "COMP6_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN7",
-              "source": "COMP7_OUT"
-            },
-            {
-              "signal": "TIMX_BRK2_IN1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_BRK2_IN2",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_BRK2_IN3",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_BRK2_IN4",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_BRK2_IN5",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_BRK2_IN6",
-              "source": "COMP6_OUT"
-            },
-            {
-              "signal": "TIMX_BRK2_IN7",
-              "source": "COMP7_OUT"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN0",
-              "source": "CORTEX_M4_LOCKUP"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN1",
-              "source": "PVD"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN2",
-              "source": "SRAM_PARITY_ERROR"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN3",
-              "source": "FLASH_ECC_ERROR"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN4",
-              "source": "CSS"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN0",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN1",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN2",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN3",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN4",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN5",
-              "source": "COMP6_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN6",
-              "source": "COMP7_OUT"
-            }
-          ]
+          "triggers": {
+            "BRK": [
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP4_OUT"
+              },
+              {
+                "value": 5,
+                "source": "COMP5_OUT"
+              },
+              {
+                "value": 6,
+                "source": "COMP6_OUT"
+              },
+              {
+                "value": 7,
+                "source": "COMP7_OUT"
+              }
+            ],
+            "BRK2": [
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP4_OUT"
+              },
+              {
+                "value": 5,
+                "source": "COMP5_OUT"
+              },
+              {
+                "value": 6,
+                "source": "COMP6_OUT"
+              },
+              {
+                "value": 7,
+                "source": "COMP7_OUT"
+              }
+            ],
+            "ETR": [
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP4_OUT"
+              },
+              {
+                "value": 5,
+                "source": "COMP5_OUT"
+              },
+              {
+                "value": 6,
+                "source": "COMP6_OUT"
+              },
+              {
+                "value": 7,
+                "source": "COMP7_OUT"
+              },
+              {
+                "value": 8,
+                "source": "ADC3_AWD1"
+              },
+              {
+                "value": 9,
+                "source": "ADC3_AWD2"
+              },
+              {
+                "value": 10,
+                "source": "ADC3_AWD3"
+              },
+              {
+                "value": 11,
+                "source": "ADC5_AWD1"
+              },
+              {
+                "value": 12,
+                "source": "ADC5_AWD2"
+              },
+              {
+                "value": 13,
+                "source": "ADC5_AWD3"
+              }
+            ],
+            "ITR": [
+              {
+                "value": 0,
+                "source": "TIM1_TRGO"
+              },
+              {
+                "value": 1,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 2,
+                "source": "TIM3_TRGO"
+              },
+              {
+                "value": 3,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 4,
+                "source": "TIM5_TRGO"
+              },
+              {
+                "value": 5,
+                "source": "TIM8_TRGO"
+              },
+              {
+                "value": 6,
+                "source": "TIM15_TRGO"
+              },
+              {
+                "value": 7,
+                "source": "TIM16_OC1"
+              },
+              {
+                "value": 8,
+                "source": "TIM17_OC1"
+              }
+            ],
+            "OCREF_CLR": [
+              {
+                "value": 0,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 1,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP4_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP5_OUT"
+              },
+              {
+                "value": 5,
+                "source": "COMP6_OUT"
+              },
+              {
+                "value": 6,
+                "source": "COMP7_OUT"
+              }
+            ],
+            "SYS_BRK": [
+              {
+                "value": 0,
+                "source": "CORTEX_M4_LOCKUP"
+              },
+              {
+                "value": 1,
+                "source": "PVD"
+              },
+              {
+                "value": 2,
+                "source": "SRAM_PARITY_ERROR"
+              },
+              {
+                "value": 3,
+                "source": "FLASH_ECC_ERROR"
+              },
+              {
+                "value": 4,
+                "source": "CSS"
+              }
+            ],
+            "TI1": [
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP4_OUT"
+              }
+            ]
+          }
         },
         {
           "name": "TIM3",
@@ -8848,180 +8990,192 @@
               "request": 66
             }
           ],
-          "triggers": [
-            {
-              "signal": "TIMX_TI1_IN1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN2",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN3",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN4",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN5",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN6",
-              "source": "COMP6_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN7",
-              "source": "COMP7_OUT"
-            },
-            {
-              "signal": "TIMX_TI2_IN1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_TI2_IN2",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_TI2_IN3",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_TI2_IN4",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_TI2_IN5",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_TI2_IN6",
-              "source": "COMP6_OUT"
-            },
-            {
-              "signal": "TIMX_TI2_IN7",
-              "source": "COMP7_OUT"
-            },
-            {
-              "signal": "TIMX_TI3_IN1",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_ITR_IN0",
-              "source": "TIM1_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN1",
-              "source": "TIM2_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN3",
-              "source": "TIM4_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN4",
-              "source": "TIM5_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN5",
-              "source": "TIM8_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN6",
-              "source": "TIM15_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN7",
-              "source": "TIM16_OC1"
-            },
-            {
-              "signal": "TIMX_ITR_IN8",
-              "source": "TIM17_OC1"
-            },
-            {
-              "signal": "TIMX_ITR_IN9",
-              "source": "TIM20_TRGO"
-            },
-            {
-              "signal": "TIMX_ETR_IN1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN2",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN3",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN4",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN5",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN6",
-              "source": "COMP6_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN7",
-              "source": "COMP7_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN8",
-              "source": "TIM2_ETR"
-            },
-            {
-              "signal": "TIMX_ETR_IN9",
-              "source": "TIM4_ETR"
-            },
-            {
-              "signal": "TIMX_ETR_IN11",
-              "source": "ADC2_AWD1"
-            },
-            {
-              "signal": "TIMX_ETR_IN12",
-              "source": "ADC2_AWD2"
-            },
-            {
-              "signal": "TIMX_ETR_IN13",
-              "source": "ADC2_AWD3"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN0",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN1",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN2",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN3",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN4",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN5",
-              "source": "COMP6_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN6",
-              "source": "COMP7_OUT"
-            }
-          ]
+          "triggers": {
+            "ETR": [
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP4_OUT"
+              },
+              {
+                "value": 5,
+                "source": "COMP5_OUT"
+              },
+              {
+                "value": 6,
+                "source": "COMP6_OUT"
+              },
+              {
+                "value": 7,
+                "source": "COMP7_OUT"
+              },
+              {
+                "value": 8,
+                "source": "TIM2_ETR"
+              },
+              {
+                "value": 9,
+                "source": "TIM4_ETR"
+              },
+              {
+                "value": 11,
+                "source": "ADC2_AWD1"
+              },
+              {
+                "value": 12,
+                "source": "ADC2_AWD2"
+              },
+              {
+                "value": 13,
+                "source": "ADC2_AWD3"
+              }
+            ],
+            "ITR": [
+              {
+                "value": 0,
+                "source": "TIM1_TRGO"
+              },
+              {
+                "value": 1,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 3,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 4,
+                "source": "TIM5_TRGO"
+              },
+              {
+                "value": 5,
+                "source": "TIM8_TRGO"
+              },
+              {
+                "value": 6,
+                "source": "TIM15_TRGO"
+              },
+              {
+                "value": 7,
+                "source": "TIM16_OC1"
+              },
+              {
+                "value": 8,
+                "source": "TIM17_OC1"
+              },
+              {
+                "value": 9,
+                "source": "TIM20_TRGO"
+              }
+            ],
+            "OCREF_CLR": [
+              {
+                "value": 0,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 1,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP4_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP5_OUT"
+              },
+              {
+                "value": 5,
+                "source": "COMP6_OUT"
+              },
+              {
+                "value": 6,
+                "source": "COMP7_OUT"
+              }
+            ],
+            "TI1": [
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP4_OUT"
+              },
+              {
+                "value": 5,
+                "source": "COMP5_OUT"
+              },
+              {
+                "value": 6,
+                "source": "COMP6_OUT"
+              },
+              {
+                "value": 7,
+                "source": "COMP7_OUT"
+              }
+            ],
+            "TI2": [
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP4_OUT"
+              },
+              {
+                "value": 5,
+                "source": "COMP5_OUT"
+              },
+              {
+                "value": 6,
+                "source": "COMP6_OUT"
+              },
+              {
+                "value": 7,
+                "source": "COMP7_OUT"
+              }
+            ],
+            "TI3": [
+              {
+                "value": 1,
+                "source": "COMP3_OUT"
+              }
+            ]
+          }
         },
         {
           "name": "TIM4",
@@ -9159,140 +9313,152 @@
               "request": 71
             }
           ],
-          "triggers": [
-            {
-              "signal": "TIMX_TI1_IN1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN2",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN3",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN4",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN5",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN6",
-              "source": "COMP6_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN7",
-              "source": "COMP7_OUT"
-            },
-            {
-              "signal": "TIMX_TI2_IN1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_TI2_IN2",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_TI2_IN3",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_TI2_IN4",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_TI2_IN5",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_TI2_IN7",
-              "source": "COMP7_OUT"
-            },
-            {
-              "signal": "TIMX_TI3_IN1",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_TI4_IN1",
-              "source": "COMP6_OUT"
-            },
-            {
-              "signal": "TIMX_ITR_IN0",
-              "source": "TIM1_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN1",
-              "source": "TIM2_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN2",
-              "source": "TIM3_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN4",
-              "source": "TIM5_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN5",
-              "source": "TIM8_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN6",
-              "source": "TIM15_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN7",
-              "source": "TIM16_OC1"
-            },
-            {
-              "signal": "TIMX_ITR_IN8",
-              "source": "TIM17_OC1"
-            },
-            {
-              "signal": "TIMX_ITR_IN9",
-              "source": "TIM20_TRGO"
-            },
-            {
-              "signal": "TIMX_ETR_IN1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN2",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN3",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN4",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN5",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN6",
-              "source": "COMP6_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN7",
-              "source": "COMP7_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN8",
-              "source": "TIM3_ETR"
-            },
-            {
-              "signal": "TIMX_ETR_IN9",
-              "source": "TIM5_ETR"
-            }
-          ]
+          "triggers": {
+            "ETR": [
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP4_OUT"
+              },
+              {
+                "value": 5,
+                "source": "COMP5_OUT"
+              },
+              {
+                "value": 6,
+                "source": "COMP6_OUT"
+              },
+              {
+                "value": 7,
+                "source": "COMP7_OUT"
+              },
+              {
+                "value": 8,
+                "source": "TIM3_ETR"
+              },
+              {
+                "value": 9,
+                "source": "TIM5_ETR"
+              }
+            ],
+            "ITR": [
+              {
+                "value": 0,
+                "source": "TIM1_TRGO"
+              },
+              {
+                "value": 1,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 2,
+                "source": "TIM3_TRGO"
+              },
+              {
+                "value": 4,
+                "source": "TIM5_TRGO"
+              },
+              {
+                "value": 5,
+                "source": "TIM8_TRGO"
+              },
+              {
+                "value": 6,
+                "source": "TIM15_TRGO"
+              },
+              {
+                "value": 7,
+                "source": "TIM16_OC1"
+              },
+              {
+                "value": 8,
+                "source": "TIM17_OC1"
+              },
+              {
+                "value": 9,
+                "source": "TIM20_TRGO"
+              }
+            ],
+            "TI1": [
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP4_OUT"
+              },
+              {
+                "value": 5,
+                "source": "COMP5_OUT"
+              },
+              {
+                "value": 6,
+                "source": "COMP6_OUT"
+              },
+              {
+                "value": 7,
+                "source": "COMP7_OUT"
+              }
+            ],
+            "TI2": [
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP4_OUT"
+              },
+              {
+                "value": 5,
+                "source": "COMP5_OUT"
+              },
+              {
+                "value": 7,
+                "source": "COMP7_OUT"
+              }
+            ],
+            "TI3": [
+              {
+                "value": 1,
+                "source": "COMP5_OUT"
+              }
+            ],
+            "TI4": [
+              {
+                "value": 1,
+                "source": "COMP6_OUT"
+              }
+            ]
+          }
         },
         {
           "name": "TIM5",
@@ -9440,148 +9606,156 @@
               "request": 77
             }
           ],
-          "triggers": [
-            {
-              "signal": "TIMX_TI1_IN1",
-              "source": "LSI"
-            },
-            {
-              "signal": "TIMX_TI1_IN2",
-              "source": "LSE"
-            },
-            {
-              "signal": "TIMX_TI1_IN3",
-              "source": "RTC_WAKEUP"
-            },
-            {
-              "signal": "TIMX_TI1_IN4",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN5",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN6",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN7",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN8",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN9",
-              "source": "COMP6_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN10",
-              "source": "COMP7_OUT"
-            },
-            {
-              "signal": "TIMX_TI2_IN1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_TI2_IN2",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_TI2_IN3",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_TI2_IN4",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_TI2_IN5",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_TI2_IN6",
-              "source": "COMP6_OUT"
-            },
-            {
-              "signal": "TIMX_TI2_IN7",
-              "source": "COMP7_OUT"
-            },
-            {
-              "signal": "TIMX_ITR_IN0",
-              "source": "TIM1_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN1",
-              "source": "TIM2_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN2",
-              "source": "TIM3_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN3",
-              "source": "TIM4_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN5",
-              "source": "TIM8_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN6",
-              "source": "TIM15_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN7",
-              "source": "TIM16_OC1"
-            },
-            {
-              "signal": "TIMX_ITR_IN8",
-              "source": "TIM17_OC1"
-            },
-            {
-              "signal": "TIMX_ITR_IN9",
-              "source": "TIM20_TRGO"
-            },
-            {
-              "signal": "TIMX_ETR_IN1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN2",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN3",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN4",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN5",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN6",
-              "source": "COMP6_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN7",
-              "source": "COMP7_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN8",
-              "source": "TIM2_ETR"
-            },
-            {
-              "signal": "TIMX_ETR_IN9",
-              "source": "TIM3_ETR"
-            }
-          ]
+          "triggers": {
+            "ETR": [
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP4_OUT"
+              },
+              {
+                "value": 5,
+                "source": "COMP5_OUT"
+              },
+              {
+                "value": 6,
+                "source": "COMP6_OUT"
+              },
+              {
+                "value": 7,
+                "source": "COMP7_OUT"
+              },
+              {
+                "value": 8,
+                "source": "TIM2_ETR"
+              },
+              {
+                "value": 9,
+                "source": "TIM3_ETR"
+              }
+            ],
+            "ITR": [
+              {
+                "value": 0,
+                "source": "TIM1_TRGO"
+              },
+              {
+                "value": 1,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 2,
+                "source": "TIM3_TRGO"
+              },
+              {
+                "value": 3,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 5,
+                "source": "TIM8_TRGO"
+              },
+              {
+                "value": 6,
+                "source": "TIM15_TRGO"
+              },
+              {
+                "value": 7,
+                "source": "TIM16_OC1"
+              },
+              {
+                "value": 8,
+                "source": "TIM17_OC1"
+              },
+              {
+                "value": 9,
+                "source": "TIM20_TRGO"
+              }
+            ],
+            "TI1": [
+              {
+                "value": 1,
+                "source": "LSI"
+              },
+              {
+                "value": 2,
+                "source": "LSE"
+              },
+              {
+                "value": 3,
+                "source": "RTC_WAKEUP"
+              },
+              {
+                "value": 4,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 5,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 6,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 7,
+                "source": "COMP4_OUT"
+              },
+              {
+                "value": 8,
+                "source": "COMP5_OUT"
+              },
+              {
+                "value": 9,
+                "source": "COMP6_OUT"
+              },
+              {
+                "value": 10,
+                "source": "COMP7_OUT"
+              }
+            ],
+            "TI2": [
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP4_OUT"
+              },
+              {
+                "value": 5,
+                "source": "COMP5_OUT"
+              },
+              {
+                "value": 6,
+                "source": "COMP6_OUT"
+              },
+              {
+                "value": 7,
+                "source": "COMP7_OUT"
+              }
+            ]
+          }
         },
         {
           "name": "TIM6",
@@ -9967,216 +10141,230 @@
               "request": 55
             }
           ],
-          "triggers": [
-            {
-              "signal": "TIMX_TI1_IN1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN2",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN3",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN4",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_ITR_IN0",
-              "source": "TIM1_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN1",
-              "source": "TIM2_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN2",
-              "source": "TIM3_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN3",
-              "source": "TIM4_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN4",
-              "source": "TIM5_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN6",
-              "source": "TIM15_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN7",
-              "source": "TIM16_OC1"
-            },
-            {
-              "signal": "TIMX_ITR_IN8",
-              "source": "TIM17_OC1"
-            },
-            {
-              "signal": "TIMX_ITR_IN9",
-              "source": "TIM20_TRGO"
-            },
-            {
-              "signal": "TIMX_ETR_IN1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN2",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN3",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN4",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN5",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN6",
-              "source": "COMP6_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN7",
-              "source": "COMP7_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN8",
-              "source": "ADC2_AWD1"
-            },
-            {
-              "signal": "TIMX_ETR_IN9",
-              "source": "ADC2_AWD2"
-            },
-            {
-              "signal": "TIMX_ETR_IN10",
-              "source": "ADC2_AWD3"
-            },
-            {
-              "signal": "TIMX_ETR_IN11",
-              "source": "ADC3_AWD1"
-            },
-            {
-              "signal": "TIMX_ETR_IN12",
-              "source": "ADC3_AWD2"
-            },
-            {
-              "signal": "TIMX_ETR_IN13",
-              "source": "ADC3_AWD3"
-            },
-            {
-              "signal": "TIMX_BRK_IN1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN2",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN3",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN4",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN5",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN6",
-              "source": "COMP6_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN7",
-              "source": "COMP7_OUT"
-            },
-            {
-              "signal": "TIMX_BRK2_IN1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_BRK2_IN2",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_BRK2_IN3",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_BRK2_IN4",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_BRK2_IN5",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_BRK2_IN6",
-              "source": "COMP6_OUT"
-            },
-            {
-              "signal": "TIMX_BRK2_IN7",
-              "source": "COMP7_OUT"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN0",
-              "source": "CORTEX_M4_LOCKUP"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN1",
-              "source": "PVD"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN2",
-              "source": "SRAM_PARITY_ERROR"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN3",
-              "source": "FLASH_ECC_ERROR"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN4",
-              "source": "CSS"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN0",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN1",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN2",
-              "source": "COMP3_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN3",
-              "source": "COMP4_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN4",
-              "source": "COMP5_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN5",
-              "source": "COMP6_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN6",
-              "source": "COMP7_OUT"
-            }
-          ]
+          "triggers": {
+            "BRK": [
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP4_OUT"
+              },
+              {
+                "value": 5,
+                "source": "COMP5_OUT"
+              },
+              {
+                "value": 6,
+                "source": "COMP6_OUT"
+              },
+              {
+                "value": 7,
+                "source": "COMP7_OUT"
+              }
+            ],
+            "BRK2": [
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP4_OUT"
+              },
+              {
+                "value": 5,
+                "source": "COMP5_OUT"
+              },
+              {
+                "value": 6,
+                "source": "COMP6_OUT"
+              },
+              {
+                "value": 7,
+                "source": "COMP7_OUT"
+              }
+            ],
+            "ETR": [
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP4_OUT"
+              },
+              {
+                "value": 5,
+                "source": "COMP5_OUT"
+              },
+              {
+                "value": 6,
+                "source": "COMP6_OUT"
+              },
+              {
+                "value": 7,
+                "source": "COMP7_OUT"
+              },
+              {
+                "value": 8,
+                "source": "ADC2_AWD1"
+              },
+              {
+                "value": 9,
+                "source": "ADC2_AWD2"
+              },
+              {
+                "value": 10,
+                "source": "ADC2_AWD3"
+              },
+              {
+                "value": 11,
+                "source": "ADC3_AWD1"
+              },
+              {
+                "value": 12,
+                "source": "ADC3_AWD2"
+              },
+              {
+                "value": 13,
+                "source": "ADC3_AWD3"
+              }
+            ],
+            "ITR": [
+              {
+                "value": 0,
+                "source": "TIM1_TRGO"
+              },
+              {
+                "value": 1,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 2,
+                "source": "TIM3_TRGO"
+              },
+              {
+                "value": 3,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 4,
+                "source": "TIM5_TRGO"
+              },
+              {
+                "value": 6,
+                "source": "TIM15_TRGO"
+              },
+              {
+                "value": 7,
+                "source": "TIM16_OC1"
+              },
+              {
+                "value": 8,
+                "source": "TIM17_OC1"
+              },
+              {
+                "value": 9,
+                "source": "TIM20_TRGO"
+              }
+            ],
+            "OCREF_CLR": [
+              {
+                "value": 0,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 1,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP4_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP5_OUT"
+              },
+              {
+                "value": 5,
+                "source": "COMP6_OUT"
+              },
+              {
+                "value": 6,
+                "source": "COMP7_OUT"
+              }
+            ],
+            "SYS_BRK": [
+              {
+                "value": 0,
+                "source": "CORTEX_M4_LOCKUP"
+              },
+              {
+                "value": 1,
+                "source": "PVD"
+              },
+              {
+                "value": 2,
+                "source": "SRAM_PARITY_ERROR"
+              },
+              {
+                "value": 3,
+                "source": "FLASH_ECC_ERROR"
+              },
+              {
+                "value": 4,
+                "source": "CSS"
+              }
+            ],
+            "TI1": [
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 3,
+                "source": "COMP3_OUT"
+              },
+              {
+                "value": 4,
+                "source": "COMP4_OUT"
+              }
+            ]
+          }
         },
         {
           "name": "TS_CAL1",

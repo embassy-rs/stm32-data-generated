@@ -1464,7 +1464,177 @@
               "dma": "GPDMA1",
               "request": 0
             }
-          ]
+          ],
+          "triggers": {
+            "EXT_TRG": [
+              {
+                "value": 0,
+                "source": "TIM1_CC1"
+              },
+              {
+                "value": 1,
+                "source": "TIM1_CC2"
+              },
+              {
+                "value": 2,
+                "source": "TIM1_CC3"
+              },
+              {
+                "value": 3,
+                "source": "TIM2_CC2"
+              },
+              {
+                "value": 4,
+                "source": "TIM3_TRGO"
+              },
+              {
+                "value": 5,
+                "source": "TIM4_CC4"
+              },
+              {
+                "value": 6,
+                "source": "EXTI11_TRG"
+              },
+              {
+                "value": 7,
+                "source": "TIM8_TRGO"
+              },
+              {
+                "value": 8,
+                "source": "TIM8_TRGO2"
+              },
+              {
+                "value": 9,
+                "source": "TIM1_TRGO"
+              },
+              {
+                "value": 10,
+                "source": "TIM1_TRGO2"
+              },
+              {
+                "value": 11,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 12,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 13,
+                "source": "TIM6_TRGO"
+              },
+              {
+                "value": 14,
+                "source": "TIM15_TRGO"
+              },
+              {
+                "value": 15,
+                "source": "TIM3_CC4"
+              },
+              {
+                "value": 16,
+                "source": "EXTI15_TRG"
+              },
+              {
+                "value": 18,
+                "source": "LPTIM1_CH1"
+              },
+              {
+                "value": 19,
+                "source": "LPTIM2_CH1"
+              },
+              {
+                "value": 20,
+                "source": "LPTIM3_CH1"
+              },
+              {
+                "value": 21,
+                "source": "LPTIM4_TRGO"
+              }
+            ],
+            "JEXT_TRG": [
+              {
+                "value": 0,
+                "source": "TIM1_TRGO"
+              },
+              {
+                "value": 1,
+                "source": "TIM1_CC4"
+              },
+              {
+                "value": 2,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 3,
+                "source": "TIM2_CC1"
+              },
+              {
+                "value": 4,
+                "source": "TIM3_CC4"
+              },
+              {
+                "value": 5,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 6,
+                "source": "EXTI15_TRG"
+              },
+              {
+                "value": 7,
+                "source": "TIM8_CC4"
+              },
+              {
+                "value": 8,
+                "source": "TIM1_TRGO2"
+              },
+              {
+                "value": 9,
+                "source": "TIM8_TRGO"
+              },
+              {
+                "value": 10,
+                "source": "TIM8_TRGO2"
+              },
+              {
+                "value": 11,
+                "source": "TIM3_CC3"
+              },
+              {
+                "value": 12,
+                "source": "TIM3_TRGO"
+              },
+              {
+                "value": 13,
+                "source": "TIM3_CC1"
+              },
+              {
+                "value": 14,
+                "source": "TIM6_TRGO"
+              },
+              {
+                "value": 15,
+                "source": "TIM15_TRGO"
+              },
+              {
+                "value": 18,
+                "source": "LPTIM1_CH2"
+              },
+              {
+                "value": 19,
+                "source": "LPTIM2_CH2"
+              },
+              {
+                "value": 20,
+                "source": "LPTIM3_CH1"
+              },
+              {
+                "value": 21,
+                "source": "LPTIM4_TRGO"
+              }
+            ]
+          }
         },
         {
           "name": "ADC12_COMMON",
@@ -1588,7 +1758,177 @@
               "dma": "GPDMA1",
               "request": 123
             }
-          ]
+          ],
+          "triggers": {
+            "EXT_TRG": [
+              {
+                "value": 0,
+                "source": "TIM1_CC1"
+              },
+              {
+                "value": 1,
+                "source": "TIM1_CC2"
+              },
+              {
+                "value": 2,
+                "source": "TIM1_CC3"
+              },
+              {
+                "value": 3,
+                "source": "TIM2_CC2"
+              },
+              {
+                "value": 4,
+                "source": "TIM3_TRGO"
+              },
+              {
+                "value": 5,
+                "source": "TIM4_CC4"
+              },
+              {
+                "value": 6,
+                "source": "EXTI11_TRG"
+              },
+              {
+                "value": 7,
+                "source": "TIM8_TRGO"
+              },
+              {
+                "value": 8,
+                "source": "TIM8_TRGO2"
+              },
+              {
+                "value": 9,
+                "source": "TIM1_TRGO"
+              },
+              {
+                "value": 10,
+                "source": "TIM1_TRGO2"
+              },
+              {
+                "value": 11,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 12,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 13,
+                "source": "TIM6_TRGO"
+              },
+              {
+                "value": 14,
+                "source": "TIM15_TRGO"
+              },
+              {
+                "value": 15,
+                "source": "TIM3_CC4"
+              },
+              {
+                "value": 16,
+                "source": "EXTI15_TRG"
+              },
+              {
+                "value": 18,
+                "source": "LPTIM1_CH1"
+              },
+              {
+                "value": 19,
+                "source": "LPTIM2_CH1"
+              },
+              {
+                "value": 20,
+                "source": "LPTIM3_CH1"
+              },
+              {
+                "value": 21,
+                "source": "LPTIM4_TRGO"
+              }
+            ],
+            "JEXT_TRG": [
+              {
+                "value": 0,
+                "source": "TIM1_TRGO"
+              },
+              {
+                "value": 1,
+                "source": "TIM1_CC4"
+              },
+              {
+                "value": 2,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 3,
+                "source": "TIM2_CC1"
+              },
+              {
+                "value": 4,
+                "source": "TIM3_CC4"
+              },
+              {
+                "value": 5,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 6,
+                "source": "EXTI15_TRG"
+              },
+              {
+                "value": 7,
+                "source": "TIM8_CC4"
+              },
+              {
+                "value": 8,
+                "source": "TIM1_TRGO2"
+              },
+              {
+                "value": 9,
+                "source": "TIM8_TRGO"
+              },
+              {
+                "value": 10,
+                "source": "TIM8_TRGO2"
+              },
+              {
+                "value": 11,
+                "source": "TIM3_CC3"
+              },
+              {
+                "value": 12,
+                "source": "TIM3_TRGO"
+              },
+              {
+                "value": 13,
+                "source": "TIM3_CC1"
+              },
+              {
+                "value": 14,
+                "source": "TIM6_TRGO"
+              },
+              {
+                "value": 15,
+                "source": "TIM15_TRGO"
+              },
+              {
+                "value": 18,
+                "source": "LPTIM1_CH2"
+              },
+              {
+                "value": 19,
+                "source": "LPTIM2_CH2"
+              },
+              {
+                "value": 20,
+                "source": "LPTIM3_CH1"
+              },
+              {
+                "value": 21,
+                "source": "LPTIM4_TRGO"
+              }
+            ]
+          }
         },
         {
           "name": "ADC4",
@@ -2197,52 +2537,58 @@
               "request": 9
             }
           ],
-          "triggers": [
-            {
-              "signal": "DAC_CHX_TRG1",
-              "source": "TIM1_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG2",
-              "source": "TIM2_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG3",
-              "source": "TIM4_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG4",
-              "source": "TIM5_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG5",
-              "source": "TIM6_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG6",
-              "source": "TIM7_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG7",
-              "source": "TIM8_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG8",
-              "source": "TIM15_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG11",
-              "source": "LPTIM1_CH1"
-            },
-            {
-              "signal": "DAC_CHX_TRG12",
-              "source": "LPTIM3_CH1"
-            },
-            {
-              "signal": "DAC_CHX_TRG13",
-              "source": "EXTI9_TRG"
-            }
-          ]
+          "triggers": {
+            "CHX_TRG": [
+              {
+                "value": 0,
+                "source": "SOFTWARE"
+              },
+              {
+                "value": 1,
+                "source": "TIM1_TRGO"
+              },
+              {
+                "value": 2,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 3,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 4,
+                "source": "TIM5_TRGO"
+              },
+              {
+                "value": 5,
+                "source": "TIM6_TRGO"
+              },
+              {
+                "value": 6,
+                "source": "TIM7_TRGO"
+              },
+              {
+                "value": 7,
+                "source": "TIM8_TRGO"
+              },
+              {
+                "value": 8,
+                "source": "TIM15_TRGO"
+              },
+              {
+                "value": 11,
+                "source": "LPTIM1_CH1"
+              },
+              {
+                "value": 12,
+                "source": "LPTIM3_CH1"
+              },
+              {
+                "value": 13,
+                "source": "EXTI9_TRG"
+              }
+            ]
+          }
         },
         {
           "name": "DBGMCU",
@@ -3532,240 +3878,242 @@
               "interrupt": "GPDMA1_Channel9"
             }
           ],
-          "triggers": [
-            {
-              "signal": "GPDMA_TRG0",
-              "source": "EXTI0_TRG"
-            },
-            {
-              "signal": "GPDMA_TRG1",
-              "source": "EXTI1_TRG"
-            },
-            {
-              "signal": "GPDMA_TRG2",
-              "source": "EXTI2_TRG"
-            },
-            {
-              "signal": "GPDMA_TRG3",
-              "source": "EXTI3_TRG"
-            },
-            {
-              "signal": "GPDMA_TRG4",
-              "source": "EXTI4_TRG"
-            },
-            {
-              "signal": "GPDMA_TRG5",
-              "source": "EXTI5_TRG"
-            },
-            {
-              "signal": "GPDMA_TRG6",
-              "source": "EXTI6_TRG"
-            },
-            {
-              "signal": "GPDMA_TRG7",
-              "source": "EXTI7_TRG"
-            },
-            {
-              "signal": "GPDMA_TRG8",
-              "source": "TAMP_TRG1"
-            },
-            {
-              "signal": "GPDMA_TRG9",
-              "source": "TAMP_TRG2"
-            },
-            {
-              "signal": "GPDMA_TRG10",
-              "source": "TAMP_TRG3"
-            },
-            {
-              "signal": "GPDMA_TRG11",
-              "source": "LPTIM1_CH1"
-            },
-            {
-              "signal": "GPDMA_TRG12",
-              "source": "LPTIM1_CH2"
-            },
-            {
-              "signal": "GPDMA_TRG13",
-              "source": "LPTIM2_CH1"
-            },
-            {
-              "signal": "GPDMA_TRG14",
-              "source": "LPTIM2_CH2"
-            },
-            {
-              "signal": "GPDMA_TRG15",
-              "source": "LPTIM4_OUT"
-            },
-            {
-              "signal": "GPDMA_TRG16",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "GPDMA_TRG17",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "GPDMA_TRG18",
-              "source": "RTC_ALRA_TRG"
-            },
-            {
-              "signal": "GPDMA_TRG19",
-              "source": "RTC_ALRB_TRG"
-            },
-            {
-              "signal": "GPDMA_TRG20",
-              "source": "RTC_WUT_TRG"
-            },
-            {
-              "signal": "GPDMA_TRG22",
-              "source": "GPDMA_CH0_TC"
-            },
-            {
-              "signal": "GPDMA_TRG23",
-              "source": "GPDMA_CH1_TC"
-            },
-            {
-              "signal": "GPDMA_TRG24",
-              "source": "GPDMA_CH2_TC"
-            },
-            {
-              "signal": "GPDMA_TRG25",
-              "source": "GPDMA_CH3_TC"
-            },
-            {
-              "signal": "GPDMA_TRG26",
-              "source": "GPDMA_CH4_TC"
-            },
-            {
-              "signal": "GPDMA_TRG27",
-              "source": "GPDMA_CH5_TC"
-            },
-            {
-              "signal": "GPDMA_TRG28",
-              "source": "GPDMA_CH6_TC"
-            },
-            {
-              "signal": "GPDMA_TRG29",
-              "source": "GPDMA_CH7_TC"
-            },
-            {
-              "signal": "GPDMA_TRG30",
-              "source": "GPDMA_CH8_TC"
-            },
-            {
-              "signal": "GPDMA_TRG31",
-              "source": "GPDMA_CH9_TC"
-            },
-            {
-              "signal": "GPDMA_TRG32",
-              "source": "GPDMA_CH10_TC"
-            },
-            {
-              "signal": "GPDMA_TRG33",
-              "source": "GPDMA_CH11_TC"
-            },
-            {
-              "signal": "GPDMA_TRG34",
-              "source": "GPDMA_CH12_TC"
-            },
-            {
-              "signal": "GPDMA_TRG35",
-              "source": "GPDMA_CH13_TC"
-            },
-            {
-              "signal": "GPDMA_TRG36",
-              "source": "GPDMA_CH14_TC"
-            },
-            {
-              "signal": "GPDMA_TRG37",
-              "source": "GPDMA_CH15_TC"
-            },
-            {
-              "signal": "GPDMA_TRG38",
-              "source": "LPDMA_CH0_TC"
-            },
-            {
-              "signal": "GPDMA_TRG39",
-              "source": "LPDMA_CH1_TC"
-            },
-            {
-              "signal": "GPDMA_TRG40",
-              "source": "LPDMA_CH2_TC"
-            },
-            {
-              "signal": "GPDMA_TRG41",
-              "source": "LPDMA_CH3_TC"
-            },
-            {
-              "signal": "GPDMA_TRG42",
-              "source": "TIM2_TRGO"
-            },
-            {
-              "signal": "GPDMA_TRG43",
-              "source": "TIM15_TRGO"
-            },
-            {
-              "signal": "GPDMA_TRG44",
-              "source": "TIM3_TRGO"
-            },
-            {
-              "signal": "GPDMA_TRG45",
-              "source": "TIM4_TRGO"
-            },
-            {
-              "signal": "GPDMA_TRG46",
-              "source": "TIM5_TRGO"
-            },
-            {
-              "signal": "GPDMA_TRG47",
-              "source": "LTDC_LI"
-            },
-            {
-              "signal": "GPDMA_TRG48",
-              "source": "DSI_TE"
-            },
-            {
-              "signal": "GPDMA_TRG49",
-              "source": "DSI_ER"
-            },
-            {
-              "signal": "GPDMA_TRG50",
-              "source": "DMA2D_TC"
-            },
-            {
-              "signal": "GPDMA_TRG51",
-              "source": "DMA2D_CTC"
-            },
-            {
-              "signal": "GPDMA_TRG52",
-              "source": "DMA2D_TW"
-            },
-            {
-              "signal": "GPDMA_TRG53",
-              "source": "GPU2D_FLAG0"
-            },
-            {
-              "signal": "GPDMA_TRG54",
-              "source": "GPU2D_FLAG1"
-            },
-            {
-              "signal": "GPDMA_TRG55",
-              "source": "GPU2D_FLAG2"
-            },
-            {
-              "signal": "GPDMA_TRG56",
-              "source": "GPU2D_FLAG3"
-            },
-            {
-              "signal": "GPDMA_TRG57",
-              "source": "ADC4_AWD1"
-            },
-            {
-              "signal": "GPDMA_TRG58",
-              "source": "ADC1_AWD1"
-            }
-          ]
+          "triggers": {
+            "TRG": [
+              {
+                "value": 0,
+                "source": "EXTI0_TRG"
+              },
+              {
+                "value": 1,
+                "source": "EXTI1_TRG"
+              },
+              {
+                "value": 2,
+                "source": "EXTI2_TRG"
+              },
+              {
+                "value": 3,
+                "source": "EXTI3_TRG"
+              },
+              {
+                "value": 4,
+                "source": "EXTI4_TRG"
+              },
+              {
+                "value": 5,
+                "source": "EXTI5_TRG"
+              },
+              {
+                "value": 6,
+                "source": "EXTI6_TRG"
+              },
+              {
+                "value": 7,
+                "source": "EXTI7_TRG"
+              },
+              {
+                "value": 8,
+                "source": "TAMP_TRG1"
+              },
+              {
+                "value": 9,
+                "source": "TAMP_TRG2"
+              },
+              {
+                "value": 10,
+                "source": "TAMP_TRG3"
+              },
+              {
+                "value": 11,
+                "source": "LPTIM1_CH1"
+              },
+              {
+                "value": 12,
+                "source": "LPTIM1_CH2"
+              },
+              {
+                "value": 13,
+                "source": "LPTIM2_CH1"
+              },
+              {
+                "value": 14,
+                "source": "LPTIM2_CH2"
+              },
+              {
+                "value": 15,
+                "source": "LPTIM4_TRGO"
+              },
+              {
+                "value": 16,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 17,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 18,
+                "source": "RTC_ALRA_TRG"
+              },
+              {
+                "value": 19,
+                "source": "RTC_ALRB_TRG"
+              },
+              {
+                "value": 20,
+                "source": "RTC_WUT_TRG"
+              },
+              {
+                "value": 22,
+                "source": "GPDMA1_CH0_TC"
+              },
+              {
+                "value": 23,
+                "source": "GPDMA1_CH1_TC"
+              },
+              {
+                "value": 24,
+                "source": "GPDMA1_CH2_TC"
+              },
+              {
+                "value": 25,
+                "source": "GPDMA1_CH3_TC"
+              },
+              {
+                "value": 26,
+                "source": "GPDMA1_CH4_TC"
+              },
+              {
+                "value": 27,
+                "source": "GPDMA1_CH5_TC"
+              },
+              {
+                "value": 28,
+                "source": "GPDMA1_CH6_TC"
+              },
+              {
+                "value": 29,
+                "source": "GPDMA1_CH7_TC"
+              },
+              {
+                "value": 30,
+                "source": "GPDMA1_CH8_TC"
+              },
+              {
+                "value": 31,
+                "source": "GPDMA1_CH9_TC"
+              },
+              {
+                "value": 32,
+                "source": "GPDMA1_CH10_TC"
+              },
+              {
+                "value": 33,
+                "source": "GPDMA1_CH11_TC"
+              },
+              {
+                "value": 34,
+                "source": "GPDMA1_CH12_TC"
+              },
+              {
+                "value": 35,
+                "source": "GPDMA1_CH13_TC"
+              },
+              {
+                "value": 36,
+                "source": "GPDMA1_CH14_TC"
+              },
+              {
+                "value": 37,
+                "source": "GPDMA1_CH15_TC"
+              },
+              {
+                "value": 38,
+                "source": "LPDMA1_CH0_TC"
+              },
+              {
+                "value": 39,
+                "source": "LPDMA1_CH1_TC"
+              },
+              {
+                "value": 40,
+                "source": "LPDMA1_CH2_TC"
+              },
+              {
+                "value": 41,
+                "source": "LPDMA1_CH3_TC"
+              },
+              {
+                "value": 42,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 43,
+                "source": "TIM15_TRGO"
+              },
+              {
+                "value": 44,
+                "source": "TIM3_TRGO"
+              },
+              {
+                "value": 45,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 46,
+                "source": "TIM5_TRGO"
+              },
+              {
+                "value": 47,
+                "source": "LTDC_LI"
+              },
+              {
+                "value": 48,
+                "source": "DSI_TE"
+              },
+              {
+                "value": 49,
+                "source": "DSI_ER"
+              },
+              {
+                "value": 50,
+                "source": "DMA2D_TC"
+              },
+              {
+                "value": 51,
+                "source": "DMA2D_CTC"
+              },
+              {
+                "value": 52,
+                "source": "DMA2D_TW"
+              },
+              {
+                "value": 53,
+                "source": "GPU2D_FLAG0"
+              },
+              {
+                "value": 54,
+                "source": "GPU2D_FLAG1"
+              },
+              {
+                "value": 55,
+                "source": "GPU2D_FLAG2"
+              },
+              {
+                "value": 56,
+                "source": "GPU2D_FLAG3"
+              },
+              {
+                "value": 57,
+                "source": "ADC4_AWD1"
+              },
+              {
+                "value": 58,
+                "source": "ADC1_AWD1"
+              }
+            ]
+          }
         },
         {
           "name": "GPIOA",
@@ -5146,136 +5494,138 @@
           "dma_memory_regions": [
             "SRAM4"
           ],
-          "triggers": [
-            {
-              "signal": "LPDMA_TRG0",
-              "source": "EXTI0_TRG"
-            },
-            {
-              "signal": "LPDMA_TRG1",
-              "source": "EXTI1_TRG"
-            },
-            {
-              "signal": "LPDMA_TRG2",
-              "source": "EXTI2_TRG"
-            },
-            {
-              "signal": "LPDMA_TRG3",
-              "source": "EXTI3_TRG"
-            },
-            {
-              "signal": "LPDMA_TRG4",
-              "source": "EXTI4_TRG"
-            },
-            {
-              "signal": "LPDMA_TRG5",
-              "source": "TAMP_TRG1"
-            },
-            {
-              "signal": "LPDMA_TRG6",
-              "source": "TAMP_TRG2"
-            },
-            {
-              "signal": "LPDMA_TRG7",
-              "source": "TAMP_TRG3"
-            },
-            {
-              "signal": "LPDMA_TRG8",
-              "source": "LPTIM1_CH1"
-            },
-            {
-              "signal": "LPDMA_TRG9",
-              "source": "LPTIM1_CH2"
-            },
-            {
-              "signal": "LPDMA_TRG10",
-              "source": "LPTIM3_CH1"
-            },
-            {
-              "signal": "LPDMA_TRG11",
-              "source": "LPTIM4_OUT"
-            },
-            {
-              "signal": "LPDMA_TRG12",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "LPDMA_TRG13",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "LPDMA_TRG14",
-              "source": "RTC_ALRA_TRG"
-            },
-            {
-              "signal": "LPDMA_TRG15",
-              "source": "RTC_ALRB_TRG"
-            },
-            {
-              "signal": "LPDMA_TRG16",
-              "source": "RTC_WUT_TRG"
-            },
-            {
-              "signal": "LPDMA_TRG17",
-              "source": "ADC4_AWD1"
-            },
-            {
-              "signal": "LPDMA_TRG18",
-              "source": "LPDMA_CH0_TC"
-            },
-            {
-              "signal": "LPDMA_TRG19",
-              "source": "LPDMA_CH1_TC"
-            },
-            {
-              "signal": "LPDMA_TRG20",
-              "source": "LPDMA_CH2_TC"
-            },
-            {
-              "signal": "LPDMA_TRG21",
-              "source": "LPDMA_CH3_TC"
-            },
-            {
-              "signal": "LPDMA_TRG22",
-              "source": "GPDMA_CH0_TC"
-            },
-            {
-              "signal": "LPDMA_TRG23",
-              "source": "GPDMA_CH1_TC"
-            },
-            {
-              "signal": "LPDMA_TRG24",
-              "source": "GPDMA_CH4_TC"
-            },
-            {
-              "signal": "LPDMA_TRG25",
-              "source": "GPDMA_CH5_TC"
-            },
-            {
-              "signal": "LPDMA_TRG26",
-              "source": "GPDMA_CH6_TC"
-            },
-            {
-              "signal": "LPDMA_TRG27",
-              "source": "GPDMA_CH7_TC"
-            },
-            {
-              "signal": "LPDMA_TRG28",
-              "source": "GPDMA_CH12_TC"
-            },
-            {
-              "signal": "LPDMA_TRG29",
-              "source": "GPDMA_CH13_TC"
-            },
-            {
-              "signal": "LPDMA_TRG30",
-              "source": "TIM2_TRGO"
-            },
-            {
-              "signal": "LPDMA_TRG31",
-              "source": "TIM15_TRGO"
-            }
-          ]
+          "triggers": {
+            "TRG": [
+              {
+                "value": 0,
+                "source": "EXTI0_TRG"
+              },
+              {
+                "value": 1,
+                "source": "EXTI1_TRG"
+              },
+              {
+                "value": 2,
+                "source": "EXTI2_TRG"
+              },
+              {
+                "value": 3,
+                "source": "EXTI3_TRG"
+              },
+              {
+                "value": 4,
+                "source": "EXTI4_TRG"
+              },
+              {
+                "value": 5,
+                "source": "TAMP_TRG1"
+              },
+              {
+                "value": 6,
+                "source": "TAMP_TRG2"
+              },
+              {
+                "value": 7,
+                "source": "TAMP_TRG3"
+              },
+              {
+                "value": 8,
+                "source": "LPTIM1_CH1"
+              },
+              {
+                "value": 9,
+                "source": "LPTIM1_CH2"
+              },
+              {
+                "value": 10,
+                "source": "LPTIM3_CH1"
+              },
+              {
+                "value": 11,
+                "source": "LPTIM4_TRGO"
+              },
+              {
+                "value": 12,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 13,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 14,
+                "source": "RTC_ALRA_TRG"
+              },
+              {
+                "value": 15,
+                "source": "RTC_ALRB_TRG"
+              },
+              {
+                "value": 16,
+                "source": "RTC_WUT_TRG"
+              },
+              {
+                "value": 17,
+                "source": "ADC4_AWD1"
+              },
+              {
+                "value": 18,
+                "source": "LPDMA1_CH0_TC"
+              },
+              {
+                "value": 19,
+                "source": "LPDMA1_CH1_TC"
+              },
+              {
+                "value": 20,
+                "source": "LPDMA1_CH2_TC"
+              },
+              {
+                "value": 21,
+                "source": "LPDMA1_CH3_TC"
+              },
+              {
+                "value": 22,
+                "source": "GPDMA1_CH0_TC"
+              },
+              {
+                "value": 23,
+                "source": "GPDMA1_CH1_TC"
+              },
+              {
+                "value": 24,
+                "source": "GPDMA1_CH4_TC"
+              },
+              {
+                "value": 25,
+                "source": "GPDMA1_CH5_TC"
+              },
+              {
+                "value": 26,
+                "source": "GPDMA1_CH6_TC"
+              },
+              {
+                "value": 27,
+                "source": "GPDMA1_CH7_TC"
+              },
+              {
+                "value": 28,
+                "source": "GPDMA1_CH12_TC"
+              },
+              {
+                "value": 29,
+                "source": "GPDMA1_CH13_TC"
+              },
+              {
+                "value": 30,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 31,
+                "source": "TIM15_TRGO"
+              }
+            ]
+          }
         },
         {
           "name": "LPTIM1",

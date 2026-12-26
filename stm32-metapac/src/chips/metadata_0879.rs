@@ -1007,64 +1007,67 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         ],
         dma_channels: &[],
         dma_memory_regions: None,
-        triggers: &[
-            PeripheralTrigger {
-                signal: "DFSDM1_JTRG0",
-                source: "TIM1_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DFSDM1_JTRG1",
-                source: "TIM1_TRGO2",
-            },
-            PeripheralTrigger {
-                signal: "DFSDM1_JTRG2",
-                source: "TIM8_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DFSDM1_JTRG3",
-                source: "TIM8_TRGO2",
-            },
-            PeripheralTrigger {
-                signal: "DFSDM1_JTRG4",
-                source: "TIM3_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DFSDM1_JTRG5",
-                source: "TIM4_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DFSDM1_JTRG6",
-                source: "TIM16_OC1",
-            },
-            PeripheralTrigger {
-                signal: "DFSDM1_JTRG7",
-                source: "TIM6_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DFSDM1_JTRG8",
-                source: "TIM7_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DFSDM1_JTRG24",
-                source: "EXTI11",
-            },
-            PeripheralTrigger {
-                signal: "DFSDM1_JTRG25",
-                source: "EXTI15",
-            },
-            PeripheralTrigger {
-                signal: "DFSDM1_JTRG26",
-                source: "LPTIM1_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DFSDM1_JTRG27",
-                source: "LPTIM2_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DFSDM1_JTRG28",
-                source: "LPTIM3_TRGO",
-            },
-        ],
+        triggers: &[PeripheralTrigger {
+            input: "JTRG",
+            sources: &[
+                PeripheralTriggerSource {
+                    value: 0,
+                    source: "TIM1_TRGO",
+                },
+                PeripheralTriggerSource {
+                    value: 1,
+                    source: "TIM1_TRGO2",
+                },
+                PeripheralTriggerSource {
+                    value: 2,
+                    source: "TIM8_TRGO",
+                },
+                PeripheralTriggerSource {
+                    value: 3,
+                    source: "TIM8_TRGO2",
+                },
+                PeripheralTriggerSource {
+                    value: 4,
+                    source: "TIM3_TRGO",
+                },
+                PeripheralTriggerSource {
+                    value: 5,
+                    source: "TIM4_TRGO",
+                },
+                PeripheralTriggerSource {
+                    value: 6,
+                    source: "TIM16_OC1",
+                },
+                PeripheralTriggerSource {
+                    value: 7,
+                    source: "TIM6_TRGO",
+                },
+                PeripheralTriggerSource {
+                    value: 8,
+                    source: "TIM7_TRGO",
+                },
+                PeripheralTriggerSource {
+                    value: 24,
+                    source: "EXTI11_TRG",
+                },
+                PeripheralTriggerSource {
+                    value: 25,
+                    source: "EXTI15_TRG",
+                },
+                PeripheralTriggerSource {
+                    value: 26,
+                    source: "LPTIM1_TRGO",
+                },
+                PeripheralTriggerSource {
+                    value: 27,
+                    source: "LPTIM2_TRGO",
+                },
+                PeripheralTriggerSource {
+                    value: 28,
+                    source: "LPTIM3_TRGO",
+                },
+            ],
+        }],
         interrupts: &[
             PeripheralInterrupt {
                 signal: "FLT0",
@@ -6046,12 +6049,18 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         dma_memory_regions: None,
         triggers: &[
             PeripheralTrigger {
-                signal: "TIMX_BRK_IN1",
-                source: "DFSDM1_BREAK0",
+                input: "BRK",
+                sources: &[PeripheralTriggerSource {
+                    value: 1,
+                    source: "DFSDM1_BREAK0",
+                }],
             },
             PeripheralTrigger {
-                signal: "TIMX_BRK_IN2",
-                source: "DFSDM1_BREAK1",
+                input: "BRK2",
+                sources: &[PeripheralTriggerSource {
+                    value: 1,
+                    source: "DFSDM1_BREAK1",
+                }],
             },
         ],
         interrupts: &[
@@ -6108,16 +6117,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         ],
         dma_channels: &[],
         dma_memory_regions: None,
-        triggers: &[
-            PeripheralTrigger {
-                signal: "TIMX_BRK_IN1",
-                source: "DFSDM1_BREAK0",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK_IN2",
-                source: "DFSDM1_BREAK1",
-            },
-        ],
+        triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
                 signal: "BRK",
@@ -6174,16 +6174,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         ],
         dma_channels: &[],
         dma_memory_regions: None,
-        triggers: &[
-            PeripheralTrigger {
-                signal: "TIMX_BRK_IN1",
-                source: "DFSDM1_BREAK0",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK_IN2",
-                source: "DFSDM1_BREAK1",
-            },
-        ],
+        triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
                 signal: "BRK",
@@ -6240,16 +6231,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         ],
         dma_channels: &[],
         dma_memory_regions: None,
-        triggers: &[
-            PeripheralTrigger {
-                signal: "TIMX_BRK_IN1",
-                source: "DFSDM1_BREAK0",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK_IN2",
-                source: "DFSDM1_BREAK1",
-            },
-        ],
+        triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
                 signal: "BRK",
@@ -6342,8 +6324,11 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         dma_channels: &[],
         dma_memory_regions: None,
         triggers: &[PeripheralTrigger {
-            signal: "TIMX_BRK_IN1",
-            source: "DFSDM1_BREAK0",
+            input: "BRK",
+            sources: &[PeripheralTriggerSource {
+                value: 1,
+                source: "DFSDM1_BREAK0",
+            }],
         }],
         interrupts: &[
             PeripheralInterrupt {
@@ -6431,16 +6416,13 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         ],
         dma_channels: &[],
         dma_memory_regions: None,
-        triggers: &[
-            PeripheralTrigger {
-                signal: "TIMX_BRK_IN1",
-                source: "DFSDM1_BREAK0",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK_IN2",
+        triggers: &[PeripheralTrigger {
+            input: "BRK",
+            sources: &[PeripheralTriggerSource {
+                value: 1,
                 source: "DFSDM1_BREAK1",
-            },
-        ],
+            }],
+        }],
         interrupts: &[
             PeripheralInterrupt {
                 signal: "BRK",
@@ -6517,16 +6499,13 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         ],
         dma_channels: &[],
         dma_memory_regions: None,
-        triggers: &[
-            PeripheralTrigger {
-                signal: "TIMX_BRK_IN1",
-                source: "DFSDM1_BREAK0",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK_IN2",
-                source: "DFSDM1_BREAK1",
-            },
-        ],
+        triggers: &[PeripheralTrigger {
+            input: "BRK",
+            sources: &[PeripheralTriggerSource {
+                value: 1,
+                source: "DFSDM1_BREAK2",
+            }],
+        }],
         interrupts: &[
             PeripheralInterrupt {
                 signal: "BRK",
@@ -7255,12 +7234,18 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         dma_memory_regions: None,
         triggers: &[
             PeripheralTrigger {
-                signal: "TIMX_BRK_IN1",
-                source: "DFSDM1_BREAK2",
+                input: "BRK",
+                sources: &[PeripheralTriggerSource {
+                    value: 1,
+                    source: "DFSDM1_BREAK2",
+                }],
             },
             PeripheralTrigger {
-                signal: "TIMX_BRK_IN2",
-                source: "DFSDM1_BREAK3",
+                input: "BRK2",
+                sources: &[PeripheralTriggerSource {
+                    value: 1,
+                    source: "DFSDM1_BREAK3",
+                }],
             },
         ],
         interrupts: &[

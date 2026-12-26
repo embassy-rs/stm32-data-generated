@@ -87,28 +87,31 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             request: Some(0),
         }],
         dma_memory_regions: None,
-        triggers: &[
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG0",
-                source: "TIM1_TRGO2",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG1",
-                source: "TIM1_OC4",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG2",
-                source: "TIM2_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG5",
-                source: "LPTIM1_CH1",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG7",
-                source: "EXTI15_TRG",
-            },
-        ],
+        triggers: &[PeripheralTrigger {
+            input: "EXT_TRG",
+            sources: &[
+                PeripheralTriggerSource {
+                    value: 0,
+                    source: "TIM1_TRGO2",
+                },
+                PeripheralTriggerSource {
+                    value: 1,
+                    source: "TIM1_OC4",
+                },
+                PeripheralTriggerSource {
+                    value: 2,
+                    source: "TIM2_TRGO",
+                },
+                PeripheralTriggerSource {
+                    value: 5,
+                    source: "LPTIM1_CH1",
+                },
+                PeripheralTriggerSource {
+                    value: 7,
+                    source: "EXTI15_TRG",
+                },
+            ],
+        }],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
             interrupt: "ADC4",
@@ -415,7 +418,115 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
-        triggers: &[],
+        triggers: &[PeripheralTrigger {
+            input: "TRG",
+            sources: &[
+                PeripheralTriggerSource {
+                    value: 0,
+                    source: "EXTI0_TRG",
+                },
+                PeripheralTriggerSource {
+                    value: 1,
+                    source: "EXTI1_TRG",
+                },
+                PeripheralTriggerSource {
+                    value: 2,
+                    source: "EXTI2_TRG",
+                },
+                PeripheralTriggerSource {
+                    value: 3,
+                    source: "EXTI3_TRG",
+                },
+                PeripheralTriggerSource {
+                    value: 4,
+                    source: "EXTI4_TRG",
+                },
+                PeripheralTriggerSource {
+                    value: 5,
+                    source: "EXTI5_TRG",
+                },
+                PeripheralTriggerSource {
+                    value: 6,
+                    source: "EXTI6_TRG",
+                },
+                PeripheralTriggerSource {
+                    value: 7,
+                    source: "EXTI7_TRG",
+                },
+                PeripheralTriggerSource {
+                    value: 8,
+                    source: "TAMP_TRG1",
+                },
+                PeripheralTriggerSource {
+                    value: 9,
+                    source: "TAMP_TRG2",
+                },
+                PeripheralTriggerSource {
+                    value: 10,
+                    source: "TAMP_TRG3",
+                },
+                PeripheralTriggerSource {
+                    value: 11,
+                    source: "LPTIM1_CH1",
+                },
+                PeripheralTriggerSource {
+                    value: 12,
+                    source: "LPTIM1_CH2",
+                },
+                PeripheralTriggerSource {
+                    value: 17,
+                    source: "RTC_ALRA_TRG",
+                },
+                PeripheralTriggerSource {
+                    value: 18,
+                    source: "RTC_ALRB_TRG",
+                },
+                PeripheralTriggerSource {
+                    value: 19,
+                    source: "RTC_WUT_TRG",
+                },
+                PeripheralTriggerSource {
+                    value: 20,
+                    source: "GPDMA1_CH0_TC",
+                },
+                PeripheralTriggerSource {
+                    value: 21,
+                    source: "GPDMA1_CH1_TC",
+                },
+                PeripheralTriggerSource {
+                    value: 22,
+                    source: "GPDMA1_CH2_TC",
+                },
+                PeripheralTriggerSource {
+                    value: 23,
+                    source: "GPDMA1_CH3_TC",
+                },
+                PeripheralTriggerSource {
+                    value: 24,
+                    source: "GPDMA1_CH4_TC",
+                },
+                PeripheralTriggerSource {
+                    value: 25,
+                    source: "GPDMA1_CH5_TC",
+                },
+                PeripheralTriggerSource {
+                    value: 26,
+                    source: "GPDMA1_CH6_TC",
+                },
+                PeripheralTriggerSource {
+                    value: 27,
+                    source: "GPDMA1_CH7_TC",
+                },
+                PeripheralTriggerSource {
+                    value: 28,
+                    source: "TIM2_TRGO",
+                },
+                PeripheralTriggerSource {
+                    value: 29,
+                    source: "ADC4_AWD1",
+                },
+            ],
+        }],
         interrupts: &[
             PeripheralInterrupt {
                 signal: "CH0",

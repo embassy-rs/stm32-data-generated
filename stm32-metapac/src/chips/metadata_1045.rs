@@ -42,20 +42,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             request: Some(5),
         }],
         dma_memory_regions: None,
-        triggers: &[
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG2",
-                source: "TIM2_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG3",
-                source: "TIM2_CC4",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG5",
-                source: "TIM2_CC3",
-            },
-        ],
+        triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
             interrupt: "ADC",
@@ -939,20 +926,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_memory_regions: None,
-        triggers: &[
-            PeripheralTrigger {
-                signal: "TIMX_TI1_IN1",
-                source: "LSI",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_TI1_IN2",
-                source: "LSE",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_TI1_IN3",
-                source: "RTC_WAKEUP",
-            },
-        ],
+        triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
                 signal: "BRK",

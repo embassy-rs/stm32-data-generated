@@ -460,44 +460,50 @@
               "request": 8
             }
           ],
-          "triggers": [
-            {
-              "signal": "DAC_CHX_TRG1",
-              "source": "TIM1_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG2",
-              "source": "TIM2_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG3",
-              "source": "TIM3_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG5",
-              "source": "TIM6_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG6",
-              "source": "TIM7_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG8",
-              "source": "TIM15_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG11",
-              "source": "LPTIM1_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG12",
-              "source": "LPTIM2_TRGO"
-            },
-            {
-              "signal": "DAC_CHX_TRG14",
-              "source": "EXTI9_TRG"
-            }
-          ]
+          "triggers": {
+            "CHX_TRG": [
+              {
+                "value": 0,
+                "source": "SOFTWARE"
+              },
+              {
+                "value": 1,
+                "source": "TIM1_TRGO"
+              },
+              {
+                "value": 2,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 3,
+                "source": "TIM3_TRGO"
+              },
+              {
+                "value": 5,
+                "source": "TIM6_TRGO"
+              },
+              {
+                "value": 6,
+                "source": "TIM7_TRGO"
+              },
+              {
+                "value": 8,
+                "source": "TIM15_TRGO"
+              },
+              {
+                "value": 11,
+                "source": "LPTIM1_TRGO"
+              },
+              {
+                "value": 12,
+                "source": "LPTIM2_TRGO"
+              },
+              {
+                "value": 14,
+                "source": "EXTI9_TRG"
+              }
+            ]
+          }
         },
         {
           "name": "DBGMCU",
@@ -2061,12 +2067,14 @@
               "request": 47
             }
           ],
-          "triggers": [
-            {
-              "signal": "TIMX_TI1_IN1",
-              "source": "COMP1_OUT"
-            }
-          ]
+          "triggers": {
+            "TI1": [
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              }
+            ]
+          }
         },
         {
           "name": "TIM15",

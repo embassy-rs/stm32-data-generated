@@ -179,152 +179,162 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         dma_memory_regions: None,
         triggers: &[
             PeripheralTrigger {
-                signal: "ADC_EXT_TRG0",
-                source: "TIM1_CC1",
+                input: "EXT_TRG",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 0,
+                        source: "TIM1_CC1",
+                    },
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "TIM1_CC2",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "TIM1_CC3",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "TIM2_CC2",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "TIM3_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 5,
+                        source: "TIM4_CC4",
+                    },
+                    PeripheralTriggerSource {
+                        value: 6,
+                        source: "EXTI11_TRG",
+                    },
+                    PeripheralTriggerSource {
+                        value: 7,
+                        source: "TIM8_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 8,
+                        source: "TIM8_TRGO2",
+                    },
+                    PeripheralTriggerSource {
+                        value: 9,
+                        source: "TIM1_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 10,
+                        source: "TIM1_TRGO2",
+                    },
+                    PeripheralTriggerSource {
+                        value: 11,
+                        source: "TIM2_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 12,
+                        source: "TIM4_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 13,
+                        source: "TIM6_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 14,
+                        source: "TIM15_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 15,
+                        source: "TIM3_CC4",
+                    },
+                    PeripheralTriggerSource {
+                        value: 29,
+                        source: "LPTIMOUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 30,
+                        source: "TIM7_TRGO",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "ADC_EXT_TRG1",
-                source: "TIM1_CC2",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG2",
-                source: "TIM1_CC3",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG3",
-                source: "TIM2_CC2",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG4",
-                source: "TIM3_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG5",
-                source: "TIM4_CC4",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG6",
-                source: "EXTI11_TRG",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG7",
-                source: "TIM8_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG8",
-                source: "TIM8_TRGO2",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG9",
-                source: "TIM1_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG10",
-                source: "TIM1_TRGO2",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG11",
-                source: "TIM2_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG12",
-                source: "TIM4_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG13",
-                source: "TIM6_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG14",
-                source: "TIM15_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG15",
-                source: "TIM3_CC4",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG29",
-                source: "LPTIMOUT",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG30",
-                source: "TIM7_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG0",
-                source: "TIM1_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG1",
-                source: "TIM1_CC4",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG2",
-                source: "TIM2_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG3",
-                source: "TIM2_CC1",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG4",
-                source: "TIM3_CC4",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG5",
-                source: "TIM4_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG6",
-                source: "EXTI15_TRG",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG7",
-                source: "TIM8_CC4",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG8",
-                source: "TIM1_TRGO2",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG9",
-                source: "TIM8_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG10",
-                source: "TIM8_TRGO2",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG11",
-                source: "TIM3_CC3",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG12",
-                source: "TIM3_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG13",
-                source: "TIM3_CC1",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG14",
-                source: "TIM6_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG15",
-                source: "TIM15_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG27",
-                source: "TIM16_CC1",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG29",
-                source: "LPTIMOUT",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG30",
-                source: "TIM7_TRGO",
+                input: "JEXT_TRG",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 0,
+                        source: "TIM1_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "TIM1_CC4",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "TIM2_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "TIM2_CC1",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "TIM3_CC4",
+                    },
+                    PeripheralTriggerSource {
+                        value: 5,
+                        source: "TIM4_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 6,
+                        source: "EXTI15_TRG",
+                    },
+                    PeripheralTriggerSource {
+                        value: 7,
+                        source: "TIM8_CC4",
+                    },
+                    PeripheralTriggerSource {
+                        value: 8,
+                        source: "TIM1_TRGO2",
+                    },
+                    PeripheralTriggerSource {
+                        value: 9,
+                        source: "TIM8_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 10,
+                        source: "TIM8_TRGO2",
+                    },
+                    PeripheralTriggerSource {
+                        value: 11,
+                        source: "TIM3_CC3",
+                    },
+                    PeripheralTriggerSource {
+                        value: 12,
+                        source: "TIM3_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 13,
+                        source: "TIM3_CC1",
+                    },
+                    PeripheralTriggerSource {
+                        value: 14,
+                        source: "TIM6_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 15,
+                        source: "TIM15_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 27,
+                        source: "TIM16_CC1",
+                    },
+                    PeripheralTriggerSource {
+                        value: 29,
+                        source: "LPTIMOUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 30,
+                        source: "TIM7_TRGO",
+                    },
+                ],
             },
         ],
         interrupts: &[PeripheralInterrupt {
@@ -550,152 +560,162 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         dma_memory_regions: None,
         triggers: &[
             PeripheralTrigger {
-                signal: "ADC_EXT_TRG0",
-                source: "TIM1_CC1",
+                input: "EXT_TRG",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 0,
+                        source: "TIM1_CC1",
+                    },
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "TIM1_CC2",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "TIM1_CC3",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "TIM2_CC2",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "TIM3_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 5,
+                        source: "TIM4_CC4",
+                    },
+                    PeripheralTriggerSource {
+                        value: 6,
+                        source: "EXTI11_TRG",
+                    },
+                    PeripheralTriggerSource {
+                        value: 7,
+                        source: "TIM8_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 8,
+                        source: "TIM8_TRGO2",
+                    },
+                    PeripheralTriggerSource {
+                        value: 9,
+                        source: "TIM1_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 10,
+                        source: "TIM1_TRGO2",
+                    },
+                    PeripheralTriggerSource {
+                        value: 11,
+                        source: "TIM2_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 12,
+                        source: "TIM4_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 13,
+                        source: "TIM6_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 14,
+                        source: "TIM15_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 15,
+                        source: "TIM3_CC4",
+                    },
+                    PeripheralTriggerSource {
+                        value: 29,
+                        source: "LPTIMOUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 30,
+                        source: "TIM7_TRGO",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "ADC_EXT_TRG1",
-                source: "TIM1_CC2",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG2",
-                source: "TIM1_CC3",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG3",
-                source: "TIM2_CC2",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG4",
-                source: "TIM3_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG5",
-                source: "TIM4_CC4",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG6",
-                source: "EXTI11_TRG",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG7",
-                source: "TIM8_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG8",
-                source: "TIM8_TRGO2",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG9",
-                source: "TIM1_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG10",
-                source: "TIM1_TRGO2",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG11",
-                source: "TIM2_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG12",
-                source: "TIM4_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG13",
-                source: "TIM6_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG14",
-                source: "TIM15_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG15",
-                source: "TIM3_CC4",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG29",
-                source: "LPTIMOUT",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG30",
-                source: "TIM7_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG0",
-                source: "TIM1_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG1",
-                source: "TIM1_CC4",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG2",
-                source: "TIM2_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG3",
-                source: "TIM2_CC1",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG4",
-                source: "TIM3_CC4",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG5",
-                source: "TIM4_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG6",
-                source: "EXTI15_TRG",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG7",
-                source: "TIM8_CC4",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG8",
-                source: "TIM1_TRGO2",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG9",
-                source: "TIM8_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG10",
-                source: "TIM8_TRGO2",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG11",
-                source: "TIM3_CC3",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG12",
-                source: "TIM3_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG13",
-                source: "TIM3_CC1",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG14",
-                source: "TIM6_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG15",
-                source: "TIM15_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG27",
-                source: "TIM16_CC1",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG29",
-                source: "LPTIMOUT",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG30",
-                source: "TIM7_TRGO",
+                input: "JEXT_TRG",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 0,
+                        source: "TIM1_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "TIM1_CC4",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "TIM2_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "TIM2_CC1",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "TIM3_CC4",
+                    },
+                    PeripheralTriggerSource {
+                        value: 5,
+                        source: "TIM4_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 6,
+                        source: "EXTI15_TRG",
+                    },
+                    PeripheralTriggerSource {
+                        value: 7,
+                        source: "TIM8_CC4",
+                    },
+                    PeripheralTriggerSource {
+                        value: 8,
+                        source: "TIM1_TRGO2",
+                    },
+                    PeripheralTriggerSource {
+                        value: 9,
+                        source: "TIM8_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 10,
+                        source: "TIM8_TRGO2",
+                    },
+                    PeripheralTriggerSource {
+                        value: 11,
+                        source: "TIM3_CC3",
+                    },
+                    PeripheralTriggerSource {
+                        value: 12,
+                        source: "TIM3_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 13,
+                        source: "TIM3_CC1",
+                    },
+                    PeripheralTriggerSource {
+                        value: 14,
+                        source: "TIM6_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 15,
+                        source: "TIM15_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 27,
+                        source: "TIM16_CC1",
+                    },
+                    PeripheralTriggerSource {
+                        value: 29,
+                        source: "LPTIMOUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 30,
+                        source: "TIM7_TRGO",
+                    },
+                ],
             },
         ],
         interrupts: &[PeripheralInterrupt {
@@ -1357,68 +1377,86 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         dma_memory_regions: None,
         triggers: &[
             PeripheralTrigger {
-                signal: "DAC_CHX_TRG1",
-                source: "TIM8_TRGO",
+                input: "CHX_TRG",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 0,
+                        source: "SOFTWARE",
+                    },
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "TIM8_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "TIM7_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "TIM15_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "TIM2_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 5,
+                        source: "TIM4_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 6,
+                        source: "EXTI9_TRG",
+                    },
+                    PeripheralTriggerSource {
+                        value: 7,
+                        source: "TIM6_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 8,
+                        source: "TIM3_TRGO",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "DAC_CHX_TRG2",
-                source: "TIM7_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DAC_CHX_TRG3",
-                source: "TIM15_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DAC_CHX_TRG4",
-                source: "TIM2_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DAC_CHX_TRG5",
-                source: "TIM4_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DAC_CHX_TRG6",
-                source: "EXTI9_TRG",
-            },
-            PeripheralTrigger {
-                signal: "DAC_CHX_TRG7",
-                source: "TIM6_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DAC_CHX_TRG8",
-                source: "TIM3_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DAC_INC_CHX_TRG1",
-                source: "TIM8_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DAC_INC_CHX_TRG2",
-                source: "TIM7_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DAC_INC_CHX_TRG3",
-                source: "TIM15_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DAC_INC_CHX_TRG4",
-                source: "TIM2_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DAC_INC_CHX_TRG5",
-                source: "TIM4_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DAC_INC_CHX_TRG6",
-                source: "EXTI10_TRG",
-            },
-            PeripheralTrigger {
-                signal: "DAC_INC_CHX_TRG7",
-                source: "TIM6_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DAC_INC_CHX_TRG8",
-                source: "TIM3_TRGO",
+                input: "INC_CHX_TRG",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 0,
+                        source: "SOFTWARE",
+                    },
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "TIM8_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "TIM7_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "TIM15_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "TIM2_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 5,
+                        source: "TIM4_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 6,
+                        source: "EXTI10_TRG",
+                    },
+                    PeripheralTriggerSource {
+                        value: 7,
+                        source: "TIM6_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 8,
+                        source: "TIM3_TRGO",
+                    },
+                ],
             },
         ],
         interrupts: &[PeripheralInterrupt {
@@ -1480,68 +1518,86 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         dma_memory_regions: None,
         triggers: &[
             PeripheralTrigger {
-                signal: "DAC_CHX_TRG1",
-                source: "TIM1_TRGO",
+                input: "CHX_TRG",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 0,
+                        source: "SOFTWARE",
+                    },
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "TIM1_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "TIM7_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "TIM15_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "TIM2_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 5,
+                        source: "TIM4_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 6,
+                        source: "EXTI9_TRG",
+                    },
+                    PeripheralTriggerSource {
+                        value: 7,
+                        source: "TIM6_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 8,
+                        source: "TIM3_TRGO",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "DAC_CHX_TRG2",
-                source: "TIM7_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DAC_CHX_TRG3",
-                source: "TIM15_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DAC_CHX_TRG4",
-                source: "TIM2_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DAC_CHX_TRG5",
-                source: "TIM4_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DAC_CHX_TRG6",
-                source: "EXTI9_TRG",
-            },
-            PeripheralTrigger {
-                signal: "DAC_CHX_TRG7",
-                source: "TIM6_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DAC_CHX_TRG8",
-                source: "TIM3_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DAC_INC_CHX_TRG1",
-                source: "TIM1_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DAC_INC_CHX_TRG2",
-                source: "TIM7_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DAC_INC_CHX_TRG3",
-                source: "TIM15_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DAC_INC_CHX_TRG4",
-                source: "TIM2_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DAC_INC_CHX_TRG5",
-                source: "TIM4_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DAC_INC_CHX_TRG6",
-                source: "EXTI10_TRG",
-            },
-            PeripheralTrigger {
-                signal: "DAC_INC_CHX_TRG7",
-                source: "TIM6_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DAC_INC_CHX_TRG8",
-                source: "TIM3_TRGO",
+                input: "INC_CHX_TRG",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 0,
+                        source: "SOFTWARE",
+                    },
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "TIM1_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "TIM7_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "TIM15_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "TIM2_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 5,
+                        source: "TIM4_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 6,
+                        source: "EXTI10_TRG",
+                    },
+                    PeripheralTriggerSource {
+                        value: 7,
+                        source: "TIM6_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 8,
+                        source: "TIM3_TRGO",
+                    },
+                ],
             },
         ],
         interrupts: &[PeripheralInterrupt {
@@ -4438,144 +4494,179 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         dma_memory_regions: None,
         triggers: &[
             PeripheralTrigger {
-                signal: "TIMX_TI1_IN1",
-                source: "COMP1_OUT",
+                input: "BRK",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "COMP1_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "COMP2_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "COMP3_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "COMP4_OUT",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_TI1_IN2",
-                source: "COMP2_OUT",
+                input: "BRK2",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "COMP1_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "COMP2_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "COMP3_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "COMP4_OUT",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_TI1_IN3",
-                source: "COMP3_OUT",
+                input: "ETR",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "COMP1_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "COMP2_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "COMP3_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "COMP4_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 8,
+                        source: "ADC1_AWD1",
+                    },
+                    PeripheralTriggerSource {
+                        value: 9,
+                        source: "ADC1_AWD2",
+                    },
+                    PeripheralTriggerSource {
+                        value: 10,
+                        source: "ADC1_AWD3",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_TI1_IN4",
-                source: "COMP4_OUT",
+                input: "ITR",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "TIM2_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "TIM3_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "TIM4_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 5,
+                        source: "TIM8_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 6,
+                        source: "TIM15_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 7,
+                        source: "TIM16_OC1",
+                    },
+                    PeripheralTriggerSource {
+                        value: 8,
+                        source: "TIM17_OC1",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_ITR_IN1",
-                source: "TIM2_TRGO",
+                input: "OCREF_CLR",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 0,
+                        source: "COMP1_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "COMP2_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "COMP3_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "COMP4_OUT",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_ITR_IN2",
-                source: "TIM3_TRGO",
+                input: "SYS_BRK",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 0,
+                        source: "CORTEX_M4_LOCKUP",
+                    },
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "PVD",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "SRAM_PARITY_ERROR",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "FLASH_ECC_ERROR",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "CSS",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_ITR_IN3",
-                source: "TIM4_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN5",
-                source: "TIM8_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN6",
-                source: "TIM15_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN7",
-                source: "TIM16_OC1",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN8",
-                source: "TIM17_OC1",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN1",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN2",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN3",
-                source: "COMP3_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN4",
-                source: "COMP4_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN8",
-                source: "ADC1_AWD1",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN9",
-                source: "ADC1_AWD2",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN10",
-                source: "ADC1_AWD3",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK_IN1",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK_IN2",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK_IN3",
-                source: "COMP3_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK_IN4",
-                source: "COMP4_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK2_IN1",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK2_IN2",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK2_IN3",
-                source: "COMP3_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK2_IN4",
-                source: "COMP4_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_SYS_BRK_IN0",
-                source: "CORTEX_M4_LOCKUP",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_SYS_BRK_IN1",
-                source: "PVD",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_SYS_BRK_IN2",
-                source: "SRAM_PARITY_ERROR",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_SYS_BRK_IN3",
-                source: "FLASH_ECC_ERROR",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_SYS_BRK_IN4",
-                source: "CSS",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_OCREF_CLR_IN0",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_OCREF_CLR_IN1",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_OCREF_CLR_IN2",
-                source: "COMP3_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_OCREF_CLR_IN3",
-                source: "COMP4_OUT",
+                input: "TI1",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "COMP1_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "COMP2_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "COMP3_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "COMP4_OUT",
+                    },
+                ],
             },
         ],
         interrupts: &[
@@ -4722,104 +4813,134 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         dma_memory_regions: None,
         triggers: &[
             PeripheralTrigger {
-                signal: "TIMX_TI1_IN1",
-                source: "LSE",
+                input: "BRK",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "COMP1_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "COMP2_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "COMP3_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "COMP4_OUT",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_TI1_IN2",
-                source: "COMP1_OUT",
+                input: "ITR",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 0,
+                        source: "TIM1_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "TIM2_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "TIM3_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "TIM4_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 5,
+                        source: "TIM8_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 7,
+                        source: "TIM16_OC1",
+                    },
+                    PeripheralTriggerSource {
+                        value: 8,
+                        source: "TIM17_OC1",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_TI1_IN3",
-                source: "COMP2_OUT",
+                input: "OCREF_CLR",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 0,
+                        source: "COMP1_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "COMP2_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "COMP3_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "COMP4_OUT",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_TI2_IN1",
-                source: "COMP2_OUT",
+                input: "SYS_BRK",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 0,
+                        source: "CORTEX_M4_LOCKUP",
+                    },
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "PVD",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "SRAM_PARITY_ERROR",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "FLASH_ECC_ERROR",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "CSS",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_TI2_IN2",
-                source: "COMP3_OUT",
+                input: "TI1",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "LSE",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "COMP1_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "COMP2_OUT",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_ITR_IN0",
-                source: "TIM1_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN1",
-                source: "TIM2_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN2",
-                source: "TIM3_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN3",
-                source: "TIM4_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN5",
-                source: "TIM8_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN7",
-                source: "TIM16_OC1",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN8",
-                source: "TIM17_OC1",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK_IN1",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK_IN2",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK_IN3",
-                source: "COMP3_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK_IN4",
-                source: "COMP4_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_SYS_BRK_IN0",
-                source: "CORTEX_M4_LOCKUP",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_SYS_BRK_IN1",
-                source: "PVD",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_SYS_BRK_IN2",
-                source: "SRAM_PARITY_ERROR",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_SYS_BRK_IN3",
-                source: "FLASH_ECC_ERROR",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_SYS_BRK_IN4",
-                source: "CSS",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_OCREF_CLR_IN0",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_OCREF_CLR_IN1",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_OCREF_CLR_IN2",
-                source: "COMP3_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_OCREF_CLR_IN3",
-                source: "COMP4_OUT",
+                input: "TI2",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "COMP2_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "COMP3_OUT",
+                    },
+                ],
             },
         ],
         interrupts: &[
@@ -4952,104 +5073,129 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         dma_memory_regions: None,
         triggers: &[
             PeripheralTrigger {
-                signal: "TIMX_TI1_IN2",
-                source: "MCO",
+                input: "BRK",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "COMP1_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "COMP2_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "COMP3_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "COMP4_OUT",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_TI1_IN3",
-                source: "HSE_DIV32",
+                input: "ITR",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 0,
+                        source: "TIM1_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "TIM2_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "TIM3_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "TIM4_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 5,
+                        source: "TIM8_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 7,
+                        source: "TIM16_OC1",
+                    },
+                    PeripheralTriggerSource {
+                        value: 8,
+                        source: "TIM17_OC1",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_TI1_IN4",
-                source: "RTC_WAKEUP",
+                input: "OCREF_CLR",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 0,
+                        source: "COMP1_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "COMP2_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "COMP3_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "COMP4_OUT",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_TI1_IN5",
-                source: "LSE",
+                input: "SYS_BRK",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 0,
+                        source: "CORTEX_M4_LOCKUP",
+                    },
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "PVD",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "SRAM_PARITY_ERROR",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "FLASH_ECC_ERROR",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "CSS",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_TI1_IN6",
-                source: "LSI",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN0",
-                source: "TIM1_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN1",
-                source: "TIM2_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN2",
-                source: "TIM3_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN3",
-                source: "TIM4_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN5",
-                source: "TIM8_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN7",
-                source: "TIM16_OC1",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN8",
-                source: "TIM17_OC1",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK_IN1",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK_IN2",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK_IN3",
-                source: "COMP3_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK_IN4",
-                source: "COMP4_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_SYS_BRK_IN0",
-                source: "CORTEX_M4_LOCKUP",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_SYS_BRK_IN1",
-                source: "PVD",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_SYS_BRK_IN2",
-                source: "SRAM_PARITY_ERROR",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_SYS_BRK_IN3",
-                source: "FLASH_ECC_ERROR",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_SYS_BRK_IN4",
-                source: "CSS",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_OCREF_CLR_IN0",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_OCREF_CLR_IN1",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_OCREF_CLR_IN2",
-                source: "COMP3_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_OCREF_CLR_IN3",
-                source: "COMP4_OUT",
+                input: "TI1",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "MCO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "HSE_DIV32",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "RTC_WAKEUP",
+                    },
+                    PeripheralTriggerSource {
+                        value: 5,
+                        source: "LSE",
+                    },
+                    PeripheralTriggerSource {
+                        value: 6,
+                        source: "LSI",
+                    },
+                ],
             },
         ],
         interrupts: &[
@@ -5177,104 +5323,129 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         dma_memory_regions: None,
         triggers: &[
             PeripheralTrigger {
-                signal: "TIMX_TI1_IN2",
-                source: "MCO",
+                input: "BRK",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "COMP1_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "COMP2_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "COMP3_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "COMP4_OUT",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_TI1_IN3",
-                source: "HSE_DIV32",
+                input: "ITR",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 0,
+                        source: "TIM1_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "TIM2_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "TIM3_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "TIM4_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 5,
+                        source: "TIM8_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 7,
+                        source: "TIM16_OC1",
+                    },
+                    PeripheralTriggerSource {
+                        value: 8,
+                        source: "TIM17_OC1",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_TI1_IN4",
-                source: "RTC_WAKEUP",
+                input: "OCREF_CLR",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 0,
+                        source: "COMP1_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "COMP2_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "COMP3_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "COMP4_OUT",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_TI1_IN5",
-                source: "LSE",
+                input: "SYS_BRK",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 0,
+                        source: "CORTEX_M4_LOCKUP",
+                    },
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "PVD",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "SRAM_PARITY_ERROR",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "FLASH_ECC_ERROR",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "CSS",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_TI1_IN6",
-                source: "LSI",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN0",
-                source: "TIM1_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN1",
-                source: "TIM2_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN2",
-                source: "TIM3_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN3",
-                source: "TIM4_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN5",
-                source: "TIM8_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN7",
-                source: "TIM16_OC1",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN8",
-                source: "TIM17_OC1",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK_IN1",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK_IN2",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK_IN3",
-                source: "COMP3_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK_IN4",
-                source: "COMP4_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_SYS_BRK_IN0",
-                source: "CORTEX_M4_LOCKUP",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_SYS_BRK_IN1",
-                source: "PVD",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_SYS_BRK_IN2",
-                source: "SRAM_PARITY_ERROR",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_SYS_BRK_IN3",
-                source: "FLASH_ECC_ERROR",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_SYS_BRK_IN4",
-                source: "CSS",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_OCREF_CLR_IN0",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_OCREF_CLR_IN1",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_OCREF_CLR_IN2",
-                source: "COMP3_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_OCREF_CLR_IN3",
-                source: "COMP4_OUT",
+                input: "TI1",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "MCO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "HSE_DIV32",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "RTC_WAKEUP",
+                    },
+                    PeripheralTriggerSource {
+                        value: 5,
+                        source: "LSE",
+                    },
+                    PeripheralTriggerSource {
+                        value: 6,
+                        source: "LSI",
+                    },
+                ],
             },
         ],
         interrupts: &[
@@ -5486,128 +5657,161 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         dma_memory_regions: None,
         triggers: &[
             PeripheralTrigger {
-                signal: "TIMX_TI1_IN1",
-                source: "COMP1_OUT",
+                input: "ETR",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "COMP1_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "COMP2_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "COMP3_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "COMP4_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 8,
+                        source: "TIM3_ETR",
+                    },
+                    PeripheralTriggerSource {
+                        value: 9,
+                        source: "TIM4_ETR",
+                    },
+                    PeripheralTriggerSource {
+                        value: 11,
+                        source: "LSE",
+                    },
+                    PeripheralTriggerSource {
+                        value: 13,
+                        source: "ADC2_AWD3",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_TI1_IN2",
-                source: "COMP2_OUT",
+                input: "ITR",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 0,
+                        source: "TIM1_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "TIM3_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "TIM4_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 5,
+                        source: "TIM8_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 6,
+                        source: "TIM15_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 7,
+                        source: "TIM16_OC1",
+                    },
+                    PeripheralTriggerSource {
+                        value: 8,
+                        source: "TIM17_OC1",
+                    },
+                    PeripheralTriggerSource {
+                        value: 11,
+                        source: "USB_SOF_SYNC",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_TI1_IN3",
-                source: "COMP3_OUT",
+                input: "OCREF_CLR",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 0,
+                        source: "COMP1_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "COMP2_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "COMP3_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "COMP4_OUT",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_TI1_IN4",
-                source: "COMP4_OUT",
+                input: "TI1",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "COMP1_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "COMP2_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "COMP3_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "COMP4_OUT",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_TI2_IN1",
-                source: "COMP1_OUT",
+                input: "TI2",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "COMP1_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "COMP2_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "COMP3_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "COMP4_OUT",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_TI2_IN2",
-                source: "COMP2_OUT",
+                input: "TI3",
+                sources: &[PeripheralTriggerSource {
+                    value: 1,
+                    source: "COMP4_OUT",
+                }],
             },
             PeripheralTrigger {
-                signal: "TIMX_TI2_IN3",
-                source: "COMP3_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_TI2_IN4",
-                source: "COMP4_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_TI3_IN1",
-                source: "COMP4_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_TI4_IN1",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_TI4_IN2",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN0",
-                source: "TIM1_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN2",
-                source: "TIM3_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN3",
-                source: "TIM4_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN5",
-                source: "TIM8_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN6",
-                source: "TIM15_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN7",
-                source: "TIM16_OC1",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN8",
-                source: "TIM17_OC1",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN11",
-                source: "USB_SOF_SYNC",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN1",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN2",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN3",
-                source: "COMP3_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN4",
-                source: "COMP4_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN8",
-                source: "TIM3_ETR",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN9",
-                source: "TIM4_ETR",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN11",
-                source: "LSE",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN13",
-                source: "ADC2_AWD3",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_OCREF_CLR_IN0",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_OCREF_CLR_IN1",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_OCREF_CLR_IN2",
-                source: "COMP3_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_OCREF_CLR_IN3",
-                source: "COMP4_OUT",
+                input: "TI4",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "COMP1_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "COMP2_OUT",
+                    },
+                ],
             },
         ],
         interrupts: &[
@@ -5822,120 +6026,148 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         dma_memory_regions: None,
         triggers: &[
             PeripheralTrigger {
-                signal: "TIMX_TI1_IN1",
-                source: "COMP1_OUT",
+                input: "ETR",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "COMP1_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "COMP2_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "COMP3_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "COMP4_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 8,
+                        source: "TIM2_ETR",
+                    },
+                    PeripheralTriggerSource {
+                        value: 9,
+                        source: "TIM4_ETR",
+                    },
+                    PeripheralTriggerSource {
+                        value: 11,
+                        source: "ADC2_AWD1",
+                    },
+                    PeripheralTriggerSource {
+                        value: 12,
+                        source: "ADC2_AWD2",
+                    },
+                    PeripheralTriggerSource {
+                        value: 13,
+                        source: "ADC2_AWD3",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_TI1_IN2",
-                source: "COMP2_OUT",
+                input: "ITR",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 0,
+                        source: "TIM1_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "TIM2_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "TIM4_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 5,
+                        source: "TIM8_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 6,
+                        source: "TIM15_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 7,
+                        source: "TIM16_OC1",
+                    },
+                    PeripheralTriggerSource {
+                        value: 8,
+                        source: "TIM17_OC1",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_TI1_IN3",
-                source: "COMP3_OUT",
+                input: "OCREF_CLR",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 0,
+                        source: "COMP1_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "COMP2_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "COMP3_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "COMP4_OUT",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_TI1_IN4",
-                source: "COMP4_OUT",
+                input: "TI1",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "COMP1_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "COMP2_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "COMP3_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "COMP4_OUT",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_TI2_IN1",
-                source: "COMP1_OUT",
+                input: "TI2",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "COMP1_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "COMP2_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "COMP3_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "COMP4_OUT",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_TI2_IN2",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_TI2_IN3",
-                source: "COMP3_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_TI2_IN4",
-                source: "COMP4_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_TI3_IN1",
-                source: "COMP3_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN0",
-                source: "TIM1_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN1",
-                source: "TIM2_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN3",
-                source: "TIM4_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN5",
-                source: "TIM8_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN6",
-                source: "TIM15_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN7",
-                source: "TIM16_OC1",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN8",
-                source: "TIM17_OC1",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN1",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN2",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN3",
-                source: "COMP3_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN4",
-                source: "COMP4_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN8",
-                source: "TIM2_ETR",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN9",
-                source: "TIM4_ETR",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN11",
-                source: "ADC2_AWD1",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN12",
-                source: "ADC2_AWD2",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN13",
-                source: "ADC2_AWD3",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_OCREF_CLR_IN0",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_OCREF_CLR_IN1",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_OCREF_CLR_IN2",
-                source: "COMP3_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_OCREF_CLR_IN3",
-                source: "COMP4_OUT",
+                input: "TI3",
+                sources: &[PeripheralTriggerSource {
+                    value: 1,
+                    source: "COMP3_OUT",
+                }],
             },
         ],
         interrupts: &[
@@ -6122,84 +6354,104 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         dma_memory_regions: None,
         triggers: &[
             PeripheralTrigger {
-                signal: "TIMX_TI1_IN1",
-                source: "COMP1_OUT",
+                input: "ETR",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "COMP1_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "COMP2_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "COMP3_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "COMP4_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 8,
+                        source: "TIM3_ETR",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_TI1_IN2",
-                source: "COMP2_OUT",
+                input: "ITR",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 0,
+                        source: "TIM1_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "TIM2_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "TIM3_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 5,
+                        source: "TIM8_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 6,
+                        source: "TIM15_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 7,
+                        source: "TIM16_OC1",
+                    },
+                    PeripheralTriggerSource {
+                        value: 8,
+                        source: "TIM17_OC1",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_TI1_IN3",
-                source: "COMP3_OUT",
+                input: "TI1",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "COMP1_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "COMP2_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "COMP3_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "COMP4_OUT",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_TI1_IN4",
-                source: "COMP4_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_TI2_IN1",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_TI2_IN2",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_TI2_IN3",
-                source: "COMP3_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_TI2_IN4",
-                source: "COMP4_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN0",
-                source: "TIM1_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN1",
-                source: "TIM2_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN2",
-                source: "TIM3_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN5",
-                source: "TIM8_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN6",
-                source: "TIM15_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN7",
-                source: "TIM16_OC1",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN8",
-                source: "TIM17_OC1",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN1",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN2",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN3",
-                source: "COMP3_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN4",
-                source: "COMP4_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN8",
-                source: "TIM3_ETR",
+                input: "TI2",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "COMP1_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "COMP2_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "COMP3_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "COMP4_OUT",
+                    },
+                ],
             },
         ],
         interrupts: &[
@@ -6643,144 +6895,179 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         dma_memory_regions: None,
         triggers: &[
             PeripheralTrigger {
-                signal: "TIMX_TI1_IN1",
-                source: "COMP1_OUT",
+                input: "BRK",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "COMP1_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "COMP2_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "COMP3_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "COMP4_OUT",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_TI1_IN2",
-                source: "COMP2_OUT",
+                input: "BRK2",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "COMP1_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "COMP2_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "COMP3_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "COMP4_OUT",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_TI1_IN3",
-                source: "COMP3_OUT",
+                input: "ETR",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "COMP1_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "COMP2_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "COMP3_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "COMP4_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 8,
+                        source: "ADC2_AWD1",
+                    },
+                    PeripheralTriggerSource {
+                        value: 9,
+                        source: "ADC2_AWD2",
+                    },
+                    PeripheralTriggerSource {
+                        value: 10,
+                        source: "ADC2_AWD3",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_TI1_IN4",
-                source: "COMP4_OUT",
+                input: "ITR",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 0,
+                        source: "TIM1_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "TIM2_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "TIM3_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "TIM4_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 6,
+                        source: "TIM15_TRGO",
+                    },
+                    PeripheralTriggerSource {
+                        value: 7,
+                        source: "TIM16_OC1",
+                    },
+                    PeripheralTriggerSource {
+                        value: 8,
+                        source: "TIM17_OC1",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_ITR_IN0",
-                source: "TIM1_TRGO",
+                input: "OCREF_CLR",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 0,
+                        source: "COMP1_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "COMP2_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "COMP3_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "COMP4_OUT",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_ITR_IN1",
-                source: "TIM2_TRGO",
+                input: "SYS_BRK",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 0,
+                        source: "CORTEX_M4_LOCKUP",
+                    },
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "PVD",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "SRAM_PARITY_ERROR",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "FLASH_ECC_ERROR",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "CSS",
+                    },
+                ],
             },
             PeripheralTrigger {
-                signal: "TIMX_ITR_IN2",
-                source: "TIM3_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN3",
-                source: "TIM4_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN6",
-                source: "TIM15_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN7",
-                source: "TIM16_OC1",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN8",
-                source: "TIM17_OC1",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN1",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN2",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN3",
-                source: "COMP3_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN4",
-                source: "COMP4_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN8",
-                source: "ADC2_AWD1",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN9",
-                source: "ADC2_AWD2",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN10",
-                source: "ADC2_AWD3",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK_IN1",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK_IN2",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK_IN3",
-                source: "COMP3_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK_IN4",
-                source: "COMP4_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK2_IN1",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK2_IN2",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK2_IN3",
-                source: "COMP3_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK2_IN4",
-                source: "COMP4_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_SYS_BRK_IN0",
-                source: "CORTEX_M4_LOCKUP",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_SYS_BRK_IN1",
-                source: "PVD",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_SYS_BRK_IN2",
-                source: "SRAM_PARITY_ERROR",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_SYS_BRK_IN3",
-                source: "FLASH_ECC_ERROR",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_SYS_BRK_IN4",
-                source: "CSS",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_OCREF_CLR_IN0",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_OCREF_CLR_IN1",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_OCREF_CLR_IN2",
-                source: "COMP3_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_OCREF_CLR_IN3",
-                source: "COMP4_OUT",
+                input: "TI1",
+                sources: &[
+                    PeripheralTriggerSource {
+                        value: 1,
+                        source: "COMP1_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 2,
+                        source: "COMP2_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 3,
+                        source: "COMP3_OUT",
+                    },
+                    PeripheralTriggerSource {
+                        value: 4,
+                        source: "COMP4_OUT",
+                    },
+                ],
             },
         ],
         interrupts: &[

@@ -129,24 +129,27 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_memory_regions: None,
-        triggers: &[
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG0",
-                source: "TIM1_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG1",
-                source: "TIM1_CC4",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG3",
-                source: "TIM3_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG4",
-                source: "TIM15_TRGO",
-            },
-        ],
+        triggers: &[PeripheralTrigger {
+            input: "EXT_TRG",
+            sources: &[
+                PeripheralTriggerSource {
+                    value: 0,
+                    source: "TIM1_TRGO",
+                },
+                PeripheralTriggerSource {
+                    value: 1,
+                    source: "TIM1_CC4",
+                },
+                PeripheralTriggerSource {
+                    value: 3,
+                    source: "TIM3_TRGO",
+                },
+                PeripheralTriggerSource {
+                    value: 4,
+                    source: "TIM15_TRGO",
+                },
+            ],
+        }],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
             interrupt: "ADC1",

@@ -653,32 +653,34 @@
               "request": 5
             }
           ],
-          "triggers": [
-            {
-              "signal": "ADC_EXT_TRG0",
-              "source": "TIM1_TRGO2"
-            },
-            {
-              "signal": "ADC_EXT_TRG1",
-              "source": "TIM1_CC4"
-            },
-            {
-              "signal": "ADC_EXT_TRG3",
-              "source": "TIM3_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG4",
-              "source": "TIM15_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG5",
-              "source": "TIM6_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG7",
-              "source": "EXTI11_TRG"
-            }
-          ]
+          "triggers": {
+            "EXT_TRG": [
+              {
+                "value": 0,
+                "source": "TIM1_TRGO2"
+              },
+              {
+                "value": 1,
+                "source": "TIM1_CC4"
+              },
+              {
+                "value": 3,
+                "source": "TIM3_TRGO"
+              },
+              {
+                "value": 4,
+                "source": "TIM15_TRGO"
+              },
+              {
+                "value": 5,
+                "source": "TIM6_TRGO"
+              },
+              {
+                "value": 7,
+                "source": "EXTI11_TRG"
+              }
+            ]
+          }
         },
         {
           "name": "ADC1_COMMON",

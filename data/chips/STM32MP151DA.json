@@ -9434,64 +9434,66 @@
               "interrupt": "DFSDM1_FLT5"
             }
           ],
-          "triggers": [
-            {
-              "signal": "DFSDM1_JTRG0",
-              "source": "TIM1_TRGO"
-            },
-            {
-              "signal": "DFSDM1_JTRG1",
-              "source": "TIM1_TRGO2"
-            },
-            {
-              "signal": "DFSDM1_JTRG2",
-              "source": "TIM8_TRGO"
-            },
-            {
-              "signal": "DFSDM1_JTRG3",
-              "source": "TIM8_TRGO2"
-            },
-            {
-              "signal": "DFSDM1_JTRG4",
-              "source": "TIM3_TRGO"
-            },
-            {
-              "signal": "DFSDM1_JTRG5",
-              "source": "TIM4_TRGO"
-            },
-            {
-              "signal": "DFSDM1_JTRG6",
-              "source": "TIM16_OC1"
-            },
-            {
-              "signal": "DFSDM1_JTRG7",
-              "source": "TIM6_TRGO"
-            },
-            {
-              "signal": "DFSDM1_JTRG8",
-              "source": "TIM7_TRGO"
-            },
-            {
-              "signal": "DFSDM1_JTRG24",
-              "source": "EXTI11"
-            },
-            {
-              "signal": "DFSDM1_JTRG25",
-              "source": "EXTI15"
-            },
-            {
-              "signal": "DFSDM1_JTRG26",
-              "source": "LPTIM1_TRGO"
-            },
-            {
-              "signal": "DFSDM1_JTRG27",
-              "source": "LPTIM2_TRGO"
-            },
-            {
-              "signal": "DFSDM1_JTRG28",
-              "source": "LPTIM3_TRGO"
-            }
-          ]
+          "triggers": {
+            "JTRG": [
+              {
+                "value": 0,
+                "source": "TIM1_TRGO"
+              },
+              {
+                "value": 1,
+                "source": "TIM1_TRGO2"
+              },
+              {
+                "value": 2,
+                "source": "TIM8_TRGO"
+              },
+              {
+                "value": 3,
+                "source": "TIM8_TRGO2"
+              },
+              {
+                "value": 4,
+                "source": "TIM3_TRGO"
+              },
+              {
+                "value": 5,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 6,
+                "source": "TIM16_OC1"
+              },
+              {
+                "value": 7,
+                "source": "TIM6_TRGO"
+              },
+              {
+                "value": 8,
+                "source": "TIM7_TRGO"
+              },
+              {
+                "value": 24,
+                "source": "EXTI11_TRG"
+              },
+              {
+                "value": 25,
+                "source": "EXTI15_TRG"
+              },
+              {
+                "value": 26,
+                "source": "LPTIM1_TRGO"
+              },
+              {
+                "value": 27,
+                "source": "LPTIM2_TRGO"
+              },
+              {
+                "value": 28,
+                "source": "LPTIM3_TRGO"
+              }
+            ]
+          }
         },
         {
           "name": "DMA1",
@@ -13871,16 +13873,20 @@
               "interrupt": "TIM1_UP"
             }
           ],
-          "triggers": [
-            {
-              "signal": "TIMX_BRK_IN1",
-              "source": "DFSDM1_BREAK0"
-            },
-            {
-              "signal": "TIMX_BRK_IN2",
-              "source": "DFSDM1_BREAK1"
-            }
-          ]
+          "triggers": {
+            "BRK": [
+              {
+                "value": 1,
+                "source": "DFSDM1_BREAK0"
+              }
+            ],
+            "BRK2": [
+              {
+                "value": 1,
+                "source": "DFSDM1_BREAK1"
+              }
+            ]
+          }
         },
         {
           "name": "TIM12",
@@ -13940,16 +13946,6 @@
               "signal": "UP",
               "interrupt": "TIM12"
             }
-          ],
-          "triggers": [
-            {
-              "signal": "TIMX_BRK_IN1",
-              "source": "DFSDM1_BREAK0"
-            },
-            {
-              "signal": "TIMX_BRK_IN2",
-              "source": "DFSDM1_BREAK1"
-            }
           ]
         },
         {
@@ -14000,16 +13996,6 @@
               "signal": "UP",
               "interrupt": "TIM13"
             }
-          ],
-          "triggers": [
-            {
-              "signal": "TIMX_BRK_IN1",
-              "source": "DFSDM1_BREAK0"
-            },
-            {
-              "signal": "TIMX_BRK_IN2",
-              "source": "DFSDM1_BREAK1"
-            }
           ]
         },
         {
@@ -14059,16 +14045,6 @@
             {
               "signal": "UP",
               "interrupt": "TIM14"
-            }
-          ],
-          "triggers": [
-            {
-              "signal": "TIMX_BRK_IN1",
-              "source": "DFSDM1_BREAK0"
-            },
-            {
-              "signal": "TIMX_BRK_IN2",
-              "source": "DFSDM1_BREAK1"
             }
           ]
         },
@@ -14156,12 +14132,14 @@
               "interrupt": "TIM15"
             }
           ],
-          "triggers": [
-            {
-              "signal": "TIMX_BRK_IN1",
-              "source": "DFSDM1_BREAK0"
-            }
-          ]
+          "triggers": {
+            "BRK": [
+              {
+                "value": 1,
+                "source": "DFSDM1_BREAK0"
+              }
+            ]
+          }
         },
         {
           "name": "TIM16",
@@ -14242,16 +14220,14 @@
               "interrupt": "TIM16"
             }
           ],
-          "triggers": [
-            {
-              "signal": "TIMX_BRK_IN1",
-              "source": "DFSDM1_BREAK0"
-            },
-            {
-              "signal": "TIMX_BRK_IN2",
-              "source": "DFSDM1_BREAK1"
-            }
-          ]
+          "triggers": {
+            "BRK": [
+              {
+                "value": 1,
+                "source": "DFSDM1_BREAK1"
+              }
+            ]
+          }
         },
         {
           "name": "TIM17",
@@ -14322,16 +14298,14 @@
               "interrupt": "TIM17"
             }
           ],
-          "triggers": [
-            {
-              "signal": "TIMX_BRK_IN1",
-              "source": "DFSDM1_BREAK0"
-            },
-            {
-              "signal": "TIMX_BRK_IN2",
-              "source": "DFSDM1_BREAK1"
-            }
-          ]
+          "triggers": {
+            "BRK": [
+              {
+                "value": 1,
+                "source": "DFSDM1_BREAK2"
+              }
+            ]
+          }
         },
         {
           "name": "TIM2",
@@ -14996,16 +14970,20 @@
               "interrupt": "TIM8_UP"
             }
           ],
-          "triggers": [
-            {
-              "signal": "TIMX_BRK_IN1",
-              "source": "DFSDM1_BREAK2"
-            },
-            {
-              "signal": "TIMX_BRK_IN2",
-              "source": "DFSDM1_BREAK3"
-            }
-          ]
+          "triggers": {
+            "BRK": [
+              {
+                "value": 1,
+                "source": "DFSDM1_BREAK2"
+              }
+            ],
+            "BRK2": [
+              {
+                "value": 1,
+                "source": "DFSDM1_BREAK3"
+              }
+            ]
+          }
         },
         {
           "name": "UART4",
@@ -17908,64 +17886,66 @@
               "interrupt": "DFSDM1_FLT5"
             }
           ],
-          "triggers": [
-            {
-              "signal": "DFSDM1_JTRG0",
-              "source": "TIM1_TRGO"
-            },
-            {
-              "signal": "DFSDM1_JTRG1",
-              "source": "TIM1_TRGO2"
-            },
-            {
-              "signal": "DFSDM1_JTRG2",
-              "source": "TIM8_TRGO"
-            },
-            {
-              "signal": "DFSDM1_JTRG3",
-              "source": "TIM8_TRGO2"
-            },
-            {
-              "signal": "DFSDM1_JTRG4",
-              "source": "TIM3_TRGO"
-            },
-            {
-              "signal": "DFSDM1_JTRG5",
-              "source": "TIM4_TRGO"
-            },
-            {
-              "signal": "DFSDM1_JTRG6",
-              "source": "TIM16_OC1"
-            },
-            {
-              "signal": "DFSDM1_JTRG7",
-              "source": "TIM6_TRGO"
-            },
-            {
-              "signal": "DFSDM1_JTRG8",
-              "source": "TIM7_TRGO"
-            },
-            {
-              "signal": "DFSDM1_JTRG24",
-              "source": "EXTI11"
-            },
-            {
-              "signal": "DFSDM1_JTRG25",
-              "source": "EXTI15"
-            },
-            {
-              "signal": "DFSDM1_JTRG26",
-              "source": "LPTIM1_TRGO"
-            },
-            {
-              "signal": "DFSDM1_JTRG27",
-              "source": "LPTIM2_TRGO"
-            },
-            {
-              "signal": "DFSDM1_JTRG28",
-              "source": "LPTIM3_TRGO"
-            }
-          ]
+          "triggers": {
+            "JTRG": [
+              {
+                "value": 0,
+                "source": "TIM1_TRGO"
+              },
+              {
+                "value": 1,
+                "source": "TIM1_TRGO2"
+              },
+              {
+                "value": 2,
+                "source": "TIM8_TRGO"
+              },
+              {
+                "value": 3,
+                "source": "TIM8_TRGO2"
+              },
+              {
+                "value": 4,
+                "source": "TIM3_TRGO"
+              },
+              {
+                "value": 5,
+                "source": "TIM4_TRGO"
+              },
+              {
+                "value": 6,
+                "source": "TIM16_OC1"
+              },
+              {
+                "value": 7,
+                "source": "TIM6_TRGO"
+              },
+              {
+                "value": 8,
+                "source": "TIM7_TRGO"
+              },
+              {
+                "value": 24,
+                "source": "EXTI11_TRG"
+              },
+              {
+                "value": 25,
+                "source": "EXTI15_TRG"
+              },
+              {
+                "value": 26,
+                "source": "LPTIM1_TRGO"
+              },
+              {
+                "value": 27,
+                "source": "LPTIM2_TRGO"
+              },
+              {
+                "value": 28,
+                "source": "LPTIM3_TRGO"
+              }
+            ]
+          }
         },
         {
           "name": "DMA1",
@@ -22345,16 +22325,20 @@
               "interrupt": "TIM1_UP"
             }
           ],
-          "triggers": [
-            {
-              "signal": "TIMX_BRK_IN1",
-              "source": "DFSDM1_BREAK0"
-            },
-            {
-              "signal": "TIMX_BRK_IN2",
-              "source": "DFSDM1_BREAK1"
-            }
-          ]
+          "triggers": {
+            "BRK": [
+              {
+                "value": 1,
+                "source": "DFSDM1_BREAK0"
+              }
+            ],
+            "BRK2": [
+              {
+                "value": 1,
+                "source": "DFSDM1_BREAK1"
+              }
+            ]
+          }
         },
         {
           "name": "TIM12",
@@ -22414,16 +22398,6 @@
               "signal": "UP",
               "interrupt": "TIM12"
             }
-          ],
-          "triggers": [
-            {
-              "signal": "TIMX_BRK_IN1",
-              "source": "DFSDM1_BREAK0"
-            },
-            {
-              "signal": "TIMX_BRK_IN2",
-              "source": "DFSDM1_BREAK1"
-            }
           ]
         },
         {
@@ -22474,16 +22448,6 @@
               "signal": "UP",
               "interrupt": "TIM13"
             }
-          ],
-          "triggers": [
-            {
-              "signal": "TIMX_BRK_IN1",
-              "source": "DFSDM1_BREAK0"
-            },
-            {
-              "signal": "TIMX_BRK_IN2",
-              "source": "DFSDM1_BREAK1"
-            }
           ]
         },
         {
@@ -22533,16 +22497,6 @@
             {
               "signal": "UP",
               "interrupt": "TIM14"
-            }
-          ],
-          "triggers": [
-            {
-              "signal": "TIMX_BRK_IN1",
-              "source": "DFSDM1_BREAK0"
-            },
-            {
-              "signal": "TIMX_BRK_IN2",
-              "source": "DFSDM1_BREAK1"
             }
           ]
         },
@@ -22630,12 +22584,14 @@
               "interrupt": "TIM15"
             }
           ],
-          "triggers": [
-            {
-              "signal": "TIMX_BRK_IN1",
-              "source": "DFSDM1_BREAK0"
-            }
-          ]
+          "triggers": {
+            "BRK": [
+              {
+                "value": 1,
+                "source": "DFSDM1_BREAK0"
+              }
+            ]
+          }
         },
         {
           "name": "TIM16",
@@ -22716,16 +22672,14 @@
               "interrupt": "TIM16"
             }
           ],
-          "triggers": [
-            {
-              "signal": "TIMX_BRK_IN1",
-              "source": "DFSDM1_BREAK0"
-            },
-            {
-              "signal": "TIMX_BRK_IN2",
-              "source": "DFSDM1_BREAK1"
-            }
-          ]
+          "triggers": {
+            "BRK": [
+              {
+                "value": 1,
+                "source": "DFSDM1_BREAK1"
+              }
+            ]
+          }
         },
         {
           "name": "TIM17",
@@ -22796,16 +22750,14 @@
               "interrupt": "TIM17"
             }
           ],
-          "triggers": [
-            {
-              "signal": "TIMX_BRK_IN1",
-              "source": "DFSDM1_BREAK0"
-            },
-            {
-              "signal": "TIMX_BRK_IN2",
-              "source": "DFSDM1_BREAK1"
-            }
-          ]
+          "triggers": {
+            "BRK": [
+              {
+                "value": 1,
+                "source": "DFSDM1_BREAK2"
+              }
+            ]
+          }
         },
         {
           "name": "TIM2",
@@ -23470,16 +23422,20 @@
               "interrupt": "TIM8_UP"
             }
           ],
-          "triggers": [
-            {
-              "signal": "TIMX_BRK_IN1",
-              "source": "DFSDM1_BREAK2"
-            },
-            {
-              "signal": "TIMX_BRK_IN2",
-              "source": "DFSDM1_BREAK3"
-            }
-          ]
+          "triggers": {
+            "BRK": [
+              {
+                "value": 1,
+                "source": "DFSDM1_BREAK2"
+              }
+            ],
+            "BRK2": [
+              {
+                "value": 1,
+                "source": "DFSDM1_BREAK3"
+              }
+            ]
+          }
         },
         {
           "name": "UART4",

@@ -438,28 +438,30 @@
               "request": 0
             }
           ],
-          "triggers": [
-            {
-              "signal": "ADC_EXT_TRG0",
-              "source": "TIM1_TRGO2"
-            },
-            {
-              "signal": "ADC_EXT_TRG1",
-              "source": "TIM1_OC4"
-            },
-            {
-              "signal": "ADC_EXT_TRG2",
-              "source": "TIM2_TRGO"
-            },
-            {
-              "signal": "ADC_EXT_TRG5",
-              "source": "LPTIM1_CH1"
-            },
-            {
-              "signal": "ADC_EXT_TRG7",
-              "source": "EXTI15_TRG"
-            }
-          ]
+          "triggers": {
+            "EXT_TRG": [
+              {
+                "value": 0,
+                "source": "TIM1_TRGO2"
+              },
+              {
+                "value": 1,
+                "source": "TIM1_OC4"
+              },
+              {
+                "value": 2,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 5,
+                "source": "LPTIM1_CH1"
+              },
+              {
+                "value": 7,
+                "source": "EXTI15_TRG"
+              }
+            ]
+          }
         },
         {
           "name": "ADC4_COMMON",
@@ -836,7 +838,131 @@
               "signal": "CH7",
               "interrupt": "GPDMA1_Channel7"
             }
-          ]
+          ],
+          "triggers": {
+            "TRG": [
+              {
+                "value": 0,
+                "source": "EXTI0_TRG"
+              },
+              {
+                "value": 1,
+                "source": "EXTI1_TRG"
+              },
+              {
+                "value": 2,
+                "source": "EXTI2_TRG"
+              },
+              {
+                "value": 3,
+                "source": "EXTI3_TRG"
+              },
+              {
+                "value": 4,
+                "source": "EXTI4_TRG"
+              },
+              {
+                "value": 5,
+                "source": "EXTI5_TRG"
+              },
+              {
+                "value": 6,
+                "source": "EXTI6_TRG"
+              },
+              {
+                "value": 7,
+                "source": "EXTI7_TRG"
+              },
+              {
+                "value": 8,
+                "source": "TAMP_TRG1"
+              },
+              {
+                "value": 9,
+                "source": "TAMP_TRG2"
+              },
+              {
+                "value": 10,
+                "source": "TAMP_TRG3"
+              },
+              {
+                "value": 11,
+                "source": "LPTIM1_CH1"
+              },
+              {
+                "value": 12,
+                "source": "LPTIM1_CH2"
+              },
+              {
+                "value": 13,
+                "source": "LPTIM2_CH1"
+              },
+              {
+                "value": 14,
+                "source": "LPTIM2_CH2"
+              },
+              {
+                "value": 15,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 16,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 17,
+                "source": "RTC_ALRA_TRG"
+              },
+              {
+                "value": 18,
+                "source": "RTC_ALRB_TRG"
+              },
+              {
+                "value": 19,
+                "source": "RTC_WUT_TRG"
+              },
+              {
+                "value": 20,
+                "source": "GPDMA1_CH0_TC"
+              },
+              {
+                "value": 21,
+                "source": "GPDMA1_CH1_TC"
+              },
+              {
+                "value": 22,
+                "source": "GPDMA1_CH2_TC"
+              },
+              {
+                "value": 23,
+                "source": "GPDMA1_CH3_TC"
+              },
+              {
+                "value": 24,
+                "source": "GPDMA1_CH4_TC"
+              },
+              {
+                "value": 25,
+                "source": "GPDMA1_CH5_TC"
+              },
+              {
+                "value": 26,
+                "source": "GPDMA1_CH6_TC"
+              },
+              {
+                "value": 27,
+                "source": "GPDMA1_CH7_TC"
+              },
+              {
+                "value": 28,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 29,
+                "source": "ADC4_AWD1"
+              }
+            ]
+          }
         },
         {
           "name": "GPIOA",
@@ -1200,56 +1326,58 @@
               "request": 7
             }
           ],
-          "triggers": [
-            {
-              "signal": "I2C_TRG0",
-              "source": "GPDMA_CH0_TC"
-            },
-            {
-              "signal": "I2C_TRG1",
-              "source": "GPDMA_CH1_TC"
-            },
-            {
-              "signal": "I2C_TRG2",
-              "source": "GPDMA_CH2_TC"
-            },
-            {
-              "signal": "I2C_TRG3",
-              "source": "GPDMA_CH3_TC"
-            },
-            {
-              "signal": "I2C_TRG4",
-              "source": "EXTI5_TRG"
-            },
-            {
-              "signal": "I2C_TRG5",
-              "source": "EXTI9_TRG"
-            },
-            {
-              "signal": "I2C_TRG6",
-              "source": "LPTIM1_CH1"
-            },
-            {
-              "signal": "I2C_TRG7",
-              "source": "LPTIM2_CH1"
-            },
-            {
-              "signal": "I2C_TRG8",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "I2C_TRG9",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "I2C_TRG10",
-              "source": "RTC_ALRA_TRG"
-            },
-            {
-              "signal": "I2C_TRG11",
-              "source": "RTC_WUT_TRG"
-            }
-          ]
+          "triggers": {
+            "TRG": [
+              {
+                "value": 0,
+                "source": "GPDMA1_CH0_TC"
+              },
+              {
+                "value": 1,
+                "source": "GPDMA1_CH1_TC"
+              },
+              {
+                "value": 2,
+                "source": "GPDMA1_CH2_TC"
+              },
+              {
+                "value": 3,
+                "source": "GPDMA1_CH3_TC"
+              },
+              {
+                "value": 4,
+                "source": "EXTI5_TRG"
+              },
+              {
+                "value": 5,
+                "source": "EXTI9_TRG"
+              },
+              {
+                "value": 6,
+                "source": "LPTIM1_CH1"
+              },
+              {
+                "value": 7,
+                "source": "LPTIM2_CH1"
+              },
+              {
+                "value": 8,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 9,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 10,
+                "source": "RTC_ALRA_TRG"
+              },
+              {
+                "value": 11,
+                "source": "RTC_WUT_TRG"
+              }
+            ]
+          }
         },
         {
           "name": "I2C3",
@@ -1336,52 +1464,54 @@
               "request": 10
             }
           ],
-          "triggers": [
-            {
-              "signal": "I2C_TRG0",
-              "source": "GPDMA_CH0_TC"
-            },
-            {
-              "signal": "I2C_TRG1",
-              "source": "GPDMA_CH1_TC"
-            },
-            {
-              "signal": "I2C_TRG2",
-              "source": "GPDMA_CH2_TC"
-            },
-            {
-              "signal": "I2C_TRG3",
-              "source": "GPDMA_CH3_TC"
-            },
-            {
-              "signal": "I2C_TRG4",
-              "source": "EXTI5_TRG"
-            },
-            {
-              "signal": "I2C_TRG5",
-              "source": "EXTI8_TRG"
-            },
-            {
-              "signal": "I2C_TRG6",
-              "source": "LPTIM1_CH1"
-            },
-            {
-              "signal": "I2C_TRG8",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "I2C_TRG9",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "I2C_TRG10",
-              "source": "RTC_ALRA_TRG"
-            },
-            {
-              "signal": "I2C_TRG11",
-              "source": "RTC_WUT_TRG"
-            }
-          ]
+          "triggers": {
+            "TRG": [
+              {
+                "value": 0,
+                "source": "GPDMA1_CH0_TC"
+              },
+              {
+                "value": 1,
+                "source": "GPDMA1_CH1_TC"
+              },
+              {
+                "value": 2,
+                "source": "GPDMA1_CH2_TC"
+              },
+              {
+                "value": 3,
+                "source": "GPDMA1_CH3_TC"
+              },
+              {
+                "value": 4,
+                "source": "EXTI5_TRG"
+              },
+              {
+                "value": 5,
+                "source": "EXTI8_TRG"
+              },
+              {
+                "value": 6,
+                "source": "LPTIM1_CH1"
+              },
+              {
+                "value": 8,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 9,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 10,
+                "source": "RTC_ALRA_TRG"
+              },
+              {
+                "value": 11,
+                "source": "RTC_WUT_TRG"
+              }
+            ]
+          }
         },
         {
           "name": "ICACHE",
@@ -1504,76 +1634,86 @@
               "request": 48
             }
           ],
-          "triggers": [
-            {
-              "signal": "LPTIM_EXT_TRG0",
-              "source": "LPTIM1_ETR"
-            },
-            {
-              "signal": "LPTIM_EXT_TRG1",
-              "source": "RTC_ALRA_TRG"
-            },
-            {
-              "signal": "LPTIM_EXT_TRG2",
-              "source": "RTC_ALRB_TRG"
-            },
-            {
-              "signal": "LPTIM_EXT_TRG3",
-              "source": "TAMP_TRG1"
-            },
-            {
-              "signal": "LPTIM_EXT_TRG4",
-              "source": "TAMP_TRG2"
-            },
-            {
-              "signal": "LPTIM_EXT_TRG6",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "LPTIM_EXT_TRG7",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "LPTIM_IN1_MUX0",
-              "source": "LPTIM1_IN1"
-            },
-            {
-              "signal": "LPTIM_IN1_MUX1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "LPTIM_IN2_MUX0",
-              "source": "LPTIM1_IN2"
-            },
-            {
-              "signal": "LPTIM_IN2_MUX1",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "LPTIM_IC1_MUX0",
-              "source": "LPTIM1_CH1"
-            },
-            {
-              "signal": "LPTIM_IC1_MUX1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "LPTIM_IC1_MUX2",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "LPTIM_IC2_MUX0",
-              "source": "LPTIM1_CH2"
-            },
-            {
-              "signal": "LPTIM_IC2_MUX1",
-              "source": "LSI"
-            },
-            {
-              "signal": "LPTIM_IC2_MUX2",
-              "source": "LSE"
-            }
-          ]
+          "triggers": {
+            "EXT_TRG": [
+              {
+                "value": 0,
+                "source": "LPTIM1_ETR"
+              },
+              {
+                "value": 1,
+                "source": "RTC_ALRA_TRG"
+              },
+              {
+                "value": 2,
+                "source": "RTC_ALRB_TRG"
+              },
+              {
+                "value": 3,
+                "source": "TAMP_TRG1"
+              },
+              {
+                "value": 4,
+                "source": "TAMP_TRG2"
+              },
+              {
+                "value": 6,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 7,
+                "source": "COMP2_OUT"
+              }
+            ],
+            "IC1": [
+              {
+                "value": 0,
+                "source": "LPTIM1_CH1"
+              },
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP2_OUT"
+              }
+            ],
+            "IC2": [
+              {
+                "value": 0,
+                "source": "LPTIM1_CH2"
+              },
+              {
+                "value": 1,
+                "source": "LSI"
+              },
+              {
+                "value": 2,
+                "source": "LSE"
+              }
+            ],
+            "IN1": [
+              {
+                "value": 0,
+                "source": "LPTIM1_IN1"
+              },
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              }
+            ],
+            "IN2": [
+              {
+                "value": 0,
+                "source": "LPTIM1_IN2"
+              },
+              {
+                "value": 1,
+                "source": "COMP2_OUT"
+              }
+            ]
+          }
         },
         {
           "name": "LPTIM2",
@@ -1661,76 +1801,86 @@
               "request": 51
             }
           ],
-          "triggers": [
-            {
-              "signal": "LPTIM_EXT_TRG0",
-              "source": "LPTIM2_ETR"
-            },
-            {
-              "signal": "LPTIM_EXT_TRG1",
-              "source": "RTC_ALRA_TRG"
-            },
-            {
-              "signal": "LPTIM_EXT_TRG2",
-              "source": "RTC_ALRB_TRG"
-            },
-            {
-              "signal": "LPTIM_EXT_TRG3",
-              "source": "TAMP_TRG1"
-            },
-            {
-              "signal": "LPTIM_EXT_TRG4",
-              "source": "GPDMA_CH0_TC"
-            },
-            {
-              "signal": "LPTIM_EXT_TRG5",
-              "source": "GPDMA_CH4_TC"
-            },
-            {
-              "signal": "LPTIM_EXT_TRG6",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "LPTIM_EXT_TRG7",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "LPTIM_IN1_MUX0",
-              "source": "LPTIM2_IN1"
-            },
-            {
-              "signal": "LPTIM_IN1_MUX1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "LPTIM_IN2_MUX0",
-              "source": "LPTIM2_IN2"
-            },
-            {
-              "signal": "LPTIM_IN2_MUX1",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "LPTIM_IC1_MUX0",
-              "source": "LPTIM2_CH1"
-            },
-            {
-              "signal": "LPTIM_IC1_MUX1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "LPTIM_IC1_MUX2",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "LPTIM_IC2_MUX0",
-              "source": "LPTIM2_CH2"
-            },
-            {
-              "signal": "LPTIM_IC2_MUX1",
-              "source": "HSI16_DIV256"
-            }
-          ]
+          "triggers": {
+            "EXT_TRG": [
+              {
+                "value": 0,
+                "source": "LPTIM2_ETR"
+              },
+              {
+                "value": 1,
+                "source": "RTC_ALRA_TRG"
+              },
+              {
+                "value": 2,
+                "source": "RTC_ALRB_TRG"
+              },
+              {
+                "value": 3,
+                "source": "TAMP_TRG1"
+              },
+              {
+                "value": 4,
+                "source": "GPDMA1_CH0_TC"
+              },
+              {
+                "value": 5,
+                "source": "GPDMA1_CH4_TC"
+              },
+              {
+                "value": 6,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 7,
+                "source": "COMP2_OUT"
+              }
+            ],
+            "IC1": [
+              {
+                "value": 0,
+                "source": "LPTIM2_CH1"
+              },
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP2_OUT"
+              }
+            ],
+            "IC2": [
+              {
+                "value": 0,
+                "source": "LPTIM2_CH2"
+              },
+              {
+                "value": 1,
+                "source": "HSI16_DIV256"
+              }
+            ],
+            "IN1": [
+              {
+                "value": 0,
+                "source": "LPTIM2_IN1"
+              },
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              }
+            ],
+            "IN2": [
+              {
+                "value": 0,
+                "source": "LPTIM2_IN2"
+              },
+              {
+                "value": 1,
+                "source": "COMP2_OUT"
+              }
+            ]
+          }
         },
         {
           "name": "LPUART1",
@@ -2437,56 +2587,58 @@
               "request": 2
             }
           ],
-          "triggers": [
-            {
-              "signal": "SPI_TRG0",
-              "source": "GPDMA_CH0_TC"
-            },
-            {
-              "signal": "SPI_TRG1",
-              "source": "GPDMA_CH1_TC"
-            },
-            {
-              "signal": "SPI_TRG2",
-              "source": "GPDMA_CH2_TC"
-            },
-            {
-              "signal": "SPI_TRG3",
-              "source": "GPDMA_CH3_TC"
-            },
-            {
-              "signal": "SPI_TRG4",
-              "source": "EXTI4_TRG"
-            },
-            {
-              "signal": "SPI_TRG5",
-              "source": "EXTI9_TRG"
-            },
-            {
-              "signal": "SPI_TRG6",
-              "source": "LPTIM1_CH1"
-            },
-            {
-              "signal": "SPI_TRG7",
-              "source": "LPTIM2_CH1"
-            },
-            {
-              "signal": "SPI_TRG8",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "SPI_TRG9",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "SPI_TRG10",
-              "source": "RTC_ALRA_TRG"
-            },
-            {
-              "signal": "SPI_TRG11",
-              "source": "RTC_WUT_TRG"
-            }
-          ]
+          "triggers": {
+            "TRG": [
+              {
+                "value": 0,
+                "source": "GPDMA1_CH0_TC"
+              },
+              {
+                "value": 1,
+                "source": "GPDMA1_CH1_TC"
+              },
+              {
+                "value": 2,
+                "source": "GPDMA1_CH2_TC"
+              },
+              {
+                "value": 3,
+                "source": "GPDMA1_CH3_TC"
+              },
+              {
+                "value": 4,
+                "source": "EXTI4_TRG"
+              },
+              {
+                "value": 5,
+                "source": "EXTI9_TRG"
+              },
+              {
+                "value": 6,
+                "source": "LPTIM1_CH1"
+              },
+              {
+                "value": 7,
+                "source": "LPTIM2_CH1"
+              },
+              {
+                "value": 8,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 9,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 10,
+                "source": "RTC_ALRA_TRG"
+              },
+              {
+                "value": 11,
+                "source": "RTC_WUT_TRG"
+              }
+            ]
+          }
         },
         {
           "name": "SPI3",
@@ -2569,48 +2721,50 @@
               "request": 4
             }
           ],
-          "triggers": [
-            {
-              "signal": "SPI_TRG0",
-              "source": "GPDMA_CH0_TC"
-            },
-            {
-              "signal": "SPI_TRG1",
-              "source": "GPDMA_CH1_TC"
-            },
-            {
-              "signal": "SPI_TRG2",
-              "source": "GPDMA_CH2_TC"
-            },
-            {
-              "signal": "SPI_TRG3",
-              "source": "GPDMA_CH3_TC"
-            },
-            {
-              "signal": "SPI_TRG4",
-              "source": "EXTI4_TRG"
-            },
-            {
-              "signal": "SPI_TRG5",
-              "source": "EXTI8_TRG"
-            },
-            {
-              "signal": "SPI_TRG6",
-              "source": "LPTIM1_CH1"
-            },
-            {
-              "signal": "SPI_TRG8",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "SPI_TRG10",
-              "source": "RTC_ALRA_TRG"
-            },
-            {
-              "signal": "SPI_TRG11",
-              "source": "RTC_WUT_TRG"
-            }
-          ]
+          "triggers": {
+            "TRG": [
+              {
+                "value": 0,
+                "source": "GPDMA1_CH0_TC"
+              },
+              {
+                "value": 1,
+                "source": "GPDMA1_CH1_TC"
+              },
+              {
+                "value": 2,
+                "source": "GPDMA1_CH2_TC"
+              },
+              {
+                "value": 3,
+                "source": "GPDMA1_CH3_TC"
+              },
+              {
+                "value": 4,
+                "source": "EXTI4_TRG"
+              },
+              {
+                "value": 5,
+                "source": "EXTI8_TRG"
+              },
+              {
+                "value": 6,
+                "source": "LPTIM1_CH1"
+              },
+              {
+                "value": 8,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 10,
+                "source": "RTC_ALRA_TRG"
+              },
+              {
+                "value": 11,
+                "source": "RTC_WUT_TRG"
+              }
+            ]
+          }
         },
         {
           "name": "SYSCFG",
@@ -2867,96 +3021,110 @@
               "request": 25
             }
           ],
-          "triggers": [
-            {
-              "signal": "TIMX_TI1_IN1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_TI1_IN2",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_ITR_IN1",
-              "source": "TIM2_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN2",
-              "source": "TIM3_TRGO"
-            },
-            {
-              "signal": "TIMX_ITR_IN7",
-              "source": "TIM16_OC1"
-            },
-            {
-              "signal": "TIMX_ITR_IN8",
-              "source": "TIM17_OC1"
-            },
-            {
-              "signal": "TIMX_ETR_IN1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN2",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_ETR_IN11",
-              "source": "ADC4_AWD1"
-            },
-            {
-              "signal": "TIMX_ETR_IN12",
-              "source": "ADC4_AWD2"
-            },
-            {
-              "signal": "TIMX_ETR_IN13",
-              "source": "ADC4_AWD3"
-            },
-            {
-              "signal": "TIMX_BRK_IN1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_BRK_IN2",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_BRK2_IN1",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_BRK2_IN2",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN0",
-              "source": "CORTEX_M33_LOCKUP"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN1",
-              "source": "PVD"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN2",
-              "source": "SRAM_PARITY_ERROR"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN3",
-              "source": "FLASH_ECC_ERROR"
-            },
-            {
-              "signal": "TIMX_SYS_BRK_IN4",
-              "source": "HSE32_HSECSS"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN0",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "TIMX_OCREF_CLR_IN1",
-              "source": "COMP2_OUT"
-            }
-          ]
+          "triggers": {
+            "BRK": [
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP2_OUT"
+              }
+            ],
+            "BRK2": [
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP2_OUT"
+              }
+            ],
+            "ETR": [
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 11,
+                "source": "ADC4_AWD1"
+              },
+              {
+                "value": 12,
+                "source": "ADC4_AWD2"
+              },
+              {
+                "value": 13,
+                "source": "ADC4_AWD3"
+              }
+            ],
+            "ITR": [
+              {
+                "value": 1,
+                "source": "TIM2_TRGO"
+              },
+              {
+                "value": 2,
+                "source": "TIM3_TRGO"
+              },
+              {
+                "value": 7,
+                "source": "TIM16_OC1"
+              },
+              {
+                "value": 8,
+                "source": "TIM17_OC1"
+              }
+            ],
+            "OCREF_CLR": [
+              {
+                "value": 0,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 1,
+                "source": "COMP2_OUT"
+              }
+            ],
+            "SYS_BRK": [
+              {
+                "value": 0,
+                "source": "CORTEX_M33_LOCKUP"
+              },
+              {
+                "value": 1,
+                "source": "PVD"
+              },
+              {
+                "value": 2,
+                "source": "SRAM_PARITY_ERROR"
+              },
+              {
+                "value": 3,
+                "source": "FLASH_ECC_ERROR"
+              },
+              {
+                "value": 4,
+                "source": "HSE32_HSECSS"
+              }
+            ],
+            "TI1": [
+              {
+                "value": 1,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 2,
+                "source": "COMP2_OUT"
+              }
+            ]
+          }
         },
         {
           "name": "TIM16",
@@ -3746,56 +3914,58 @@
               "request": 12
             }
           ],
-          "triggers": [
-            {
-              "signal": "USART_TRG0",
-              "source": "GPDMA_CH0_TC"
-            },
-            {
-              "signal": "USART_TRG1",
-              "source": "GPDMA_CH1_TC"
-            },
-            {
-              "signal": "USART_TRG2",
-              "source": "GPDMA_CH2_TC"
-            },
-            {
-              "signal": "USART_TRG3",
-              "source": "GPDMA_CH3_TC"
-            },
-            {
-              "signal": "USART_TRG4",
-              "source": "EXTI6_TRG"
-            },
-            {
-              "signal": "USART_TRG5",
-              "source": "EXTI9_TRG"
-            },
-            {
-              "signal": "USART_TRG6",
-              "source": "LPTIM1_CH1"
-            },
-            {
-              "signal": "USART_TRG7",
-              "source": "LPTIM2_CH1"
-            },
-            {
-              "signal": "USART_TRG8",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "USART_TRG9",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "USART_TRG10",
-              "source": "RTC_ALRA_TRG"
-            },
-            {
-              "signal": "USART_TRG11",
-              "source": "RTC_WUT_TRG"
-            }
-          ]
+          "triggers": {
+            "TRG": [
+              {
+                "value": 0,
+                "source": "GPDMA1_CH0_TC"
+              },
+              {
+                "value": 1,
+                "source": "GPDMA1_CH1_TC"
+              },
+              {
+                "value": 2,
+                "source": "GPDMA1_CH2_TC"
+              },
+              {
+                "value": 3,
+                "source": "GPDMA1_CH3_TC"
+              },
+              {
+                "value": 4,
+                "source": "EXTI6_TRG"
+              },
+              {
+                "value": 5,
+                "source": "EXTI9_TRG"
+              },
+              {
+                "value": 6,
+                "source": "LPTIM1_CH1"
+              },
+              {
+                "value": 7,
+                "source": "LPTIM2_CH1"
+              },
+              {
+                "value": 8,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 9,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 10,
+                "source": "RTC_ALRA_TRG"
+              },
+              {
+                "value": 11,
+                "source": "RTC_WUT_TRG"
+              }
+            ]
+          }
         },
         {
           "name": "USART2",
@@ -3913,56 +4083,58 @@
               "request": 14
             }
           ],
-          "triggers": [
-            {
-              "signal": "USART_TRG0",
-              "source": "GPDMA_CH0_TC"
-            },
-            {
-              "signal": "USART_TRG1",
-              "source": "GPDMA_CH1_TC"
-            },
-            {
-              "signal": "USART_TRG2",
-              "source": "GPDMA_CH2_TC"
-            },
-            {
-              "signal": "USART_TRG3",
-              "source": "GPDMA_CH3_TC"
-            },
-            {
-              "signal": "USART_TRG4",
-              "source": "EXTI6_TRG"
-            },
-            {
-              "signal": "USART_TRG5",
-              "source": "EXTI9_TRG"
-            },
-            {
-              "signal": "USART_TRG6",
-              "source": "LPTIM1_CH1"
-            },
-            {
-              "signal": "USART_TRG7",
-              "source": "LPTIM2_CH1"
-            },
-            {
-              "signal": "USART_TRG8",
-              "source": "COMP1_OUT"
-            },
-            {
-              "signal": "USART_TRG9",
-              "source": "COMP2_OUT"
-            },
-            {
-              "signal": "USART_TRG10",
-              "source": "RTC_ALRA_TRG"
-            },
-            {
-              "signal": "USART_TRG11",
-              "source": "RTC_WUT_TRG"
-            }
-          ]
+          "triggers": {
+            "TRG": [
+              {
+                "value": 0,
+                "source": "GPDMA1_CH0_TC"
+              },
+              {
+                "value": 1,
+                "source": "GPDMA1_CH1_TC"
+              },
+              {
+                "value": 2,
+                "source": "GPDMA1_CH2_TC"
+              },
+              {
+                "value": 3,
+                "source": "GPDMA1_CH3_TC"
+              },
+              {
+                "value": 4,
+                "source": "EXTI6_TRG"
+              },
+              {
+                "value": 5,
+                "source": "EXTI9_TRG"
+              },
+              {
+                "value": 6,
+                "source": "LPTIM1_CH1"
+              },
+              {
+                "value": 7,
+                "source": "LPTIM2_CH1"
+              },
+              {
+                "value": 8,
+                "source": "COMP1_OUT"
+              },
+              {
+                "value": 9,
+                "source": "COMP2_OUT"
+              },
+              {
+                "value": 10,
+                "source": "RTC_ALRA_TRG"
+              },
+              {
+                "value": 11,
+                "source": "RTC_WUT_TRG"
+              }
+            ]
+          }
         },
         {
           "name": "VREFINTCAL",

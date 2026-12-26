@@ -334,44 +334,51 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             request: Some(8),
         }],
         dma_memory_regions: None,
-        triggers: &[
-            PeripheralTrigger {
-                signal: "DAC_CHX_TRG1",
-                source: "TIM1_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DAC_CHX_TRG2",
-                source: "TIM2_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DAC_CHX_TRG3",
-                source: "TIM3_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DAC_CHX_TRG5",
-                source: "TIM6_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DAC_CHX_TRG6",
-                source: "TIM7_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DAC_CHX_TRG8",
-                source: "TIM15_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DAC_CHX_TRG11",
-                source: "LPTIM1_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DAC_CHX_TRG12",
-                source: "LPTIM2_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "DAC_CHX_TRG14",
-                source: "EXTI9_TRG",
-            },
-        ],
+        triggers: &[PeripheralTrigger {
+            input: "CHX_TRG",
+            sources: &[
+                PeripheralTriggerSource {
+                    value: 0,
+                    source: "SOFTWARE",
+                },
+                PeripheralTriggerSource {
+                    value: 1,
+                    source: "TIM1_TRGO",
+                },
+                PeripheralTriggerSource {
+                    value: 2,
+                    source: "TIM2_TRGO",
+                },
+                PeripheralTriggerSource {
+                    value: 3,
+                    source: "TIM3_TRGO",
+                },
+                PeripheralTriggerSource {
+                    value: 5,
+                    source: "TIM6_TRGO",
+                },
+                PeripheralTriggerSource {
+                    value: 6,
+                    source: "TIM7_TRGO",
+                },
+                PeripheralTriggerSource {
+                    value: 8,
+                    source: "TIM15_TRGO",
+                },
+                PeripheralTriggerSource {
+                    value: 11,
+                    source: "LPTIM1_TRGO",
+                },
+                PeripheralTriggerSource {
+                    value: 12,
+                    source: "LPTIM2_TRGO",
+                },
+                PeripheralTriggerSource {
+                    value: 14,
+                    source: "EXTI9_TRG",
+                },
+            ],
+        }],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
             interrupt: "TIM6_DAC_LPTIM1",
@@ -2414,8 +2421,11 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         ],
         dma_memory_regions: None,
         triggers: &[PeripheralTrigger {
-            signal: "TIMX_TI1_IN1",
-            source: "COMP1_OUT",
+            input: "TI1",
+            sources: &[PeripheralTriggerSource {
+                value: 1,
+                source: "COMP1_OUT",
+            }],
         }],
         interrupts: &[
             PeripheralInterrupt {

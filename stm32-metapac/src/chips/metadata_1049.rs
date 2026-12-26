@@ -42,20 +42,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             request: Some(5),
         }],
         dma_memory_regions: None,
-        triggers: &[
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG2",
-                source: "TIM2_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG3",
-                source: "TIM2_CC4",
-            },
-            PeripheralTrigger {
-                signal: "ADC_EXT_TRG5",
-                source: "TIM2_CC3",
-            },
-        ],
+        triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
             interrupt: "ADC",
@@ -256,10 +243,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             request: Some(6),
         }],
         dma_memory_regions: None,
-        triggers: &[PeripheralTrigger {
-            signal: "DAC_CHX_TRG2",
-            source: "TIM2_TRGO",
-        }],
+        triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
             interrupt: "DAC",
@@ -1379,24 +1363,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_memory_regions: None,
-        triggers: &[
-            PeripheralTrigger {
-                signal: "TIMX_TI1_IN1",
-                source: "LSI",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_TI1_IN2",
-                source: "LSE",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_TI1_IN3",
-                source: "RTC_WAKEUP",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK_IN1",
-                source: "COMP1_OUT",
-            },
-        ],
+        triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
                 signal: "BRK",
@@ -1564,20 +1531,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_memory_regions: None,
-        triggers: &[
-            PeripheralTrigger {
-                signal: "TIMX_TI4_IN1",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_TI4_IN3",
-                source: "COMP1_OUT_OR_COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN1",
-                source: "COMP1_OUT",
-            },
-        ],
+        triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
                 signal: "BRK",

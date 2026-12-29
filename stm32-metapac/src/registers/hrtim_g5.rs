@@ -1285,7 +1285,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 5,
                     array: None,
-                    enumm: None,
+                    enumm: Some("AdcOddTrg"),
                 },
                 Field {
                     name: "adc6trg",
@@ -1293,7 +1293,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 5,
                     array: None,
-                    enumm: None,
+                    enumm: Some("AdcEvenTrg"),
                 },
                 Field {
                     name: "adc7trg",
@@ -1301,7 +1301,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 5,
                     array: None,
-                    enumm: None,
+                    enumm: Some("AdcOddTrg"),
                 },
                 Field {
                     name: "adc8trg",
@@ -1309,7 +1309,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 5,
                     array: None,
-                    enumm: None,
+                    enumm: Some("AdcEvenTrg"),
                 },
                 Field {
                     name: "adc9trg",
@@ -1317,7 +1317,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 5,
                     array: None,
-                    enumm: None,
+                    enumm: Some("AdcOddTrg"),
                 },
                 Field {
                     name: "adc10trg",
@@ -1325,7 +1325,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 5,
                     array: None,
-                    enumm: None,
+                    enumm: Some("AdcEvenTrg"),
                 },
             ],
         },
@@ -5333,6 +5333,340 @@ pub(crate) static REGISTERS: IR = IR {
         },
     ],
     enums: &[
+        Enum {
+            name: "AdcEvenTrg",
+            description: Some("ADC trigger 6/8/10 selection"),
+            bit_size: 5,
+            variants: &[
+                EnumVariant {
+                    name: "Eev10",
+                    description: Some("External event 10"),
+                    value: 9,
+                },
+                EnumVariant {
+                    name: "Eev6",
+                    description: Some("External event 6"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Eev7",
+                    description: Some("External event 7"),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Eev8",
+                    description: Some("External event 8"),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "Eev9",
+                    description: Some("External event 9"),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "Mstcmp1",
+                    description: Some("Master compare 1 event"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Mstcmp2",
+                    description: Some("Master compare 2 event"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Mstcmp3",
+                    description: Some("Master compare 3 event"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Mstcmp4",
+                    description: Some("Master compare 4 event"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Mstper",
+                    description: Some("Master period event"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Tacmp2",
+                    description: Some("Timer A compare 2"),
+                    value: 10,
+                },
+                EnumVariant {
+                    name: "Tacmp4",
+                    description: Some("Timer A compare 4"),
+                    value: 11,
+                },
+                EnumVariant {
+                    name: "Taper",
+                    description: Some("Timer A period"),
+                    value: 12,
+                },
+                EnumVariant {
+                    name: "Tbcmp2",
+                    description: Some("Timer B compare 2"),
+                    value: 13,
+                },
+                EnumVariant {
+                    name: "Tbcmp4",
+                    description: Some("Timer B compare 4"),
+                    value: 14,
+                },
+                EnumVariant {
+                    name: "Tbper",
+                    description: Some("Timer B period"),
+                    value: 15,
+                },
+                EnumVariant {
+                    name: "Tccmp2",
+                    description: Some("Timer C compare 2"),
+                    value: 16,
+                },
+                EnumVariant {
+                    name: "Tccmp4",
+                    description: Some("Timer C compare 4"),
+                    value: 17,
+                },
+                EnumVariant {
+                    name: "Tcper",
+                    description: Some("Timer C period"),
+                    value: 18,
+                },
+                EnumVariant {
+                    name: "Tcrst",
+                    description: Some("Timer C reset and counter roll-over"),
+                    value: 19,
+                },
+                EnumVariant {
+                    name: "Tdcmp2",
+                    description: Some("Timer D compare 2"),
+                    value: 20,
+                },
+                EnumVariant {
+                    name: "Tdcmp4",
+                    description: Some("Timer D compare 4"),
+                    value: 21,
+                },
+                EnumVariant {
+                    name: "Tdper",
+                    description: Some("Timer D period"),
+                    value: 22,
+                },
+                EnumVariant {
+                    name: "Tdrst",
+                    description: Some("Timer D reset and counter roll-over"),
+                    value: 23,
+                },
+                EnumVariant {
+                    name: "Tecmp2",
+                    description: Some("Timer E compare 2"),
+                    value: 24,
+                },
+                EnumVariant {
+                    name: "Tecmp3",
+                    description: Some("Timer E compare 3"),
+                    value: 25,
+                },
+                EnumVariant {
+                    name: "Tecmp4",
+                    description: Some("Timer E compare 4"),
+                    value: 26,
+                },
+                EnumVariant {
+                    name: "Terst",
+                    description: Some("Timer E reset and counter roll-over"),
+                    value: 27,
+                },
+                EnumVariant {
+                    name: "Tfcmp2",
+                    description: Some("Timer F compare 2"),
+                    value: 28,
+                },
+                EnumVariant {
+                    name: "Tfcmp3",
+                    description: Some("Timer F compare 3"),
+                    value: 29,
+                },
+                EnumVariant {
+                    name: "Tfcmp4",
+                    description: Some("Timer F compare 4"),
+                    value: 30,
+                },
+                EnumVariant {
+                    name: "Tfper",
+                    description: Some("Timer F period"),
+                    value: 31,
+                },
+            ],
+        },
+        Enum {
+            name: "AdcOddTrg",
+            description: Some("ADC trigger 5/7/9 selection"),
+            bit_size: 5,
+            variants: &[
+                EnumVariant {
+                    name: "Eev1",
+                    description: Some("External event 1"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Eev2",
+                    description: Some("External event 2"),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Eev3",
+                    description: Some("External event 3"),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "Eev4",
+                    description: Some("External event 4"),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "Eev5",
+                    description: Some("External event 5"),
+                    value: 9,
+                },
+                EnumVariant {
+                    name: "Mstcmp1",
+                    description: Some("Master compare 1 event"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Mstcmp2",
+                    description: Some("Master compare 2 event"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Mstcmp3",
+                    description: Some("Master compare 3 event"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Mstcmp4",
+                    description: Some("Master compare 4 event"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Mstper",
+                    description: Some("Master period event"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Tacmp3",
+                    description: Some("Timer A compare 3"),
+                    value: 10,
+                },
+                EnumVariant {
+                    name: "Tacmp4",
+                    description: Some("Timer A compare 4"),
+                    value: 11,
+                },
+                EnumVariant {
+                    name: "Taper",
+                    description: Some("Timer A period"),
+                    value: 12,
+                },
+                EnumVariant {
+                    name: "Tarst",
+                    description: Some("Timer A reset and counter roll-over"),
+                    value: 13,
+                },
+                EnumVariant {
+                    name: "Tbcmp3",
+                    description: Some("Timer B compare 3"),
+                    value: 14,
+                },
+                EnumVariant {
+                    name: "Tbcmp4",
+                    description: Some("Timer B compare 4"),
+                    value: 15,
+                },
+                EnumVariant {
+                    name: "Tbper",
+                    description: Some("Timer B period"),
+                    value: 16,
+                },
+                EnumVariant {
+                    name: "Tbrst",
+                    description: Some("Timer B reset and counter roll-over"),
+                    value: 17,
+                },
+                EnumVariant {
+                    name: "Tccmp3",
+                    description: Some("Timer C compare 3"),
+                    value: 18,
+                },
+                EnumVariant {
+                    name: "Tccmp4",
+                    description: Some("Timer C compare 4"),
+                    value: 19,
+                },
+                EnumVariant {
+                    name: "Tcper",
+                    description: Some("Timer C period"),
+                    value: 20,
+                },
+                EnumVariant {
+                    name: "Tdcmp3",
+                    description: Some("Timer D compare 3"),
+                    value: 21,
+                },
+                EnumVariant {
+                    name: "Tdcmp4",
+                    description: Some("Timer D compare 4"),
+                    value: 22,
+                },
+                EnumVariant {
+                    name: "Tdper",
+                    description: Some("Timer D period"),
+                    value: 23,
+                },
+                EnumVariant {
+                    name: "Tecmp3",
+                    description: Some("Timer E compare 3"),
+                    value: 24,
+                },
+                EnumVariant {
+                    name: "Tecmp4",
+                    description: Some("Timer E compare 4"),
+                    value: 25,
+                },
+                EnumVariant {
+                    name: "Teper",
+                    description: Some("Timer E period"),
+                    value: 26,
+                },
+                EnumVariant {
+                    name: "Tfcmp2",
+                    description: Some("Timer F compare 2"),
+                    value: 27,
+                },
+                EnumVariant {
+                    name: "Tfcmp3",
+                    description: Some("Timer F compare 3"),
+                    value: 28,
+                },
+                EnumVariant {
+                    name: "Tfcmp4",
+                    description: Some("Timer F compare 4"),
+                    value: 29,
+                },
+                EnumVariant {
+                    name: "Tfper",
+                    description: Some("Timer F period"),
+                    value: 30,
+                },
+                EnumVariant {
+                    name: "Tfrst",
+                    description: Some("Timer F reset and counter roll-over"),
+                    value: 31,
+                },
+            ],
+        },
         Enum {
             name: "Adusrc",
             description: Some("ADC trigger update source"),

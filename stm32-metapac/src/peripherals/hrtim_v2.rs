@@ -1240,74 +1240,74 @@ pub mod regs {
         #[doc = "ADC trigger 5 selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc5trg(&self) -> u8 {
+        pub const fn adc5trg(&self) -> super::vals::AdcOddTrg {
             let val = (self.0 >> 0usize) & 0x1f;
-            val as u8
+            super::vals::AdcOddTrg::from_bits(val as u8)
         }
         #[doc = "ADC trigger 5 selection"]
         #[inline(always)]
-        pub const fn set_adc5trg(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 0usize)) | (((val as u32) & 0x1f) << 0usize);
+        pub const fn set_adc5trg(&mut self, val: super::vals::AdcOddTrg) {
+            self.0 = (self.0 & !(0x1f << 0usize)) | (((val.to_bits() as u32) & 0x1f) << 0usize);
         }
         #[doc = "ADC trigger 6 selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc6trg(&self) -> u8 {
+        pub const fn adc6trg(&self) -> super::vals::AdcEvenTrg {
             let val = (self.0 >> 5usize) & 0x1f;
-            val as u8
+            super::vals::AdcEvenTrg::from_bits(val as u8)
         }
         #[doc = "ADC trigger 6 selection"]
         #[inline(always)]
-        pub const fn set_adc6trg(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 5usize)) | (((val as u32) & 0x1f) << 5usize);
+        pub const fn set_adc6trg(&mut self, val: super::vals::AdcEvenTrg) {
+            self.0 = (self.0 & !(0x1f << 5usize)) | (((val.to_bits() as u32) & 0x1f) << 5usize);
         }
         #[doc = "ADC trigger 7 selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc7trg(&self) -> u8 {
+        pub const fn adc7trg(&self) -> super::vals::AdcOddTrg {
             let val = (self.0 >> 10usize) & 0x1f;
-            val as u8
+            super::vals::AdcOddTrg::from_bits(val as u8)
         }
         #[doc = "ADC trigger 7 selection"]
         #[inline(always)]
-        pub const fn set_adc7trg(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 10usize)) | (((val as u32) & 0x1f) << 10usize);
+        pub const fn set_adc7trg(&mut self, val: super::vals::AdcOddTrg) {
+            self.0 = (self.0 & !(0x1f << 10usize)) | (((val.to_bits() as u32) & 0x1f) << 10usize);
         }
         #[doc = "ADC trigger 8 selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc8trg(&self) -> u8 {
+        pub const fn adc8trg(&self) -> super::vals::AdcEvenTrg {
             let val = (self.0 >> 16usize) & 0x1f;
-            val as u8
+            super::vals::AdcEvenTrg::from_bits(val as u8)
         }
         #[doc = "ADC trigger 8 selection"]
         #[inline(always)]
-        pub const fn set_adc8trg(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 16usize)) | (((val as u32) & 0x1f) << 16usize);
+        pub const fn set_adc8trg(&mut self, val: super::vals::AdcEvenTrg) {
+            self.0 = (self.0 & !(0x1f << 16usize)) | (((val.to_bits() as u32) & 0x1f) << 16usize);
         }
         #[doc = "ADC trigger 9 selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc9trg(&self) -> u8 {
+        pub const fn adc9trg(&self) -> super::vals::AdcOddTrg {
             let val = (self.0 >> 21usize) & 0x1f;
-            val as u8
+            super::vals::AdcOddTrg::from_bits(val as u8)
         }
         #[doc = "ADC trigger 9 selection"]
         #[inline(always)]
-        pub const fn set_adc9trg(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 21usize)) | (((val as u32) & 0x1f) << 21usize);
+        pub const fn set_adc9trg(&mut self, val: super::vals::AdcOddTrg) {
+            self.0 = (self.0 & !(0x1f << 21usize)) | (((val.to_bits() as u32) & 0x1f) << 21usize);
         }
         #[doc = "ADC trigger 10 selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc10trg(&self) -> u8 {
+        pub const fn adc10trg(&self) -> super::vals::AdcEvenTrg {
             let val = (self.0 >> 26usize) & 0x1f;
-            val as u8
+            super::vals::AdcEvenTrg::from_bits(val as u8)
         }
         #[doc = "ADC trigger 10 selection"]
         #[inline(always)]
-        pub const fn set_adc10trg(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 26usize)) | (((val as u32) & 0x1f) << 26usize);
+        pub const fn set_adc10trg(&mut self, val: super::vals::AdcEvenTrg) {
+            self.0 = (self.0 & !(0x1f << 26usize)) | (((val.to_bits() as u32) & 0x1f) << 26usize);
         }
     }
     impl Default for Adcer {
@@ -1334,7 +1334,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Adcer {{ adc5trg: {=u8:?}, adc6trg: {=u8:?}, adc7trg: {=u8:?}, adc8trg: {=u8:?}, adc9trg: {=u8:?}, adc10trg: {=u8:?} }}",
+                "Adcer {{ adc5trg: {:?}, adc6trg: {:?}, adc7trg: {:?}, adc8trg: {:?}, adc9trg: {:?}, adc10trg: {:?} }}",
                 self.adc5trg(),
                 self.adc6trg(),
                 self.adc7trg(),
@@ -8038,6 +8038,192 @@ pub mod regs {
     }
 }
 pub mod vals {
+    #[doc = "ADC trigger 6/8/10 selection"]
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum AdcEvenTrg {
+        #[doc = "Master compare 1 event"]
+        Mstcmp1 = 0x0,
+        #[doc = "Master compare 2 event"]
+        Mstcmp2 = 0x01,
+        #[doc = "Master compare 3 event"]
+        Mstcmp3 = 0x02,
+        #[doc = "Master compare 4 event"]
+        Mstcmp4 = 0x03,
+        #[doc = "Master period event"]
+        Mstper = 0x04,
+        #[doc = "External event 6"]
+        Eev6 = 0x05,
+        #[doc = "External event 7"]
+        Eev7 = 0x06,
+        #[doc = "External event 8"]
+        Eev8 = 0x07,
+        #[doc = "External event 9"]
+        Eev9 = 0x08,
+        #[doc = "External event 10"]
+        Eev10 = 0x09,
+        #[doc = "Timer A compare 2"]
+        Tacmp2 = 0x0a,
+        #[doc = "Timer A compare 4"]
+        Tacmp4 = 0x0b,
+        #[doc = "Timer A period"]
+        Taper = 0x0c,
+        #[doc = "Timer B compare 2"]
+        Tbcmp2 = 0x0d,
+        #[doc = "Timer B compare 4"]
+        Tbcmp4 = 0x0e,
+        #[doc = "Timer B period"]
+        Tbper = 0x0f,
+        #[doc = "Timer C compare 2"]
+        Tccmp2 = 0x10,
+        #[doc = "Timer C compare 4"]
+        Tccmp4 = 0x11,
+        #[doc = "Timer C period"]
+        Tcper = 0x12,
+        #[doc = "Timer C reset and counter roll-over"]
+        Tcrst = 0x13,
+        #[doc = "Timer D compare 2"]
+        Tdcmp2 = 0x14,
+        #[doc = "Timer D compare 4"]
+        Tdcmp4 = 0x15,
+        #[doc = "Timer D period"]
+        Tdper = 0x16,
+        #[doc = "Timer D reset and counter roll-over"]
+        Tdrst = 0x17,
+        #[doc = "Timer E compare 2"]
+        Tecmp2 = 0x18,
+        #[doc = "Timer E compare 3"]
+        Tecmp3 = 0x19,
+        #[doc = "Timer E compare 4"]
+        Tecmp4 = 0x1a,
+        #[doc = "Timer E reset and counter roll-over"]
+        Terst = 0x1b,
+        #[doc = "Timer F compare 2"]
+        Tfcmp2 = 0x1c,
+        #[doc = "Timer F compare 3"]
+        Tfcmp3 = 0x1d,
+        #[doc = "Timer F compare 4"]
+        Tfcmp4 = 0x1e,
+        #[doc = "Timer F period"]
+        Tfper = 0x1f,
+    }
+    impl AdcEvenTrg {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> AdcEvenTrg {
+            unsafe { core::mem::transmute(val & 0x1f) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for AdcEvenTrg {
+        #[inline(always)]
+        fn from(val: u8) -> AdcEvenTrg {
+            AdcEvenTrg::from_bits(val)
+        }
+    }
+    impl From<AdcEvenTrg> for u8 {
+        #[inline(always)]
+        fn from(val: AdcEvenTrg) -> u8 {
+            AdcEvenTrg::to_bits(val)
+        }
+    }
+    #[doc = "ADC trigger 5/7/9 selection"]
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum AdcOddTrg {
+        #[doc = "Master compare 1 event"]
+        Mstcmp1 = 0x0,
+        #[doc = "Master compare 2 event"]
+        Mstcmp2 = 0x01,
+        #[doc = "Master compare 3 event"]
+        Mstcmp3 = 0x02,
+        #[doc = "Master compare 4 event"]
+        Mstcmp4 = 0x03,
+        #[doc = "Master period event"]
+        Mstper = 0x04,
+        #[doc = "External event 1"]
+        Eev1 = 0x05,
+        #[doc = "External event 2"]
+        Eev2 = 0x06,
+        #[doc = "External event 3"]
+        Eev3 = 0x07,
+        #[doc = "External event 4"]
+        Eev4 = 0x08,
+        #[doc = "External event 5"]
+        Eev5 = 0x09,
+        #[doc = "Timer A compare 3"]
+        Tacmp3 = 0x0a,
+        #[doc = "Timer A compare 4"]
+        Tacmp4 = 0x0b,
+        #[doc = "Timer A period"]
+        Taper = 0x0c,
+        #[doc = "Timer A reset and counter roll-over"]
+        Tarst = 0x0d,
+        #[doc = "Timer B compare 3"]
+        Tbcmp3 = 0x0e,
+        #[doc = "Timer B compare 4"]
+        Tbcmp4 = 0x0f,
+        #[doc = "Timer B period"]
+        Tbper = 0x10,
+        #[doc = "Timer B reset and counter roll-over"]
+        Tbrst = 0x11,
+        #[doc = "Timer C compare 3"]
+        Tccmp3 = 0x12,
+        #[doc = "Timer C compare 4"]
+        Tccmp4 = 0x13,
+        #[doc = "Timer C period"]
+        Tcper = 0x14,
+        #[doc = "Timer D compare 3"]
+        Tdcmp3 = 0x15,
+        #[doc = "Timer D compare 4"]
+        Tdcmp4 = 0x16,
+        #[doc = "Timer D period"]
+        Tdper = 0x17,
+        #[doc = "Timer E compare 3"]
+        Tecmp3 = 0x18,
+        #[doc = "Timer E compare 4"]
+        Tecmp4 = 0x19,
+        #[doc = "Timer E period"]
+        Teper = 0x1a,
+        #[doc = "Timer F compare 2"]
+        Tfcmp2 = 0x1b,
+        #[doc = "Timer F compare 3"]
+        Tfcmp3 = 0x1c,
+        #[doc = "Timer F compare 4"]
+        Tfcmp4 = 0x1d,
+        #[doc = "Timer F period"]
+        Tfper = 0x1e,
+        #[doc = "Timer F reset and counter roll-over"]
+        Tfrst = 0x1f,
+    }
+    impl AdcOddTrg {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> AdcOddTrg {
+            unsafe { core::mem::transmute(val & 0x1f) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for AdcOddTrg {
+        #[inline(always)]
+        fn from(val: u8) -> AdcOddTrg {
+            AdcOddTrg::from_bits(val)
+        }
+    }
+    impl From<AdcOddTrg> for u8 {
+        #[inline(always)]
+        fn from(val: AdcOddTrg) -> u8 {
+            AdcOddTrg::to_bits(val)
+        }
+    }
     #[doc = "ADC trigger update source"]
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]

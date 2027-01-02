@@ -14330,7 +14330,10 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         dma_channels: &[],
         dma_memory_regions: None,
         triggers: &[],
-        interrupts: &[],
+        interrupts: &[PeripheralInterrupt {
+            signal: "GLOBAL",
+            interrupt: "VENC",
+        }],
         afio: None,
     },
     Peripheral {

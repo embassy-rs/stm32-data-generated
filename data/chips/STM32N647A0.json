@@ -12731,7 +12731,13 @@
           "power": {
             "active_deepest_mode": "Sleep",
             "idle_deepest_mode": "Stop"
-          }
+          },
+          "interrupts": [
+            {
+              "signal": "GLOBAL",
+              "interrupt": "VENC"
+            }
+          ]
         },
         {
           "name": "VREFBUF",

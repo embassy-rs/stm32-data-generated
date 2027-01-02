@@ -481,6 +481,11 @@
         {
           "name": "AES",
           "address": 1217396736,
+          "registers": {
+            "kind": "aes",
+            "version": "v2",
+            "block": "AES"
+          },
           "rcc": {
             "bus_clock": "HCLK1",
             "kernel_clock": "HCLK1",

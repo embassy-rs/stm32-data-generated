@@ -163,7 +163,7 @@ pub const PWR: *mut () = 0x4850_0000usize as _;
 pub const RNG: rng::Rng = unsafe { rng::Rng::from_ptr(0x4860_0000usize as _) };
 pub const DMA1: bdma::Dma = unsafe { bdma::Dma::from_ptr(0x4870_0000usize as _) };
 pub const DMAMUX1: dmamux::Dmamux = unsafe { dmamux::Dmamux::from_ptr(0x4880_0000usize as _) };
-pub const AES: *mut () = 0x4890_0000usize as _;
+pub const AES: aes::Aes = unsafe { aes::Aes::from_ptr(0x4890_0000usize as _) };
 #[doc = r" Number available in the NVIC for configuring priority"]
 #[cfg(feature = "rt")]
 pub const NVIC_PRIO_BITS: u8 = 2;
@@ -171,6 +171,8 @@ pub const NVIC_PRIO_BITS: u8 = 2;
 pub use Interrupt as interrupt;
 #[cfg(feature = "rt")]
 pub use cortex_m_rt::interrupt;
+#[path = "../../peripherals/aes_v2.rs"]
+pub mod aes;
 #[path = "../../peripherals/bdma_v1.rs"]
 pub mod bdma;
 #[path = "../../peripherals/crc_v3.rs"]
